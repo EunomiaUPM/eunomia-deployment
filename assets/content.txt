@@ -1,0 +1,13 @@
+Datos del Asset para registrar en EUNOMIA:
+
+Asset ID: urn:uuid:georisk-opendata-a3
+
+Type: HttpData
+
+Method: GET
+
+Base URL: [https://places-select-efficiently-kitty.trycloudflare.com/api/v1/georisk](https://places-select-efficiently-kitty.trycloudflare.com/api/v1/georisk)
+
+Formato: application/json
+
+Política ODRL requerida: Uso restringido a emergencias de Protección Civil (purpose: "CivilProtectionEmergency").
