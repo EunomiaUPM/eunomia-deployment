@@ -1,0 +1,261 @@
+{
+    "c32m002e03": {
+        "sensor_id": "c32m002e03",
+        "localizacion": "Agost el Ventós",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m002e03"
+    },
+    "c32m002e04": {
+        "sensor_id": "c32m002e04",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m002e04"
+    },
+    "c32m014e33": {
+        "sensor_id": "c32m014e33",
+        "localizacion": "Alacant el Moralet",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m014e33"
+    },
+    "c32m014e28": {
+        "sensor_id": "c32m014e28",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m014e28"
+    },
+    "c32m014e27": {
+        "sensor_id": "c32m014e27",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m014e27"
+    },
+    "c32m014e36": {
+        "sensor_id": "c32m014e36",
+        "localizacion": "Alacant Cap de l'Horta",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m014e36"
+    },
+    "c32m014e26": {
+        "sensor_id": "c32m014e26",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m014e26"
+    },
+    "c32m014e16": {
+        "sensor_id": "c32m014e16",
+        "localizacion": "Alacant La Marina",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m014e16"
+    },
+    "c32m014e34": {
+        "sensor_id": "c32m014e34",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m014e34"
+    },
+    "c32m046e04": {
+        "sensor_id": "c32m046e04",
+        "localizacion": "Busot Canelobre",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m046e04"
+    },
+    "c32m046e02": {
+        "sensor_id": "c32m046e02",
+        "localizacion": "Busot Hoya de los Patos",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m046e02"
+    },
+    "c32m046e03": {
+        "sensor_id": "c32m046e03",
+        "localizacion": "Busot Policía Local",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m046e03"
+    },
+    "c32m050e05": {
+        "sensor_id": "c32m050e05",
+        "localizacion": "El Campello El Vincle",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m050e05"
+    },
+    "c32m050e07": {
+        "sensor_id": "c32m050e07",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m050e07"
+    },
+    "c32m132e02": {
+        "sensor_id": "c32m132e02",
+        "localizacion": "la Torre de les Maçanes",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m132e02"
+    },
+    "c32m132e01": {
+        "sensor_id": "c32m132e01",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m132e01"
+    },
+    "c32m090e04": {
+        "sensor_id": "c32m090e04",
+        "localizacion": "Mutxamel",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m090e04"
+    },
+    "c32m090e01": {
+        "sensor_id": "c32m090e01",
+        "localizacion": "Mutxamel Aeródromo",
+        "latitud": 38.4407778,
+        "longitud": -0.4741722,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m090e01"
+    },
+    "c32m122e07": {
+        "sensor_id": "c32m122e07",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m122e07"
+    },
+    "c32m122e04": {
+        "sensor_id": "c32m122e04",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m122e04"
+    },
+    "c32m122e05": {
+        "sensor_id": "c32m122e05",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m122e05"
+    },
+    "c32m122e02": {
+        "sensor_id": "c32m122e02",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m122e02"
+    },
+    "c32m083e17": {
+        "sensor_id": "c32m083e17",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e17"
+    },
+    "c32m083e07": {
+        "sensor_id": "c32m083e07",
+        "localizacion": "Xixona la Sarga",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e07"
+    },
+    "c32m083e23": {
+        "sensor_id": "c32m083e23",
+        "localizacion": "Xixona Alt del Migjorn",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e23"
+    },
+    "c32m083e24": {
+        "sensor_id": "c32m083e24",
+        "localizacion": "Xixona Barri del Través",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e24"
+    },
+    "c32m083e14": {
+        "sensor_id": "c32m083e14",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e14"
+    },
+    "c32m083e08": {
+        "sensor_id": "c32m083e08",
+        "localizacion": "Xixona Castell",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e08"
+    },
+    "c32m083e10": {
+        "sensor_id": "c32m083e10",
+        "localizacion": "Xixona Els Ameradors",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e10"
+    },
+    "c32m083e18": {
+        "sensor_id": "c32m083e18",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e18"
+    },
+    "c32m083e16": {
+        "sensor_id": "c32m083e16",
+        "localizacion": "Xixona Montnegre de Baix",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e16"
+    },
+    "c32m083e41": {
+        "sensor_id": "c32m083e41",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e41"
+    },
+    "c32m083e19": {
+        "sensor_id": "c32m083e19",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e19"
+    },
+    "c32m083e22": {
+        "sensor_id": "c32m083e22",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e22"
+    },
+    "c32m083e20": {
+        "sensor_id": "c32m083e20",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e20"
+    },
+    "c32m083e15": {
+        "sensor_id": "c32m083e15",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e15"
+    },
+    "c32m083e13": {
+        "sensor_id": "c32m083e13",
+        "localizacion": "Xixona Zona Alta",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "url": "https://www.avamet.org/mxo_i.php?id=c32m083e13"
+    }
+}

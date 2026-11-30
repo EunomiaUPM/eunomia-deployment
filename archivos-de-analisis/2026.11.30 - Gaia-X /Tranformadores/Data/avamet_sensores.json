@@ -1,0 +1,5282 @@
+[
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 14.1,
+            "unidad": "°C",
+            "dato": "14.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.1,
+            "unidad": "°C",
+            "dato": "8.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 16.2,
+            "unidad": "°C",
+            "dato": "16.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 10.3,
+            "unidad": "°C",
+            "dato": "10.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 78.0,
+            "unidad": "%",
+            "dato": "78 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 1.0,
+            "unidad": "km/h",
+            "dato": "1 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 9.0,
+            "unidad": "km/h",
+            "dato": "9 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost el Ventós",
+        "sensor_id": "c32m002e03",
+        "latitud": 38.4576444,
+        "longitud": -0.6251694,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "OSO",
+            "unidad": "cardinal",
+            "dato": "OSO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.0,
+            "unidad": "°C",
+            "dato": "15 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 9.6,
+            "unidad": "°C",
+            "dato": "9.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 15.8,
+            "unidad": "°C",
+            "dato": "15.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 9.3,
+            "unidad": "°C",
+            "dato": "9.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 69.0,
+            "unidad": "%",
+            "dato": "69 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 1.0,
+            "unidad": "km/h",
+            "dato": "1 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 9.0,
+            "unidad": "km/h",
+            "dato": "9 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Agost Partida La Escandella - Moclem",
+        "sensor_id": "c32m002e04",
+        "latitud": 38.43,
+        "longitud": -0.68305,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "OSO",
+            "unidad": "cardinal",
+            "dato": "OSO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Moralet",
+        "sensor_id": "c32m014e33",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.4,
+            "unidad": "°C",
+            "dato": "15.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Moralet",
+        "sensor_id": "c32m014e33",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 18.5,
+            "unidad": "°C",
+            "dato": "18.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Moralet",
+        "sensor_id": "c32m014e33",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.0,
+            "unidad": "°C",
+            "dato": "11 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Moralet",
+        "sensor_id": "c32m014e33",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 75.0,
+            "unidad": "%",
+            "dato": "75 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Moralet",
+        "sensor_id": "c32m014e33",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Moralet",
+        "sensor_id": "c32m014e33",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 4.0,
+            "unidad": "km/h",
+            "dato": "4 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Moralet",
+        "sensor_id": "c32m014e33",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 17.0,
+            "unidad": "km/h",
+            "dato": "17 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Moralet",
+        "sensor_id": "c32m014e33",
+        "latitud": 38.4201889,
+        "longitud": -0.5692778,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "E",
+            "unidad": "cardinal",
+            "dato": "E cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.7,
+            "unidad": "°C",
+            "dato": "15.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.4,
+            "unidad": "°C",
+            "dato": "8.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 16.7,
+            "unidad": "°C",
+            "dato": "16.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 10.6,
+            "unidad": "°C",
+            "dato": "10.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 72.0,
+            "unidad": "%",
+            "dato": "72 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 1.0,
+            "unidad": "km/h",
+            "dato": "1 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 10.0,
+            "unidad": "km/h",
+            "dato": "10 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant el Rebolledo CETRA",
+        "sensor_id": "c32m014e28",
+        "latitud": 38.3721417,
+        "longitud": -0.59335,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "ENE",
+            "unidad": "cardinal",
+            "dato": "ENE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 17.1,
+            "unidad": "°C",
+            "dato": "17.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 11.6,
+            "unidad": "°C",
+            "dato": "11.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 17.2,
+            "unidad": "°C",
+            "dato": "17.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 14.0,
+            "unidad": "°C",
+            "dato": "14 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 82.0,
+            "unidad": "%",
+            "dato": "82 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 21.0,
+            "unidad": "km/h",
+            "dato": "21 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 26.0,
+            "unidad": "km/h",
+            "dato": "26 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant l′Illa de Tabarca",
+        "sensor_id": "c32m014e27",
+        "latitud": 38.166075,
+        "longitud": -0.4785583,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NE",
+            "unidad": "cardinal",
+            "dato": "NE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 16.5,
+            "unidad": "°C",
+            "dato": "16.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 11.0,
+            "unidad": "°C",
+            "dato": "11 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 18.2,
+            "unidad": "°C",
+            "dato": "18.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 12.0,
+            "unidad": "°C",
+            "dato": "12 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 75.0,
+            "unidad": "%",
+            "dato": "75 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 6.0,
+            "unidad": "km/h",
+            "dato": "6 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 24.0,
+            "unidad": "km/h",
+            "dato": "24 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Cap de l'Horta",
+        "sensor_id": "c32m014e36",
+        "latitud": 38.3555556,
+        "longitud": -0.4166667,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "ESE",
+            "unidad": "cardinal",
+            "dato": "ESE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "sensor_id": "c32m014e26",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 16.8,
+            "unidad": "°C",
+            "dato": "16.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "sensor_id": "c32m014e26",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 10.3,
+            "unidad": "°C",
+            "dato": "10.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "sensor_id": "c32m014e26",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 18.7,
+            "unidad": "°C",
+            "dato": "18.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "sensor_id": "c32m014e26",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 12.9,
+            "unidad": "°C",
+            "dato": "12.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "sensor_id": "c32m014e26",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 78.0,
+            "unidad": "%",
+            "dato": "78 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "sensor_id": "c32m014e26",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 2.0,
+            "unidad": "km/h",
+            "dato": "2 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "sensor_id": "c32m014e26",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 16.0,
+            "unidad": "km/h",
+            "dato": "16 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant IES Miguel Hdez. (Sant Blai)",
+        "sensor_id": "c32m014e26",
+        "latitud": 38.3505556,
+        "longitud": -0.495,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NE",
+            "unidad": "cardinal",
+            "dato": "NE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 17.2,
+            "unidad": "°C",
+            "dato": "17.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 11.2,
+            "unidad": "°C",
+            "dato": "11.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 17.6,
+            "unidad": "°C",
+            "dato": "17.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 12.1,
+            "unidad": "°C",
+            "dato": "12.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 72.0,
+            "unidad": "%",
+            "dato": "72 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 5.0,
+            "unidad": "km/h",
+            "dato": "5 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 18.0,
+            "unidad": "km/h",
+            "dato": "18 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant La Marina",
+        "sensor_id": "c32m014e16",
+        "latitud": 38.35,
+        "longitud": -0.472,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NE",
+            "unidad": "cardinal",
+            "dato": "NE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 16.9,
+            "unidad": "°C",
+            "dato": "16.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 11.3,
+            "unidad": "°C",
+            "dato": "11.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 16.9,
+            "unidad": "°C",
+            "dato": "16.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 12.0,
+            "unidad": "°C",
+            "dato": "12 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 73.0,
+            "unidad": "%",
+            "dato": "73 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 6.0,
+            "unidad": "km/h",
+            "dato": "6 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 15.0,
+            "unidad": "km/h",
+            "dato": "15 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Alacant Sede - Lab. Climatología",
+        "sensor_id": "c32m014e34",
+        "latitud": 38.3413889,
+        "longitud": -0.4869444,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "N",
+            "unidad": "cardinal",
+            "dato": "N cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 14.6,
+            "unidad": "°C",
+            "dato": "14.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 9.5,
+            "unidad": "°C",
+            "dato": "9.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 16.8,
+            "unidad": "°C",
+            "dato": "16.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 9.4,
+            "unidad": "°C",
+            "dato": "9.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 71.0,
+            "unidad": "%",
+            "dato": "71 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 2.0,
+            "unidad": "km/h",
+            "dato": "2 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 13.0,
+            "unidad": "km/h",
+            "dato": "13 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Canelobre",
+        "sensor_id": "c32m046e04",
+        "latitud": 38.5149444,
+        "longitud": -0.4157222,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "OSO",
+            "unidad": "cardinal",
+            "dato": "OSO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.3,
+            "unidad": "°C",
+            "dato": "15.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.6,
+            "unidad": "°C",
+            "dato": "8.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 16.5,
+            "unidad": "°C",
+            "dato": "16.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.8,
+            "unidad": "°C",
+            "dato": "11.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 80.0,
+            "unidad": "%",
+            "dato": "80 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 16.0,
+            "unidad": "km/h",
+            "dato": "16 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Hoya de los Patos",
+        "sensor_id": "c32m046e02",
+        "latitud": 38.4674889,
+        "longitud": -0.44055,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "E",
+            "unidad": "cardinal",
+            "dato": "E cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.4,
+            "unidad": "°C",
+            "dato": "15.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 11.9,
+            "unidad": "°C",
+            "dato": "11.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 15.9,
+            "unidad": "°C",
+            "dato": "15.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.4,
+            "unidad": "°C",
+            "dato": "11.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 77.0,
+            "unidad": "%",
+            "dato": "77 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 5.0,
+            "unidad": "km/h",
+            "dato": "5 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 15.0,
+            "unidad": "km/h",
+            "dato": "15 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Busot Policía Local",
+        "sensor_id": "c32m046e03",
+        "latitud": 38.4779944,
+        "longitud": -0.4243528,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "SSE",
+            "unidad": "cardinal",
+            "dato": "SSE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 16.7,
+            "unidad": "°C",
+            "dato": "16.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 11.4,
+            "unidad": "°C",
+            "dato": "11.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 18.1,
+            "unidad": "°C",
+            "dato": "18.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 12.8,
+            "unidad": "°C",
+            "dato": "12.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 78.0,
+            "unidad": "%",
+            "dato": "78 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 19.0,
+            "unidad": "km/h",
+            "dato": "19 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "El Campello El Vincle",
+        "sensor_id": "c32m050e05",
+        "latitud": 38.4321417,
+        "longitud": -0.4060833,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "E",
+            "unidad": "cardinal",
+            "dato": "E cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 17.2,
+            "unidad": "°C",
+            "dato": "17.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 11.3,
+            "unidad": "°C",
+            "dato": "11.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 17.7,
+            "unidad": "°C",
+            "dato": "17.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.4,
+            "unidad": "°C",
+            "dato": "11.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 69.0,
+            "unidad": "%",
+            "dato": "69 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 25.0,
+            "unidad": "km/h",
+            "dato": "25 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "el Campello les Reixes - Barranc d'Aigües",
+        "sensor_id": "c32m050e07",
+        "latitud": 38.46,
+        "longitud": -0.3444444,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "ONO",
+            "unidad": "cardinal",
+            "dato": "ONO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 9.4,
+            "unidad": "°C",
+            "dato": "9.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 7.1,
+            "unidad": "°C",
+            "dato": "7.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 12.1,
+            "unidad": "°C",
+            "dato": "12.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 6.8,
+            "unidad": "°C",
+            "dato": "6.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Sensación térmica",
+            "tipo": "sensacion_termica",
+            "valor": 8.7,
+            "unidad": "°C",
+            "dato": "8.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 84.0,
+            "unidad": "%",
+            "dato": "84 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.8,
+            "unidad": "mm",
+            "dato": "0.8 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 6.0,
+            "unidad": "km/h",
+            "dato": "6 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 26.0,
+            "unidad": "km/h",
+            "dato": "26 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes",
+        "sensor_id": "c32m132e02",
+        "latitud": 38.6091861,
+        "longitud": -0.4181889,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NNE",
+            "unidad": "cardinal",
+            "dato": "NNE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 8.4,
+            "unidad": "°C",
+            "dato": "8.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 6.8,
+            "unidad": "°C",
+            "dato": "6.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 10.3,
+            "unidad": "°C",
+            "dato": "10.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 6.7,
+            "unidad": "°C",
+            "dato": "6.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 89.0,
+            "unidad": "%",
+            "dato": "89 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.2,
+            "unidad": "mm",
+            "dato": "0.2 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 2.0,
+            "unidad": "km/h",
+            "dato": "2 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 18.0,
+            "unidad": "km/h",
+            "dato": "18 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "la Torre de les Maçanes la Canaleta",
+        "sensor_id": "c32m132e01",
+        "latitud": 38.6295639,
+        "longitud": -0.4142889,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NNO",
+            "unidad": "cardinal",
+            "dato": "NNO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 16.4,
+            "unidad": "°C",
+            "dato": "16.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 10.4,
+            "unidad": "°C",
+            "dato": "10.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 18.6,
+            "unidad": "°C",
+            "dato": "18.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.3,
+            "unidad": "°C",
+            "dato": "11.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 72.0,
+            "unidad": "%",
+            "dato": "72 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 26.0,
+            "unidad": "km/h",
+            "dato": "26 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel",
+        "sensor_id": "c32m090e04",
+        "latitud": 38.4176278,
+        "longitud": -0.4418889,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "ENE",
+            "unidad": "cardinal",
+            "dato": "ENE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel Aeródromo",
+        "sensor_id": "c32m090e01",
+        "latitud": 38.4407778,
+        "longitud": -0.4741722,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.4,
+            "unidad": "°C",
+            "dato": "15.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel Aeródromo",
+        "sensor_id": "c32m090e01",
+        "latitud": 38.4407778,
+        "longitud": -0.4741722,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 16.9,
+            "unidad": "°C",
+            "dato": "16.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel Aeródromo",
+        "sensor_id": "c32m090e01",
+        "latitud": 38.4407778,
+        "longitud": -0.4741722,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.2,
+            "unidad": "°C",
+            "dato": "11.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel Aeródromo",
+        "sensor_id": "c32m090e01",
+        "latitud": 38.4407778,
+        "longitud": -0.4741722,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 76.0,
+            "unidad": "%",
+            "dato": "76 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Mutxamel Aeródromo",
+        "sensor_id": "c32m090e01",
+        "latitud": 38.4407778,
+        "longitud": -0.4741722,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.6,
+            "unidad": "°C",
+            "dato": "15.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 9.1,
+            "unidad": "°C",
+            "dato": "9.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 17.4,
+            "unidad": "°C",
+            "dato": "17.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.1,
+            "unidad": "°C",
+            "dato": "11.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 75.0,
+            "unidad": "%",
+            "dato": "75 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 2.0,
+            "unidad": "km/h",
+            "dato": "2 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 10.0,
+            "unidad": "km/h",
+            "dato": "10 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig CEIP Victoria Kent",
+        "sensor_id": "c32m122e07",
+        "latitud": 38.4035083,
+        "longitud": -0.5249056,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "N",
+            "unidad": "cardinal",
+            "dato": "N cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.5,
+            "unidad": "°C",
+            "dato": "15.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.2,
+            "unidad": "°C",
+            "dato": "8.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 17.7,
+            "unidad": "°C",
+            "dato": "17.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.3,
+            "unidad": "°C",
+            "dato": "11.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 76.0,
+            "unidad": "%",
+            "dato": "76 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 3.0,
+            "unidad": "km/h",
+            "dato": "3 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 13.0,
+            "unidad": "km/h",
+            "dato": "13 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig el Rabosar",
+        "sensor_id": "c32m122e04",
+        "latitud": 38.4064917,
+        "longitud": -0.498525,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "ENE",
+            "unidad": "cardinal",
+            "dato": "ENE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 15.9,
+            "unidad": "°C",
+            "dato": "15.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 7.9,
+            "unidad": "°C",
+            "dato": "7.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 17.5,
+            "unidad": "°C",
+            "dato": "17.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 11.2,
+            "unidad": "°C",
+            "dato": "11.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 74.0,
+            "unidad": "%",
+            "dato": "74 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 5.0,
+            "unidad": "km/h",
+            "dato": "5 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 13.0,
+            "unidad": "km/h",
+            "dato": "13 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig Las Ocas",
+        "sensor_id": "c32m122e05",
+        "latitud": 38.4011,
+        "longitud": -0.5018806,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "E",
+            "unidad": "cardinal",
+            "dato": "E cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 16.3,
+            "unidad": "°C",
+            "dato": "16.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.9,
+            "unidad": "°C",
+            "dato": "8.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 17.8,
+            "unidad": "°C",
+            "dato": "17.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 12.0,
+            "unidad": "°C",
+            "dato": "12 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 76.0,
+            "unidad": "%",
+            "dato": "76 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 2.0,
+            "unidad": "km/h",
+            "dato": "2 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 15.0,
+            "unidad": "km/h",
+            "dato": "15 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Sant Vicent del Raspeig - Lab. Climatología",
+        "sensor_id": "c32m122e02",
+        "latitud": 38.3822222,
+        "longitud": -0.5111111,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "ENE",
+            "unidad": "cardinal",
+            "dato": "ENE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 10.0,
+            "unidad": "°C",
+            "dato": "10 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.4,
+            "unidad": "°C",
+            "dato": "8.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 12.8,
+            "unidad": "°C",
+            "dato": "12.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 7.7,
+            "unidad": "°C",
+            "dato": "7.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 86.0,
+            "unidad": "%",
+            "dato": "86 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.3,
+            "unidad": "mm",
+            "dato": "0.3 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 7.0,
+            "unidad": "km/h",
+            "dato": "7 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 26.0,
+            "unidad": "km/h",
+            "dato": "26 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Carrasqueta - Camí Bugaia",
+        "sensor_id": "c32m083e17",
+        "latitud": 38.5832222,
+        "longitud": -0.498,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "ONO",
+            "unidad": "cardinal",
+            "dato": "ONO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 8.6,
+            "unidad": "°C",
+            "dato": "8.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 3.2,
+            "unidad": "°C",
+            "dato": "3.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 9.1,
+            "unidad": "°C",
+            "dato": "9.1 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 8.3,
+            "unidad": "°C",
+            "dato": "8.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 98.0,
+            "unidad": "%",
+            "dato": "98 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.6,
+            "unidad": "mm",
+            "dato": "0.6 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 10.0,
+            "unidad": "km/h",
+            "dato": "10 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Sarga",
+        "sensor_id": "c32m083e07",
+        "latitud": 38.6397,
+        "longitud": -0.4658,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NNE",
+            "unidad": "cardinal",
+            "dato": "NNE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 6.8,
+            "unidad": "°C",
+            "dato": "6.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 6.0,
+            "unidad": "°C",
+            "dato": "6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 8.3,
+            "unidad": "°C",
+            "dato": "8.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 5.9,
+            "unidad": "°C",
+            "dato": "5.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 94.0,
+            "unidad": "%",
+            "dato": "94 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 25.0,
+            "unidad": "km/h",
+            "dato": "25 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Alt del Migjorn",
+        "sensor_id": "c32m083e23",
+        "latitud": 38.5378972,
+        "longitud": -0.538025,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "E",
+            "unidad": "cardinal",
+            "dato": "E cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 12.6,
+            "unidad": "°C",
+            "dato": "12.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.5,
+            "unidad": "°C",
+            "dato": "8.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 14.8,
+            "unidad": "°C",
+            "dato": "14.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 8.2,
+            "unidad": "°C",
+            "dato": "8.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 75.0,
+            "unidad": "%",
+            "dato": "75 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 18.0,
+            "unidad": "km/h",
+            "dato": "18 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri del Través",
+        "sensor_id": "c32m083e24",
+        "latitud": 38.5401389,
+        "longitud": -0.5026111,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "SSO",
+            "unidad": "cardinal",
+            "dato": "SSO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 12.3,
+            "unidad": "°C",
+            "dato": "12.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 7.4,
+            "unidad": "°C",
+            "dato": "7.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 15.3,
+            "unidad": "°C",
+            "dato": "15.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 9.3,
+            "unidad": "°C",
+            "dato": "9.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 82.0,
+            "unidad": "%",
+            "dato": "82 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 1.0,
+            "unidad": "km/h",
+            "dato": "1 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 13.0,
+            "unidad": "km/h",
+            "dato": "13 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Barri Segorb-Vistabella",
+        "sensor_id": "c32m083e14",
+        "latitud": 38.5318361,
+        "longitud": -0.5096528,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "SE",
+            "unidad": "cardinal",
+            "dato": "SE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 11.9,
+            "unidad": "°C",
+            "dato": "11.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 9.3,
+            "unidad": "°C",
+            "dato": "9.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 14.0,
+            "unidad": "°C",
+            "dato": "14 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 8.5,
+            "unidad": "°C",
+            "dato": "8.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 80.0,
+            "unidad": "%",
+            "dato": "80 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 23.0,
+            "unidad": "km/h",
+            "dato": "23 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Castell",
+        "sensor_id": "c32m083e08",
+        "latitud": 38.5418472,
+        "longitud": -0.5097833,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NO",
+            "unidad": "cardinal",
+            "dato": "NO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 12.4,
+            "unidad": "°C",
+            "dato": "12.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 9.7,
+            "unidad": "°C",
+            "dato": "9.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 14.6,
+            "unidad": "°C",
+            "dato": "14.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 8.4,
+            "unidad": "°C",
+            "dato": "8.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 77.0,
+            "unidad": "%",
+            "dato": "77 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 3.0,
+            "unidad": "km/h",
+            "dato": "3 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 20.0,
+            "unidad": "km/h",
+            "dato": "20 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Els Ameradors",
+        "sensor_id": "c32m083e10",
+        "latitud": 38.5204028,
+        "longitud": -0.5401583,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NO",
+            "unidad": "cardinal",
+            "dato": "NO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 13.0,
+            "unidad": "°C",
+            "dato": "13 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.5,
+            "unidad": "°C",
+            "dato": "8.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 15.6,
+            "unidad": "°C",
+            "dato": "15.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 8.2,
+            "unidad": "°C",
+            "dato": "8.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 73.0,
+            "unidad": "%",
+            "dato": "73 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 2.0,
+            "unidad": "km/h",
+            "dato": "2 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 17.0,
+            "unidad": "km/h",
+            "dato": "17 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona la Grana - Cantal de Tormo",
+        "sensor_id": "c32m083e18",
+        "latitud": 38.55725,
+        "longitud": -0.4307222,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "OSO",
+            "unidad": "cardinal",
+            "dato": "OSO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 13.8,
+            "unidad": "°C",
+            "dato": "13.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 9.6,
+            "unidad": "°C",
+            "dato": "9.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 17.7,
+            "unidad": "°C",
+            "dato": "17.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 10.2,
+            "unidad": "°C",
+            "dato": "10.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 79.0,
+            "unidad": "%",
+            "dato": "79 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 13.0,
+            "unidad": "km/h",
+            "dato": "13 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Montnegre de Baix",
+        "sensor_id": "c32m083e16",
+        "latitud": 38.4790083,
+        "longitud": -0.5031972,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "E",
+            "unidad": "cardinal",
+            "dato": "E cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 7.3,
+            "unidad": "°C",
+            "dato": "7.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 5.3,
+            "unidad": "°C",
+            "dato": "5.3 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 7.8,
+            "unidad": "°C",
+            "dato": "7.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 7.2,
+            "unidad": "°C",
+            "dato": "7.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Sensación térmica",
+            "tipo": "sensacion_termica",
+            "valor": 5.8,
+            "unidad": "°C",
+            "dato": "5.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 99.0,
+            "unidad": "%",
+            "dato": "99 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.4,
+            "unidad": "mm",
+            "dato": "0.4 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 8.0,
+            "unidad": "km/h",
+            "dato": "8 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 27.0,
+            "unidad": "km/h",
+            "dato": "27 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Port de la Carrasqueta",
+        "sensor_id": "c32m083e41",
+        "latitud": 38.6042583,
+        "longitud": -0.4859083,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NNE",
+            "unidad": "cardinal",
+            "dato": "NNE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 6.9,
+            "unidad": "°C",
+            "dato": "6.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 4.9,
+            "unidad": "°C",
+            "dato": "4.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 7.9,
+            "unidad": "°C",
+            "dato": "7.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 6.6,
+            "unidad": "°C",
+            "dato": "6.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Sensación térmica",
+            "tipo": "sensacion_termica",
+            "valor": 3.5,
+            "unidad": "°C",
+            "dato": "3.5 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 98.0,
+            "unidad": "%",
+            "dato": "98 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.6,
+            "unidad": "mm",
+            "dato": "0.6 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 19.0,
+            "unidad": "km/h",
+            "dato": "19 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 29.0,
+            "unidad": "km/h",
+            "dato": "29 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Pou de Neu el Surdo",
+        "sensor_id": "c32m083e19",
+        "latitud": 38.6095083,
+        "longitud": -0.4722444,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NNO",
+            "unidad": "cardinal",
+            "dato": "NNO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 9.6,
+            "unidad": "°C",
+            "dato": "9.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 6.2,
+            "unidad": "°C",
+            "dato": "6.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 10.8,
+            "unidad": "°C",
+            "dato": "10.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 6.6,
+            "unidad": "°C",
+            "dato": "6.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 82.0,
+            "unidad": "%",
+            "dato": "82 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 2.0,
+            "unidad": "km/h",
+            "dato": "2 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 15.0,
+            "unidad": "km/h",
+            "dato": "15 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Racó de Vivens/Pou Madronyal",
+        "sensor_id": "c32m083e22",
+        "latitud": 38.585,
+        "longitud": -0.5486111,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "S",
+            "unidad": "cardinal",
+            "dato": "S cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 9.2,
+            "unidad": "°C",
+            "dato": "9.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 0.6,
+            "unidad": "°C",
+            "dato": "0.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 9.6,
+            "unidad": "°C",
+            "dato": "9.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 8.9,
+            "unidad": "°C",
+            "dato": "8.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 98.0,
+            "unidad": "%",
+            "dato": "98 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 1.1,
+            "unidad": "mm",
+            "dato": "1.1 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 5.0,
+            "unidad": "km/h",
+            "dato": "5 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Rambla de La Sarga",
+        "sensor_id": "c32m083e20",
+        "latitud": 38.65,
+        "longitud": -0.468,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "ENE",
+            "unidad": "cardinal",
+            "dato": "ENE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 13.2,
+            "unidad": "°C",
+            "dato": "13.2 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.8,
+            "unidad": "°C",
+            "dato": "8.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 15.9,
+            "unidad": "°C",
+            "dato": "15.9 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 9.8,
+            "unidad": "°C",
+            "dato": "9.8 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 80.0,
+            "unidad": "%",
+            "dato": "80 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 0.0,
+            "unidad": "km/h",
+            "dato": "0 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 20.0,
+            "unidad": "km/h",
+            "dato": "20 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Segorb Barranc Blanc",
+        "sensor_id": "c32m083e15",
+        "latitud": 38.5201083,
+        "longitud": -0.5038583,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "SE",
+            "unidad": "cardinal",
+            "dato": "SE cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Temperatura actual",
+            "tipo": "temperatura",
+            "valor": 12.4,
+            "unidad": "°C",
+            "dato": "12.4 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Temperatura mínima",
+            "tipo": "temperatura_minima",
+            "valor": 8.7,
+            "unidad": "°C",
+            "dato": "8.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Temperatura máxima",
+            "tipo": "temperatura_maxima",
+            "valor": 14.7,
+            "unidad": "°C",
+            "dato": "14.7 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Punto de rocío",
+            "tipo": "punto_rocio",
+            "valor": 8.6,
+            "unidad": "°C",
+            "dato": "8.6 °C"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Humedad relativa",
+            "tipo": "humedad",
+            "valor": 78.0,
+            "unidad": "%",
+            "dato": "78 %"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Precipitación acumulada",
+            "tipo": "precipitacion",
+            "valor": 0.0,
+            "unidad": "mm",
+            "dato": "0 mm"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Velocidad del viento",
+            "tipo": "viento_actual",
+            "valor": 2.0,
+            "unidad": "km/h",
+            "dato": "2 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Velocidad máxima del viento",
+            "tipo": "viento_maximo",
+            "valor": 15.0,
+            "unidad": "km/h",
+            "dato": "15 km/h"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    },
+    {
+        "fuente": "AVAMET",
+        "localizacion": "Xixona Zona Alta",
+        "sensor_id": "c32m083e13",
+        "latitud": 38.5421667,
+        "longitud": -0.5079028,
+        "medicion": {
+            "nombre": "Dirección del viento",
+            "tipo": "direccion_viento",
+            "valor": "NO",
+            "unidad": "cardinal",
+            "dato": "NO cardinal"
+        },
+        "hora": "2026-11-30T17:19:00",
+        "status": "normal"
+    }
+]

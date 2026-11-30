@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-11-30T12:00:00Z",
+  "location": {
+    "zone_id": "CV-KM-42-TALUD",
+    "name": "Talud A-3 Tramo Crítico",
+    "coordinates": {"lat": 39.4699, "lon": -0.5211}
+  },
+  "static_features": {
+    "lithology": "Margas yesíferas y arcillas compactadas (Formación Terciaria)",
+    "permeability_level": "Baja - Muy saturable",
+    "slope_gradient_degrees": 28.5,
+    "historical_landslide_record": true,
+    "flood_zone_risk_T100": true
+  },
+  "dynamic_weather": {
+    "source": "AVAMET MeteoXarxa / Red hiperlocal",
+    "station_id": "VAL-CHIVA-01",
+    "precipitation_last_hour_mm": 64.2,
+    "precipitation_accumulated_24h_mm": 182.0,
+    "alert_level": "RED"
+  }
+}

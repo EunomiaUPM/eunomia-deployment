@@ -1,0 +1,25 @@
+{
+  "asset_id": "urn:uuid:dataset-georisk-water-cv",
+  "title": "Capa Integrada de Riesgo Geologico por Saturacion Hidrica (Tramo A-3)",
+  "description": "Cruce de datos litologicos y permeabilidad (IGME) con pluviometria en tiempo real (AVAMET MeteoXarxa) para prevencion de colapso de infraestructuras.",
+  "data_address": {
+    "type": "HttpData",
+    "baseUrl": "https://places-select-efficiently-kitty.trycloudflare.com//api/v1/georisk",
+    "proxyPath": "true",
+    "method": "GET"
+  },
+  "policy": {
+    "permission": [
+      {
+        "action": "odrl:use",
+        "constraint": [
+          {
+            "leftOperand": "purpose",
+            "operator": "odrl:eq",
+            "rightOperand": "CivilProtectionEmergency"
+          }
+        ]
+      }
+    ]
+  }
+}
