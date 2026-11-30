@@ -1,0 +1,21 @@
+POST http://localhost:8081/management/assets
+Content-Type: application/json
+
+{
+  "@context": {
+    "edc": "https://w3id.org/edc/v0.0.1/ns/"
+  },
+  "@id": "urn:uuid:georisk-opendata-a3",
+  "properties": {
+    "name": "Capa Integrada Riesgo Geologico A-3",
+    "description": "Cruce litologia IGME y telemetria hiperlocal Meteoclimatic/AVAMET",
+    "contenttype": "application/json"
+  },
+  "dataAddress": {
+    "type": "HttpData",
+    "baseUrl": "https://places-select-efficiently-kitty.trycloudflare.com/api/v1/georisk",
+    "proxyPath": "true",
+    "proxyQueryParams": "true",
+    "method": "GET"
+  }
+}
