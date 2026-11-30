@@ -1,0 +1,100 @@
+# The compose `heimdall-setup` + `heimdall` services. The identity Secret is
+# read-only, and setup writes the derived *.json keys next to the PEM files,
+# so the vault directory is an emptyDir filled by the first init container.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heimdall
+  labels: {{- include "authority.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {{- include "authority.selector" (dict "root" . "name" "heimdall") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "authority.labels" . | nindent 8 }}
+        {{- include "authority.selector" (dict "root" . "name" "heimdall") | nindent 8 }}
+      annotations:
+        checksum/config: {{ include "authority.config" . | sha256sum }}
+    spec:
+      securityContext:
+        fsGroup: 10001
+      initContainers:
+        - name: vault
+          image: {{ .Values.database.image }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["sh", "-c", "mkdir -p /app/vault/secrets && cp /identity/* /dbsecret/db.json.example /app/vault/secrets/ && chmod -R a+rwX /app/vault"]
+          volumeMounts:
+            - {name: vault, mountPath: /app/vault}
+            - {name: identity, mountPath: /identity, readOnly: true}
+            - {name: db, mountPath: /dbsecret, readOnly: true}
+        {{- include "authority.waitForDb" . | nindent 8 }}
+        - name: setup
+          image: {{ include "authority.heimdallImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["setup", "--env-file", "/app/static/config/authority.yaml"]
+          env: &env
+            - {name: VAULT_PATH, value: /app/vault/secrets}
+            - {name: VAULT_APP_DB, value: db.json.example}
+            - {name: VAULT_APP_PRIV_KEY, value: private_key.json.example}
+            - {name: VAULT_APP_PUB_PKEY, value: public_key.json.example}
+            - {name: VAULT_APP_CERT, value: cert.json.example}
+            - {name: RUST_BACKTRACE, value: "1"}
+          volumeMounts: &mounts
+            - {name: config, mountPath: /app/static/config/authority.yaml, subPath: authority.yaml}
+            - {name: specs, mountPath: /app/static/specs/openapi}
+            - {name: vault, mountPath: /app/vault}
+        # The compose `depends_on: wallet: service_healthy`.
+        - name: wait-wallet
+          image: {{ .Values.database.image }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["bash", "-c", "until (exec 3<>/dev/tcp/wallet/7001) 2>/dev/null; do sleep 2; done"]
+      containers:
+        - name: heimdall
+          image: {{ include "authority.heimdallImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["start", "--env-file", "/app/static/config/authority.yaml"]
+          env: *env
+          volumeMounts: *mounts
+          ports:
+            - name: http
+              containerPort: {{ .Values.httpPort }}
+          readinessProbe:
+            httpGet: {path: /readiness, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /readiness, port: http}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources: {{- toYaml .Values.heimdall.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: authority-config
+        - name: specs
+          configMap:
+            name: authority-specs
+        - name: identity
+          secret:
+            secretName: {{ .Values.identity.secretName }}
+        - name: db
+          secret:
+            secretName: authority-db
+        - name: vault
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: heimdall
+  labels: {{- include "authority.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  selector: {{- include "authority.selector" (dict "root" . "name" "heimdall") | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.httpPort }}
+      targetPort: http

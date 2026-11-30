@@ -1,0 +1,27 @@
+# Local Kubernetes cluster for EUNOMIA: `kind create cluster --config deploy/kind/cluster.yaml`
+# Ports 80/443 of this machine reach NodePorts 30080/30443, where the
+# cluster's ingress/gateway listens once one is installed.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: eunomia
+networking:
+  # Calico instead of kindnet: kindnet enforces NetworkPolicies with nftables
+  # queues, which the WSL2 kernel lacks, and Fafnir is only safe behind them.
+  # deploy/kind/up.sh installs Calico.
+  disableDefaultCNI: true
+  podSubnet: 192.168.0.0/16
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 80
+        protocol: TCP
+      - containerPort: 30443
+        hostPort: 443
+        protocol: TCP
+    kubeadmConfigPatches:
+      # WSL2 (and some older Linux hosts) still run cgroup v1, which the
+      # kubelet refuses since Kubernetes 1.35 unless told otherwise.
+      - |
+        kind: KubeletConfiguration
+        failCgroupV1: false

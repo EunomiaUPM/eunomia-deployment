@@ -1,0 +1,36 @@
+# Control plane: the compose `agent-setup` + `agent` services. It serves
+# everything but /dataplane/proxy/*, and is the only pod that reaches the wallet.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent
+  labels:
+    {{- include "agent.labels" . | nindent 4 }}
+    eunomia.upm.es/plane: control
+spec:
+  replicas: {{ .Values.control.replicas }}
+  selector:
+    matchLabels: {{- include "agent.selector" (dict "root" . "name" "agent") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "agent.labels" . | nindent 8 }}
+        {{- include "agent.selector" (dict "root" . "name" "agent") | nindent 8 }}
+        eunomia.upm.es/plane: control
+      annotations:
+        checksum/config: {{ include "agent.config" . | sha256sum }}
+    spec:
+      {{- $args := list "start" "-e" "/app/static/config/agent.yaml" }}
+      {{- include "agent.podSpec" (dict "root" . "image" (include "agent.image" .) "args" $args "resources" .Values.control.resources) | nindent 6 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  selector: {{- include "agent.selector" (dict "root" . "name" "agent") | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.httpPort }}
+      targetPort: http

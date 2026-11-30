@@ -1,0 +1,46 @@
+# What compose mounts from instances/<name>/config/, static/specs/agent and
+# static/policy_templates.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agent-config
+  labels: {{- include "agent.labels" . | nindent 4 }}
+data:
+  agent.yaml: |
+    {{- include "agent.config" . | nindent 4 }}
+  fafnir.yaml: |
+    {{- include "agent.fafnirConfig" . | nindent 4 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agent-specs
+  labels: {{- include "agent.labels" . | nindent 4 }}
+data:
+  merged_openapi.json: |
+    {{- .Files.Get "files/specs/merged_openapi.json" | nindent 4 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agent-policy-templates
+  labels: {{- include "agent.labels" . | nindent 4 }}
+data:
+  {{- range $path, $_ := .Files.Glob "files/policy_templates/*.json" }}
+  {{ base $path }}: |
+    {{- $.Files.Get $path | nindent 4 }}
+  {{- end }}
+---
+# The database credentials, as Postgres (db.env) and as ds-agent and Fafnir
+# read them (vault/secrets/db.json).
+apiVersion: v1
+kind: Secret
+metadata:
+  name: agent-db
+  labels: {{- include "agent.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  POSTGRES_DB: {{ .Values.database.name | quote }}
+  POSTGRES_USER: {{ .Values.database.user | quote }}
+  POSTGRES_PASSWORD: {{ .Values.database.password | quote }}
+  db.json.example: {{ dict "user" .Values.database.user "password" .Values.database.password "name" .Values.database.name | toJson | quote }}

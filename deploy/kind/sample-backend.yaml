@@ -1,0 +1,114 @@
+# A tiny data backend for the provider, to test an exchange without the demo
+# factory (extensions/demo/service, which needs a Go build and Keycloak).
+#
+#   GET http://sensors.backends.svc.cluster.local:8080/readings -> JSON array
+#
+# It is plain Envoy answering a fixed body, so it reuses the image the
+# Gateway already pulled. No authentication: the provider's connector is
+# NO_AUTH, and the backend only accepts the provider's data plane pods
+# (NetworkPolicy), so the consumer can only reach the data through the
+# provider's /dataplane/proxy.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: backends
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sensors
+  namespace: backends
+data:
+  envoy.yaml: |
+    static_resources:
+      listeners:
+        - name: http
+          address:
+            socket_address: {address: 0.0.0.0, port_value: 8080}
+          filter_chains:
+            - filters:
+                - name: envoy.filters.network.http_connection_manager
+                  typed_config:
+                    "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                    stat_prefix: sensors
+                    route_config:
+                      virtual_hosts:
+                        - name: sensors
+                          domains: ["*"]
+                          routes:
+                            - match: {path: /readings}
+                              direct_response:
+                                status: 200
+                                body:
+                                  inline_string: |
+                                    [
+                                      {"sensor": "madrid-01", "kind": "air-quality", "pm25": 11.2, "no2": 31.0, "at": "2026-11-30T10:00:00Z"},
+                                      {"sensor": "madrid-02", "kind": "air-quality", "pm25": 14.8, "no2": 42.5, "at": "2026-11-30T10:00:00Z"},
+                                      {"sensor": "valencia-01", "kind": "air-quality", "pm25": 8.9, "no2": 19.3, "at": "2026-11-30T10:00:00Z"},
+                                      {"sensor": "bilbao-01", "kind": "air-quality", "pm25": 9.7, "no2": 22.1, "at": "2026-11-30T10:00:00Z"}
+                                    ]
+                              response_headers_to_add:
+                                - header: {key: content-type, value: application/json}
+                            - match: {path: /health}
+                              direct_response: {status: 200}
+                    http_filters:
+                      - name: envoy.filters.http.router
+                        typed_config:
+                          "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sensors
+  namespace: backends
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: sensors}
+  template:
+    metadata:
+      labels: {app: sensors}
+    spec:
+      containers:
+        - name: envoy
+          # The image of the Gateway's Envoy (already on the node).
+          image: docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded
+          args: ["-c", "/etc/envoy/envoy.yaml", "--log-level", "warn"]
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+          volumeMounts:
+            - {name: config, mountPath: /etc/envoy}
+      volumes:
+        - name: config
+          configMap: {name: sensors}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sensors
+  namespace: backends
+spec:
+  selector: {app: sensors}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+# Only the provider's data plane may read the backend.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sensors
+  namespace: backends
+spec:
+  podSelector:
+    matchLabels: {app: sensors}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: provider}
+          podSelector:
+            matchLabels: {app.kubernetes.io/name: agent-dataplane}
+      ports:
+        - port: 8080

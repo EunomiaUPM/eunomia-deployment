@@ -1,0 +1,82 @@
+# EUNOMIA authority. Install one per namespace: the services keep the names of
+# the compose file (db, wallet, heimdall), so the config templates of
+# static/config/heimdall/standalone work unchanged.
+
+# eco: EcoAuthority, issues the Gaia-X label credential.
+# dataspace: DataSpaceAuthority.
+role: eco
+
+image:
+  heimdall:
+    repository: quay.io/eunomia_upm/heimdall
+    tag: ""            # empty: the chart's appVersion (HEIMDALL_TAG in versions.env)
+  fafnir:
+    repository: quay.io/eunomia_upm/fafnir-wallet
+    tag: v0.2.0        # FAFNIR_TAG in versions.env
+  pullPolicy: IfNotPresent
+
+# Port Heimdall listens on inside the pod.
+httpPort: 1601
+
+# Public URL through the cluster's Gateway (Gateway API HTTPRoute):
+# <release>.<domain>, e.g. authority.eunomia.localtest.me (deploy/kind/gateway.yaml).
+route:
+  enabled: true
+  hostname: ""         # empty: <release name>.<domain>
+  domain: eunomia.localtest.me
+  gateway:
+    name: eunomia
+    namespace: eunomia-gateway
+
+# The URL the authority advertises to agents (credential offers, GNAP).
+# Empty host: the route's hostname (or, without a route, the in-cluster
+# name heimdall.<namespace>.svc.cluster.local). Port empty: the default
+# port of the protocol when behind the Gateway, else httpPort.
+publicUrl:
+  protocol: http
+  host: ""
+  port: ""             # empty: httpPort
+
+# Merged over the rendered authority.yaml, e.g. to change dataspace_id:
+#   config: {issue_config: {ds_config: {dataspace_id: MyDataspace}}}
+config: {}
+
+# Secret with private_key.pem.example, public_key.pem.example and
+# cert.pem.example. Create it with deploy/scripts/new-identity.sh.
+identity:
+  secretName: identity
+
+database:
+  # true: a Postgres in the namespace (the compose `db` service).
+  # false: an external one (RDS, Cloud SQL, CloudNativePG...) at host:port.
+  internal: true
+  host: db
+  port: 5432
+  # Same defaults as static/envs/heimdall/db.env.example.
+  name: standalone_heimdall
+  user: standalone_heimdall
+  password: standalone_heimdall
+  maxConnections: 100
+  image: postgres:18
+  storage: 1Gi
+  storageClass: ""
+
+wallet:
+  # Volume for the keys Fafnir writes (see templates/wallet.yaml).
+  storage: 100Mi
+  storageClass: ""
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {memory: 256Mi}
+
+heimdall:
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {memory: 512Mi}
+
+# Fafnir has no authentication: only heimdall (and its setup) may reach it.
+networkPolicy:
+  enabled: true
+
+service:
+  type: ClusterIP

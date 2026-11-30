@@ -1,0 +1,10 @@
+apiVersion: v2
+name: eunomia-authority
+description: >-
+  An EUNOMIA authority (Heimdall + Fafnir wallet + Postgres), the Kubernetes
+  version of deployment/instances/docker-compose.authority.yaml.
+type: application
+version: 0.1.0
+# Heimdall tag; keep in step with HEIMDALL_TAG in versions.env.
+appVersion: v1.5.0
+home: https://github.com/EunomiaUPM/eunomia-deployment

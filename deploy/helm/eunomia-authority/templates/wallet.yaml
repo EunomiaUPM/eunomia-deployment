@@ -1,0 +1,105 @@
+# The compose `wallet-setup` + `wallet` services: Fafnir, with its setup as an
+# init container so it runs again (idempotently) whenever the pod is recreated.
+#
+# Fafnir writes every private key it creates as a file under VAULT_PATH and
+# keeps only a reference in Postgres (src/modules/key_manager.rs). That
+# directory must outlive the pod, so it is a persistent volume; on an
+# ephemeral filesystem a recreated pod finds references to lost keys.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wallet
+  labels: {{- include "authority.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # the volume is ReadWriteOnce
+  selector:
+    matchLabels: {{- include "authority.selector" (dict "root" . "name" "wallet") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "authority.labels" . | nindent 8 }}
+        {{- include "authority.selector" (dict "root" . "name" "wallet") | nindent 8 }}
+      annotations:
+        checksum/config: {{ include "authority.fafnirConfig" . | sha256sum }}
+    spec:
+      initContainers:
+        - name: vault
+          image: {{ .Values.database.image }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["sh", "-c", "mkdir -p /app/vault/secrets && cp /dbsecret/db.json.example /app/vault/secrets/ && chmod -R a+rwX /app/vault"]
+          volumeMounts:
+            - {name: vault, mountPath: /app/vault}
+            - {name: db, mountPath: /dbsecret, readOnly: true}
+        {{- include "authority.waitForDb" . | nindent 8 }}
+        - name: setup
+          image: {{ include "authority.fafnirImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["setup", "--env-file", "/app/static/fafnir/config.yaml"]
+          env: &env
+            - {name: VAULT_PATH, value: /app/vault/secrets}
+            - {name: VAULT_APP_DB, value: db.json.example}
+            - {name: RUST_BACKTRACE, value: "1"}
+          volumeMounts: &mounts
+            - name: config
+              mountPath: /app/static/fafnir/config.yaml
+              subPath: fafnir.yaml
+            - name: vault
+              mountPath: /app/vault
+      containers:
+        - name: wallet
+          image: {{ include "authority.fafnirImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["start", "--env-file", "/app/static/fafnir/config.yaml"]
+          env: *env
+          volumeMounts: *mounts
+          ports:
+            - name: http
+              containerPort: 7001
+          readinessProbe:
+            httpGet: {path: /readiness, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /readiness, port: http}
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          resources: {{- toYaml .Values.wallet.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: authority-config
+        - name: db
+          secret:
+            secretName: authority-db
+        - name: vault
+          persistentVolumeClaim:
+            claimName: wallet-vault
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: wallet-vault
+  labels: {{- include "authority.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep   # the keys outlive an uninstall
+spec:
+  accessModes: ["ReadWriteOnce"]
+  {{- with .Values.wallet.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.wallet.storage }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wallet
+  labels: {{- include "authority.labels" . | nindent 4 }}
+spec:
+  selector: {{- include "authority.selector" (dict "root" . "name" "wallet") | nindent 4 }}
+  ports:
+    - name: http
+      port: 7001
+      targetPort: http
