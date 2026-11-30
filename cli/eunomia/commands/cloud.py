@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -265,7 +266,9 @@ def up(path: Optional[str]) -> int:
     log.step(f"Data space {ds.name!r}: 1 authority, {len(ds.agents)} agent(s), target {ds.target}, *.{ds.domain}")
     if ds.target == "kind":
         log.info("Cluster: deploy/kind/up.sh (kind + Calico + Envoy Gateway + metrics-server)")
-        _run([str(DEPLOY_DIR / "kind" / "up.sh")], capture=False)
+        r = subprocess.run([str(DEPLOY_DIR / "kind" / "up.sh")], env={**os.environ, "DOMAIN": ds.domain})
+        if r.returncode != 0:
+            raise log.fail("deploy/kind/up.sh failed: see its output above")
     _context(ds)
 
     log.step("Installing the participants")

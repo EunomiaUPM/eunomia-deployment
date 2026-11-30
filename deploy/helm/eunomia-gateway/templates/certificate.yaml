@@ -1,0 +1,16 @@
+{{- if and .Values.tls.enabled .Values.certManager.issuer }}
+# One wildcard certificate for every participant (DNS-01: the issuer must
+# solve challenges for <domain>, e.g. with Route 53).
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: eunomia-wildcard
+  namespace: {{ .Release.Namespace }}
+spec:
+  secretName: {{ .Values.tls.secretName }}
+  dnsNames:
+    - {{ printf "*.%s" .Values.domain | quote }}
+  issuerRef:
+    kind: ClusterIssuer
+    name: {{ .Values.certManager.issuer }}
+{{- end }}

@@ -19,7 +19,7 @@ image:
 httpPort: 1601
 
 # Public URL through the cluster's Gateway (Gateway API HTTPRoute):
-# <release>.<domain>, e.g. authority.eunomia.localtest.me (deploy/kind/gateway.yaml).
+# <release>.<domain>, e.g. authority.eunomia.localtest.me (deploy/helm/eunomia-gateway).
 route:
   enabled: true
   hostname: ""         # empty: <release name>.<domain>
