@@ -1,0 +1,8 @@
+apiVersion: v2
+name: eunomia-gateway
+description: >-
+  The entry point of an EUNOMIA cluster: an Envoy Gateway (Gateway API)
+  listening for *.<domain>, which the participants' HTTPRoutes attach to.
+  Needs Envoy Gateway installed (its CRDs and controller).
+type: application
+version: 0.1.0

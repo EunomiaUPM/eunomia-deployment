@@ -1,0 +1,61 @@
+---
+title: "Operations"
+description: "Status, an end-to-end test, a control plane outage and a load test, and what to look at when something fails."
+---
+
+## Status
+
+```bash
+./eunomia cloud status
+```
+
+Per participant: whether it answers on its URL, the ready replicas of each workload and, for agents, the data plane autoscaler.
+
+## End-to-end test
+
+```bash
+./eunomia cloud test [file] [--provider A] [--consumer B]
+```
+
+1. Publishes the sample backend in the provider's catalog (dataset, HTTP pull distribution, ODRL policy, `NO_AUTH` connector), once.
+2. The consumer reads the catalog and negotiates: the 8 DSP states to `FINALIZED`.
+3. A pull transfer starts; the consumer pulls through the provider's `/dataplane/proxy/<id>`, and the test prints which data plane pod served each request.
+4. The transfer completes.
+
+## Control plane outage
+
+```bash
+./eunomia cloud test --chaos
+```
+
+With the transfer started, the provider's control plane is scaled to 0. Its API answers 503, and pulls through the data plane keep answering 200. The control plane is then scaled back and the transfer completes.
+
+## Load and autoscaling
+
+```bash
+./eunomia cloud test --load 120 --workers 48
+```
+
+Concurrent pulls for 120 seconds; every 15 seconds the test prints the pulls served and the autoscaler's CPU and replicas. On a laptop the provider's data plane goes from 2 to 5 pods in under a minute. Scaling down takes the HPA's default five minutes.
+
+## When something fails
+
+| Symptom | Look at |
+| --- | --- |
+| a participant does not answer | `kubectl -n <name> get pods`, then `kubectl -n <name> logs deploy/<workload> -c <container>` |
+| a pod restarts at boot | its init containers: `kubectl -n <name> logs <pod> -c setup` (or `wait-db`, `wait-wallet`) |
+| `502` from an agent's API | the peer's logs: the agent forwards the peer's error |
+| a new data plane pod fails with `PoolTimedOut` | Postgres connections: raise `database.maxConnections` |
+| `502` everywhere just after Redis was replaced | wait about a minute: the agent pods fail their liveness probe and restart with a new Redis connection |
+
+## Known limitations
+
+| | Effect | Until fixed in the component |
+| --- | --- | --- |
+| ds-agent needs the wallet at boot | the data plane reaches the wallet | `networkPolicy.dataplaneCanReachWallet: true` |
+| ds-agent flushes Redis whenever a pod starts | each new data plane pod empties the cache | tolerated: it reads through to Postgres |
+| console notifications live in the process | one control plane replica | `control.replicas: 1` |
+| agent console login is checked in the browser | the API is open to whoever reaches the URL | keep the Gateway private, or add authentication there |
+| participants use `did:jwk` | no `did:web` yet | |
+
+See the [changelog](/docs/cloud/changelog) for the details behind each one.

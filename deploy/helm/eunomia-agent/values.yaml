@@ -1,0 +1,114 @@
+# EUNOMIA agent. Install one per namespace, with the agent's name as the
+# release name: the services keep the names of the compose file (db, redis,
+# wallet), so static/config/agent/standalone/agent.template.yaml works unchanged.
+
+image:
+  agent:
+    repository: quay.io/eunomia_upm/ds-agent
+    tag: ""            # empty: the chart's appVersion (EUNOMIA_TAG in versions.env)
+  fafnir:
+    repository: quay.io/eunomia_upm/fafnir-wallet
+    tag: v0.2.0        # FAFNIR_TAG in versions.env
+  pullPolicy: IfNotPresent
+
+# Port ds-agent listens on inside the pod.
+httpPort: 1200
+
+# Legal identity for the Gaia-X legal credential: the VAT number must match
+# the organizationIdentifier of the identity certificate. new-identity.sh
+# prints both values for the agent's name.
+identity:
+  secretName: identity
+  legalName: ""        # empty: the release name, capitalised
+  vat: ""              # required
+
+# Public URL through the cluster's Gateway (Gateway API HTTPRoute):
+# <release>.<domain>, e.g. provider.eunomia.localtest.me.
+route:
+  enabled: true
+  hostname: ""
+  domain: eunomia.localtest.me
+  gateway:
+    name: eunomia
+    namespace: eunomia-gateway
+
+# The URL the agent advertises (DSP, GNAP, the data plane endpoints).
+# Empty host: the route's hostname. Port empty: the default port of the
+# protocol when behind the Gateway, else httpPort.
+publicUrl:
+  protocol: http
+  host: ""
+  port: ""
+
+# Control plane: catalog, negotiation, transfer control, identity, BFF and
+# console. One replica: the console's live notifications are kept in the
+# process memory (crates/bff), so they only reach browsers on that replica.
+control:
+  replicas: 1
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {memory: 512Mi}
+
+# Data plane: the same image, serving only /dataplane/proxy/* (the Gateway
+# sends nothing else). The image and arguments are separate so a dedicated
+# data plane binary can replace it; with that binary it will not reach the
+# wallet either (networkPolicy.dataplaneCanReachWallet: false).
+dataplane:
+  enabled: true
+  image: {}            # empty: image.agent; or {repository: ..., tag: ...}
+  args: []             # empty: ["start", "-e", "/app/static/config/agent.yaml"]
+  replicas: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {memory: 512Mi}
+
+database:
+  # true: a Postgres in the namespace (the compose `db` service).
+  # false: an external one (RDS, Cloud SQL, CloudNativePG...) at host:port.
+  internal: true
+  host: db
+  port: 5432
+  # Same defaults as static/envs/agent/db.env.example.
+  name: eunomia_agent
+  user: eunomia_agent
+  password: eunomia_agent
+  # Every ds-agent pod opens ~20 connections (one pool per internal module),
+  # so this bounds how far the data plane can scale: keep it above
+  # (control.replicas + dataplane.autoscaling.maxReplicas) * 20 + 10.
+  # An external database needs the same headroom (or a PgBouncer in front).
+  maxConnections: 250
+  image: postgres:18
+  storage: 1Gi
+  storageClass: ""
+
+redis:
+  image: redis:8-alpine
+  password: ds_core_agent_redis   # the one in agent.template.yaml
+
+wallet:
+  # Volume for the keys Fafnir writes (see templates/wallet.yaml).
+  storage: 100Mi
+  storageClass: ""
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {memory: 256Mi}
+
+networkPolicy:
+  enabled: true
+  # KNOWN LIMITATION, temporary. The stock ds-agent binary connects to the
+  # wallet while it boots, whatever plane it serves: it always builds the
+  # identity module (crates/auth AuthApplication -> ymir FafnirService::new ->
+  # POST wallet:7001/keys/new) and exits if that fails. So the data plane
+  # needs the wallet to start, although no identity request ever reaches it
+  # (the Gateway only sends it /dataplane/proxy/*).
+  # Target: a dedicated data plane binary without the identity module
+  # (dataplane.image / dataplane.args), and then this set to false.
+  dataplaneCanReachWallet: true
+  # Where the Gateway's Envoy pods run: the only outside source the agent
+  # pods accept traffic from.
+  gatewayNamespace: envoy-gateway-system

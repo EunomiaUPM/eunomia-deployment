@@ -1,0 +1,11 @@
+apiVersion: v2
+name: eunomia-agent
+description: >-
+  An EUNOMIA agent (ds-agent + Fafnir wallet + Postgres + Redis), the
+  Kubernetes version of deployment/instances/docker-compose.agent.yaml, with
+  the control plane and the data plane as separate Deployments.
+type: application
+version: 0.1.0
+# ds-agent tag; keep in step with EUNOMIA_TAG in versions.env.
+appVersion: v0.4.0
+home: https://github.com/EunomiaUPM/eunomia-deployment

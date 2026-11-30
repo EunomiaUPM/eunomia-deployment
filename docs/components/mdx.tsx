@@ -5,7 +5,7 @@ import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 import { File, Files, Folder } from 'fumadocs-ui/components/files';
 import type { MDXComponents } from 'mdx/types';
-import { Architecture, Onboarding, Transfers } from '@/components/diagrams';
+import { Architecture, CloudArchitecture, Onboarding, Transfers } from '@/components/diagrams';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -21,6 +21,7 @@ export function getMDXComponents(components?: MDXComponents) {
     Files,
     Folder,
     Architecture,
+    CloudArchitecture,
     Onboarding,
     Transfers,
     ...components,

@@ -307,3 +307,58 @@ class Repo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CloudDataspaceFile(unittest.TestCase):
+    """`eunomia cloud`: the data space file and the Helm values it becomes."""
+
+    def setUp(self):
+        from eunomia.commands import cloud
+
+        self.cloud = cloud
+        self.versions = settings.parse_dotenv((ROOT / "versions.env").read_text())
+
+    def test_example_file_parses(self):
+        try:
+            ds = self.cloud.load(None)
+        except log.Abort:
+            self.skipTest("PyYAML not installed")
+        self.assertEqual(ds.authority.name, "authority")
+        self.assertEqual([a.name for a in ds.agents], ["provider", "consumer"])
+        self.assertEqual(ds.sample_backend, "provider")
+
+    def test_defaults_and_urls(self):
+        ds = self.cloud.parse({"agents": ["alice", "bob"]})
+        self.assertEqual(ds.target, "kind")
+        self.assertEqual(ds.authority.role, "eco")
+        self.assertEqual(ds.peer(ds.agents[0]).url, "http://alice.eunomia.localtest.me")
+
+    def test_rejects_bad_names_duplicates_and_backend(self):
+        with self.assertRaises(log.Abort):
+            self.cloud.parse({"agents": ["Alice"]})
+        with self.assertRaises(log.Abort):
+            self.cloud.parse({"authority": {"name": "x"}, "agents": ["x"]})
+        with self.assertRaises(log.Abort):
+            self.cloud.parse({"agents": ["alice"], "sampleBackend": "bob"})
+        with self.assertRaises(log.Abort):
+            self.cloud.parse({"agents": []})
+
+    def test_values_pin_versions_env_and_merge_the_files_values(self):
+        ds = self.cloud.parse({
+            "domain": "example.org",
+            "protocol": "https",
+            "agents": [{"name": "alice", "values": {"dataplane": {"autoscaling": {"maxReplicas": 9}}}}],
+        })
+        v = self.cloud.values(ds, ds.agents[0], self.versions)
+        self.assertEqual(v["image"]["agent"]["tag"], self.versions["EUNOMIA_TAG"])
+        self.assertEqual(v["image"]["fafnir"]["tag"], self.versions["FAFNIR_TAG"])
+        self.assertEqual(v["route"]["domain"], "example.org")
+        self.assertEqual(v["publicUrl"]["protocol"], "https")
+        self.assertEqual(v["dataplane"]["autoscaling"]["maxReplicas"], 9)
+        a = self.cloud.values(ds, ds.authority, self.versions)
+        self.assertEqual(a["image"]["heimdall"]["tag"], self.versions["HEIMDALL_TAG"])
+        self.assertEqual(a["role"], "eco")
+
+    def test_cloud_command_is_wired(self):
+        args = build_parser().parse_args(["cloud", "test", "--chaos", "--load", "30"])
+        self.assertEqual((args.command, args.action, args.chaos, args.load), ("cloud", "test", True, 30))

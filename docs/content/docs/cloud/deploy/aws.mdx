@@ -1,0 +1,68 @@
+---
+title: "AWS"
+description: "Terraform for EKS and the add-ons the charts expect, then the same eunomia cloud up as locally."
+---
+
+<Callout type="warn">Validated and plan-tested against mocked providers, not yet applied to an AWS account.</Callout>
+
+`deploy/terraform/aws` builds the platform; the data space goes on top with `eunomia cloud up`, unchanged.
+
+| Terraform creates | Why |
+| --- | --- |
+| VPC, 3 AZs, private subnets for nodes, public for the load balancer, one NAT gateway | the network |
+| EKS, amd64 managed node group (`t3.large` ×2, up to 4) | the images are amd64 only |
+| VPC CNI with network policies | wallet isolation |
+| EBS CSI driver, encrypted gp3 default StorageClass, `Retain` | Postgres and wallet volumes |
+| metrics-server add-on | data plane autoscaling |
+| CoreDNS rewrite of `*.<domain>` to the Gateway | agent-to-agent traffic stays in the cluster |
+| Envoy Gateway + `eunomia-gateway` behind an NLB | the entry point |
+| ExternalDNS (with `route53_zone_id`) | each participant's name in Route 53, from its HTTPRoute |
+| cert-manager + Let's Encrypt DNS-01 wildcard (with `tls`) | HTTPS |
+
+AWS rights go to the pods that need them only (EBS CSI, ExternalDNS, cert-manager), through EKS Pod Identity.
+
+## Steps
+
+```bash
+cd deploy/terraform/aws
+cp terraform.tfvars.example terraform.tfvars     # region, domain, Route 53 zone, email
+terraform init
+terraform apply                                   # 15-20 minutes, mostly EKS
+$(terraform output -raw configure_kubectl)
+terraform output -raw dataspace_file              # target, context, domain, protocol
+```
+
+Copy `deploy/dataspace.yaml`, replace its `target`, `domain` and `protocol` with that output, drop `sampleBackend`, and:
+
+```bash
+./eunomia cloud up my-dataspace.yaml
+```
+
+Remove it in reverse: `eunomia cloud down`, so the load balancer and DNS records go first, then `terraform destroy`. Volumes are kept (`Retain`): delete them by hand once the data is no longer needed.
+
+## Variables
+
+| Variable | Default | |
+| --- | --- | --- |
+| `region` | `eu-central-1` | any EU region keeps the data in the EU |
+| `domain` | (required) | participants answer at `<name>.<domain>` |
+| `route53_zone_id` | `""` | the domain's hosted zone; empty: no ExternalDNS, no TLS, point `*.<domain>` at the load balancer yourself |
+| `tls` | `true` | HTTPS; needs `route53_zone_id` and `acme_email` |
+| `acme_email` | `""` | Let's Encrypt contact |
+| `node_instance_types` | `["t3.large"]` | x86_64 only |
+| `node_count` | 2 (2-4) | managed node group size |
+| `kubernetes_version` | `1.34` | |
+
+About 0.40 USD per hour while it runs (EKS, two `t3.large`, NAT gateway, NLB).
+
+## Checks without an account
+
+```bash
+terraform init -backend=false
+terraform validate
+terraform test          # tests/plan.tftest.hcl: plans with DNS + TLS, without DNS, TLS without email
+```
+
+## Other clouds
+
+The split carries over to any cluster with Gateway API: a GKE, AKS, Scaleway or OVHcloud module replaces this one's network, cluster, storage class and load balancer annotations, and `eunomia cloud up` stays the same.

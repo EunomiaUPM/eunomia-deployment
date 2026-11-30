@@ -1,0 +1,31 @@
+# Every participant answers at <name>.<domain>.
+domain: eunomia.localtest.me
+
+# How Envoy is exposed.
+#   kind:  NodePort 30080 (kind maps it to port 80 of the machine)
+#   cloud: LoadBalancer, with the provider's annotations (e.g. an AWS NLB)
+service:
+  type: NodePort
+  nodePort: 30080
+  annotations: {}
+
+# HTTPS on 443 with a wildcard certificate for *.<domain> in this Secret
+# (cert-manager fills it when certManager.issuer is set). HTTP stays on 80.
+tls:
+  enabled: false
+  secretName: eunomia-wildcard-tls
+
+certManager:
+  issuer: ""        # a ClusterIssuer name; empty: no Certificate is created
+  # Create that ClusterIssuer: Let's Encrypt, DNS-01 through Route 53 (the
+  # cert-manager pod needs Route 53 rights, e.g. EKS Pod Identity).
+  letsEncrypt:
+    create: false
+    email: ""
+    server: https://acme-v02.api.letsencrypt.org/directory
+    route53:
+      region: ""
+      hostedZoneID: ""
+
+envoy:
+  replicas: 1

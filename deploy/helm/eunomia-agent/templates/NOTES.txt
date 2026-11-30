@@ -1,0 +1,11 @@
+EUNOMIA agent {{ .Release.Name }} in namespace {{ .Release.Namespace }}.
+
+URL:     {{ include "agent.publicUrl" . }}
+Console: {{ include "agent.publicUrl" . }}/admin/  (with the trailing slash)
+
+Control plane: deployment/agent ({{ .Values.control.replicas }} replica)
+{{- if .Values.dataplane.enabled }}
+Data plane:    deployment/agent-dataplane ({{ if .Values.dataplane.autoscaling.enabled }}{{ .Values.dataplane.autoscaling.minReplicas }}-{{ .Values.dataplane.autoscaling.maxReplicas }} replicas, HPA{{ else }}{{ .Values.dataplane.replicas }} replicas{{ end }}), serves {{ include "agent.publicUrl" . }}/dataplane/proxy/*
+{{- end }}
+
+Watch it start: kubectl -n {{ .Release.Namespace }} get pods -w

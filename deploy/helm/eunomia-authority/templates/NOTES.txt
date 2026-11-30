@@ -1,0 +1,6 @@
+EUNOMIA authority {{ .Release.Name }} ({{ .Values.role }}) in namespace {{ .Release.Namespace }}.
+
+URL:     {{ include "authority.publicUrl" . }}
+Console: {{ include "authority.publicUrl" . }}/admin/  (with the trailing slash)
+
+Watch it start: kubectl -n {{ .Release.Namespace }} get pods -w

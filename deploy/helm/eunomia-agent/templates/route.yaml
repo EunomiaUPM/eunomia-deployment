@@ -1,0 +1,33 @@
+{{- if .Values.route.enabled }}
+# One public URL for the agent; the Gateway splits it by path:
+#   /dataplane/proxy/*  -> data plane (the URL ds-agent hands to consumers)
+#   everything else     -> control plane (DSP, GNAP, API, console)
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: agent
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    - name: {{ .Values.route.gateway.name }}
+      namespace: {{ .Values.route.gateway.namespace }}
+  hostnames:
+    - {{ include "agent.routeHost" . | quote }}
+  rules:
+    {{- if .Values.dataplane.enabled }}
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /dataplane/proxy
+      backendRefs:
+        - name: agent-dataplane
+          port: {{ .Values.httpPort }}
+    {{- end }}
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: agent
+          port: {{ .Values.httpPort }}
+{{- end }}

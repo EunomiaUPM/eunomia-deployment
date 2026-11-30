@@ -1,0 +1,73 @@
+{{- if .Values.dataplane.enabled }}
+# Data plane: the same binary, but the Gateway only sends it /dataplane/proxy/*
+# and the NetworkPolicies keep it away from the wallet. Scales on its own.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-dataplane
+  labels:
+    {{- include "agent.labels" . | nindent 4 }}
+    eunomia.upm.es/plane: data
+spec:
+  {{- if not .Values.dataplane.autoscaling.enabled }}
+  replicas: {{ .Values.dataplane.replicas }}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "agent.selector" (dict "root" . "name" "agent-dataplane") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "agent.labels" . | nindent 8 }}
+        {{- include "agent.selector" (dict "root" . "name" "agent-dataplane") | nindent 8 }}
+        eunomia.upm.es/plane: data
+      annotations:
+        checksum/config: {{ include "agent.config" . | sha256sum }}
+    spec:
+      {{- $args := .Values.dataplane.args | default (list "start" "-e" "/app/static/config/agent.yaml") }}
+      {{- include "agent.podSpec" (dict "root" . "image" (include "agent.dataplaneImage" .) "args" $args "resources" .Values.dataplane.resources) | nindent 6 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-dataplane
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  selector: {{- include "agent.selector" (dict "root" . "name" "agent-dataplane") | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.httpPort }}
+      targetPort: http
+---
+# Keep at least one data plane pod through node drains and upgrades.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: agent-dataplane
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {{- include "agent.selector" (dict "root" . "name" "agent-dataplane") | nindent 6 }}
+{{- if .Values.dataplane.autoscaling.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: agent-dataplane
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: agent-dataplane
+  minReplicas: {{ .Values.dataplane.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.dataplane.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.dataplane.autoscaling.targetCPUUtilizationPercentage }}
+{{- end }}
+{{- end }}

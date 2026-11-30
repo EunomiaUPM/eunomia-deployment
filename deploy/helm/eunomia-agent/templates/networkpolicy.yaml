@@ -1,0 +1,91 @@
+{{- if .Values.networkPolicy.enabled }}
+# Fafnir has no authentication and keeps the keys: only the control plane
+# may call it, plus the data plane while it runs the stock ds-agent binary
+# (see networkPolicy.dataplaneCanReachWallet in values.yaml).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: wallet
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "agent.selector" (dict "root" . "name" "wallet") | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "agent.selector" (dict "root" . "name" "agent") | nindent 14 }}
+        {{- if and .Values.dataplane.enabled .Values.networkPolicy.dataplaneCanReachWallet }}
+        - podSelector:
+            matchLabels: {{- include "agent.selector" (dict "root" . "name" "agent-dataplane") | nindent 14 }}
+        {{- end }}
+      ports:
+        - port: 7001
+---
+# Redis: both planes.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: redis
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "agent.selector" (dict "root" . "name" "redis") | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "agent.selector" (dict "root" . "name" "agent") | nindent 14 }}
+        - podSelector:
+            matchLabels: {{- include "agent.selector" (dict "root" . "name" "agent-dataplane") | nindent 14 }}
+      ports:
+        - port: 6379
+{{- if .Values.database.internal }}
+---
+# Postgres: both planes and the wallet.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "agent.selector" (dict "root" . "name" "db") | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        {{- range list "agent" "agent-dataplane" "wallet" }}
+        - podSelector:
+            matchLabels: {{- include "agent.selector" (dict "root" $ "name" .) | nindent 14 }}
+        {{- end }}
+      ports:
+        - port: 5432
+{{- end }}
+---
+# The agent pods only take traffic from the Gateway and from each other
+# (kubelet probes are always allowed).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agent-ingress
+  labels: {{- include "agent.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: [agent, agent-dataplane]
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Values.networkPolicy.gatewayNamespace }}
+        - podSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values: [agent, agent-dataplane]
+      ports:
+        - port: {{ .Values.httpPort }}
+{{- end }}

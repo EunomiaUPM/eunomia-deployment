@@ -1,0 +1,78 @@
+---
+title: "Changelog"
+description: "What the cloud-native deployment added, what it changed in the repository, and what it found in the components on the way."
+---
+
+## Unreleased: cloud-native deployment (2026-11-30)
+
+### Added
+
+**Helm charts** (`deploy/helm/`)
+
+- `eunomia-authority`: Heimdall, Fafnir and Postgres, `role: eco | dataspace`, rendered from `static/config/heimdall/standalone`.
+- `eunomia-agent`: ds-agent as a control plane (`agent`) and a data plane (`agent-dataplane`, with HPA and PodDisruptionBudget), Fafnir, Postgres and Redis, rendered from `static/config/agent/standalone`.
+- `eunomia-gateway`: the cluster's entry point (Envoy Gateway): NodePort on kind, a load balancer in a cloud, optional HTTPS listener with a cert-manager wildcard certificate and Let's Encrypt DNS-01 issuer.
+- In every chart: setup steps as init containers, readiness and liveness probes, waits on Postgres and the wallet, persistent volumes, NetworkPolicies, an `HTTPRoute` per participant, image tags overridable from `versions.env`.
+
+**Local cluster** (`deploy/kind/`)
+
+- `up.sh`: kind, Calico, Envoy Gateway, the Gateway chart, the CoreDNS rewrite and metrics-server, idempotent.
+- `cluster.yaml`: kind with ports 80/443 mapped to the Gateway, cgroup v1 allowed (WSL2), default CNI off.
+- `coredns-rewrite.sh`: `*.<domain>` resolves to the Gateway inside the cluster.
+- `sample-backend.yaml`: a fixed JSON backend served by Envoy, readable only by one agent's data plane, to test exchanges without the demo factory.
+
+**CLI**: `eunomia cloud`
+
+- `up [file]`: cluster (kind) or kubectl context, an identity Secret and a Helm release per participant, wait until every one answers on its public URL, onboarding and GNAP logins with the existing `onboard` steps. Safe to re-run.
+- `status`, `test` (publish, negotiate, pull through the data plane; `--chaos` takes the provider's control plane down mid-transfer, `--load N` drives the autoscaler) and `down`.
+- `deploy/dataspace.yaml`: the example data space file.
+- Unit tests for the file and the Helm values it becomes; the CLI reference regenerated.
+
+**AWS** (`deploy/terraform/aws/`)
+
+- VPC, EKS with amd64 nodes, VPC CNI network policies, EBS CSI driver with an encrypted gp3 default class, metrics-server, Envoy Gateway and the Gateway chart behind an NLB, ExternalDNS and cert-manager through EKS Pod Identity, the CoreDNS rewrite.
+- `terraform test` plans against mocked providers: with DNS and TLS, without DNS, and TLS without an email (rejected).
+
+**Scripts**: `deploy/scripts/new-identity.sh` creates a participant's identity Secret with the same subject (legal name, VAT number) as `eunomia agent add`.
+
+### Changed
+
+- `pyproject.toml`: optional dependency `cloud = ["pyyaml"]`; the rest of the CLI keeps no dependencies.
+- Documentation: this section.
+
+### Verified
+
+On a local kind cluster with one authority and two agents:
+
+- onboarding and GNAP login; the 8 DSP negotiation states in 0.3 to 0.8 s;
+- HTTP pull through `/dataplane/proxy`, spread over the data plane pods;
+- pulls keep working with the control plane scaled to 0 (its API answers 503);
+- the data plane autoscaled from 2 to 5 pods under load: 35,674 pulls, no errors;
+- pods and Postgres restarted without losing identities, credentials or connections; Redis replaced without touching the agents: they fail their liveness probe, restart by themselves within about a minute, and exchanges resume;
+- the wallet unreachable from pods other than its agent's;
+- a second data space (three new participants) installed and onboarded in about 40 s next to the first, and removed without touching it.
+
+The AWS module is validated and plan-tested, not applied to an account.
+
+### Found in the components
+
+Kept here because each one shaped the charts. Workarounds are in place; the proper fixes belong to ds-agent and Fafnir. Each is written up as an issue for its repository, with file, line and reproduction, in [`deploy/issues/`](https://github.com/EunomiaUPM/eunomia-deployment/tree/main/deploy/issues).
+
+| Component | Finding | Workaround in the charts |
+| --- | --- | --- |
+| ds-agent | Connects to the wallet at boot whatever it serves (`AuthApplication` → `FafnirService::new` → `POST /keys/new`), so a data plane cannot start without wallet access | `networkPolicy.dataplaneCanReachWallet: true` until a data-plane-only binary exists |
+| ds-agent | Opens its Redis connection once at boot and never reopens it: after Redis is replaced every cached call fails, while `/readiness` still answers 200 | Liveness probe on `/api/v1/catalog-agent/catalogs/main`, which fails then: Kubernetes restarts the pods |
+| ds-agent | Every pod runs `FLUSHALL` on Redis at boot | Tolerated: the transfer cache reads through to Postgres |
+| ds-agent | About 20 Postgres connections per pod (one pool per module) | `database.maxConnections: 250` |
+| ds-agent | Console notifications live in the process | One control plane replica |
+| ds-agent | Console login is checked in the browser only | Reachable through the Gateway only |
+| Fafnir | Writes private keys as files under `VAULT_PATH`, references in Postgres: a recreated container loses them (also with `docker compose down/up`) | The wallet's vault directory on a volume |
+| Fafnir | With `is_docker: true` it rewrites `localhost` and `127.0.0.1` in every URL it calls | Domain `*.localtest.me`, not `*.localhost` |
+| Redis 8 image | Its modules (JSON) load from the entrypoint; a Kubernetes `command` skips it | The chart sets `args` |
+| kind on WSL2 | cgroup v1; kindnet cannot enforce NetworkPolicies on that kernel | `failCgroupV1: false`, Calico |
+
+### Open
+
+- A data-plane-only ds-agent binary, so the data plane never reaches the wallet.
+- Observability: negotiation latency, identity store health, dashboards.
+- Authentication on the consoles and APIs at the Gateway; `did:web`; managed Postgres.
