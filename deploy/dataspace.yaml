@@ -1,0 +1,42 @@
+# A data space on Kubernetes, for `./eunomia cloud up` (and status, test, down).
+#
+# One authority and any number of agents, one namespace each. Every
+# participant answers at <protocol>://<name>.<domain>. Image tags come from
+# versions.env; `values` go to the participant's Helm chart as they are
+# (deploy/helm/eunomia-{authority,agent}/values.yaml lists them).
+
+name: demo
+
+# kind: a local cluster, created if missing (deploy/kind/up.sh).
+# context: the cluster of a kubectl context (EKS, GKE, AKS...), which must
+#   already run a Gateway named "eunomia" in namespace eunomia-gateway and
+#   resolve *.<domain> to it (deploy/terraform does that on AWS).
+target: kind
+# context: arn:aws:eks:eu-west-1:123456789012:cluster/eunomia
+
+# *.localtest.me is public DNS for 127.0.0.1: no setup on this machine.
+domain: eunomia.localtest.me
+protocol: http
+
+authority:
+  name: authority
+  role: eco          # eco: also issues the Gaia-X label credential; or dataspace
+
+agents:
+  - name: provider
+    values:
+      dataplane:
+        autoscaling: {minReplicas: 2, maxReplicas: 5}
+  - name: consumer
+    values:
+      dataplane:
+        autoscaling: {minReplicas: 1, maxReplicas: 3}
+
+# Credentials for every agent from the authority, then a GNAP login between
+# every pair of agents (the steps of `eunomia onboard` and `eunomia login`).
+onboard: true
+login: true
+
+# A small data backend only this agent's data plane may read, for
+# `eunomia cloud test` (deploy/kind/sample-backend.yaml).
+sampleBackend: provider

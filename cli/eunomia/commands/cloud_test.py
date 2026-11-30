@@ -1,14 +1,11 @@
-#!/usr/bin/env python3
-"""End-to-end exchange between two agents in Kubernetes, through both planes.
-
-    deploy/scripts/e2e.py --provider provider --consumer consumer [--chaos]
+"""`eunomia cloud test`: an exchange between two agents in Kubernetes, through both planes.
 
   Publish      the sample backend (deploy/kind/sample-backend.yaml) in the
                provider's catalog: dataset, HTTP pull distribution, the
                policy template of static/policy_templates, a NO_AUTH pull
                connector. Skipped when already there.
   Negotiate    the 8 DSP states, REQUESTED -> FINALIZED (exchange.Session,
-               the CLI's own, as `eunomia demo test` uses it).
+               as `eunomia demo test` uses it).
   Transfer     HTTP pull: REQUESTED -> STARTED, then GETs on the provider's
                /dataplane/proxy/<id>, which the Gateway sends to the data
                plane pods; prints which pod served each one.
@@ -23,19 +20,15 @@ the provider's public URL.
 
 from __future__ import annotations
 
-import argparse
 import json
 import subprocess
-import sys
 import time
-from pathlib import Path
 from typing import Dict, List
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "cli"))
+from .. import catalog, exchange, http, log, settings
+from .onboard import Peer
 
-from eunomia import catalog, exchange, http, log  # noqa: E402
-from eunomia.commands.onboard import Peer  # noqa: E402
+ROOT = settings.REPO_ROOT
 
 TITLE = "Air quality sensors (sample backend)"
 BACKEND = "http://sensors.backends.svc.cluster.local:8080/readings"
@@ -181,24 +174,9 @@ def load(provider: Peer, url: str, seconds: int, workers: int) -> None:
     log.ok(f"  {counts['ok']} pulls served, {counts['err']} errors")
 
 
-def main() -> int:
-    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--provider", default="provider")
-    p.add_argument("--consumer", default="consumer")
-    p.add_argument("--domain", default="eunomia.localtest.me")
-    p.add_argument("--pulls", type=int, default=6)
-    p.add_argument("--chaos", action="store_true", help="take the provider's control plane down mid-transfer")
-    p.add_argument("--load", type=int, metavar="SECONDS", help="load the data plane for SECONDS and watch the HPA")
-    p.add_argument("--workers", type=int, default=32, help="concurrent pullers for --load")
-    p.add_argument("-v", "--verbose", action="store_true")
-    args = p.parse_args()
-    exchange.verbose(args.verbose)
-
-    def peer(name: str) -> Peer:
-        url = f"http://{name}.{args.domain}"
-        return Peer(name, url, url)
-
-    provider, consumer = peer(args.provider), peer(args.consumer)
+def run(provider: Peer, consumer: Peer, pulls: int = 6, chaos_mode: bool = False,
+        load_seconds: int = 0, workers: int = 32, verbose: bool = False) -> int:
+    exchange.verbose(verbose)
     publish(provider)
 
     s = exchange.Session(consumer, provider)
@@ -217,22 +195,18 @@ def main() -> int:
     log.info(f"  dataplane URL: {url}")
 
     before = dataplane_hits(provider.name)
-    log.step(f"Pulling {args.pulls} times through {provider.name}'s data plane")
-    pull(url, args.pulls, "pull")
+    log.step(f"Pulling {pulls} times through {provider.name}'s data plane")
+    pull(url, pulls, "pull")
     after = dataplane_hits(provider.name)
     for pod in sorted(after):
         log.info(f"  {pod}: {after[pod] - before.get(pod, 0)} request(s)")
 
-    if args.chaos:
+    if chaos_mode:
         chaos(provider, url)
-    if args.load:
-        load(provider, url, args.load, args.workers)
+    if load_seconds:
+        load(provider, url, load_seconds, workers)
 
     log.step("Completing the transfer")
     s.complete(pids)
     log.ok(f"\n{consumer.name} got the data of {provider.name} through its data plane, under agreement {agreement}")
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

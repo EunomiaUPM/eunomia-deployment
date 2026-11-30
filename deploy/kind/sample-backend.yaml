@@ -94,11 +94,12 @@ spec:
   ports:
     - {name: http, port: 8080, targetPort: http}
 ---
-# Only the provider's data plane may read the backend.
+# Only the provider's data plane may read the backend. One policy per agent
+# allowed (`eunomia cloud` writes sensors-<agent> for its sampleBackend).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: sensors
+  name: sensors-provider
   namespace: backends
 spec:
   podSelector:

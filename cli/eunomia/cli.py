@@ -7,7 +7,7 @@ import sys
 from typing import List, Optional
 
 from . import __version__, catalog, extensions, log, notebooks, settings
-from .commands import doctor, images, instances, onboard, restart, stack
+from .commands import cloud, doctor, images, instances, onboard, restart, stack
 
 EPILOG = """\
 eunomia is a hypervisor of instances: authorities and agents. Every agent can
@@ -137,6 +137,28 @@ def build_parser(builtin_extensions_only: bool = False) -> argparse.ArgumentPars
     pp.add_argument("kind", choices=settings.KINDS)
     _add_logs(pp)
 
+    # -- Kubernetes --------------------------------------------------------------
+    p = sub.add_parser("cloud", help="a whole data space on Kubernetes from one file (deploy/dataspace.yaml)")
+    ksub = p.add_subparsers(dest="action", metavar="<action>")
+    ksub.required = True
+    file_help = "data space file (default: deploy/dataspace.yaml)"
+    kp = ksub.add_parser("up", help="cluster (kind), participants, onboarding and logins; safe to re-run")
+    kp.add_argument("file", nargs="?", help=file_help)
+    kp = ksub.add_parser("status", help="releases, pods, URLs and the data plane autoscaler")
+    kp.add_argument("file", nargs="?", help=file_help)
+    kp = ksub.add_parser("test", help="publish, negotiate and pull through the data plane")
+    kp.add_argument("file", nargs="?", help=file_help)
+    kp.add_argument("--provider", help="default: the first agent")
+    kp.add_argument("--consumer", help="default: the second agent")
+    kp.add_argument("--pulls", type=int, default=6, help="pulls through the data plane (default 6)")
+    kp.add_argument("--chaos", action="store_true", help="take the provider's control plane down mid-transfer")
+    kp.add_argument("--load", type=int, default=0, metavar="SECONDS", help="load the data plane and watch its autoscaler")
+    kp.add_argument("--workers", type=int, default=32, help="concurrent pullers for --load (default 32)")
+    kp.add_argument("-v", "--verbose", action="store_true", help="dump every request and response")
+    kp = ksub.add_parser("down", help="uninstall every participant of the file, data and identities included")
+    kp.add_argument("file", nargs="?", help=file_help)
+    kp.add_argument("-y", "--yes", action="store_true", help="do not ask")
+
     p = sub.add_parser("restart", help="restart instances: remote ones over SSH, local ones here")
     p.add_argument("names", nargs="+", metavar="name")
     p.add_argument("-n", "--dry-run", action="store_true", help="print the SSH commands instead")
@@ -152,6 +174,27 @@ def build_parser(builtin_extensions_only: bool = False) -> argparse.ArgumentPars
 
 def _agent(name: str) -> onboard.Peer:
     return instances.get(name, "agent").peer
+
+
+def _cloud(args: argparse.Namespace) -> int:
+    if args.action == "up":
+        return cloud.up(args.file)
+    if args.action == "status":
+        return cloud.status(args.file)
+    if args.action == "down":
+        return cloud.down(args.file, args.yes)
+    from .commands import cloud_test
+
+    ds = cloud.load(args.file)
+    names = [a.name for a in ds.agents]
+    provider = args.provider or names[0]
+    consumer = args.consumer or (names[1] if len(names) > 1 else None)
+    if not consumer or provider == consumer or not {provider, consumer} <= set(names):
+        raise log.fail(f"Name two different agents of the file: {', '.join(names)}")
+    by_name = {a.name: a for a in ds.agents}
+    return cloud_test.run(
+        ds.peer(by_name[provider]), ds.peer(by_name[consumer]), args.pulls, args.chaos, args.load, args.workers, args.verbose
+    )
 
 
 def dispatch(args: argparse.Namespace) -> int:
@@ -203,6 +246,8 @@ def dispatch(args: argparse.Namespace) -> int:
             return stack.prod_status(args.kind)
         else:
             return stack.prod_logs(args.kind, args.follow, args.tail, args.services)
+    elif cmd == "cloud":
+        return _cloud(args)
     elif cmd == "restart":
         return restart.restart(args.names, args.dry_run)
     elif cmd == "images":

@@ -33,26 +33,39 @@ their compose names (`db`, `redis`, `wallet`), so the templates work unchanged.
 | `ports:` + `host.docker.internal` | Gateway API `HTTPRoute`, `http://<name>.eunomia.localtest.me` from everywhere |
 | Docker network isolation | NetworkPolicies: only the control plane reaches the wallet, only the Gateway reaches the agents |
 
-## Local cluster
+## A data space in one command
 
-Needs Docker, [kind](https://kind.sigs.k8s.io), kubectl and Helm.
+Needs Docker, [kind](https://kind.sigs.k8s.io), kubectl, Helm and PyYAML
+(`pip install pyyaml`). `deploy/dataspace.yaml` describes the data space: one
+authority, the agents, the domain and Helm values per participant.
+
+```sh
+./eunomia cloud up                 # cluster + participants + onboarding + GNAP logins (re-runnable)
+./eunomia cloud status             # releases, pods, URLs, data plane autoscaler
+./eunomia cloud test               # publish, negotiate, pull through the data plane
+./eunomia cloud test --chaos       # ...with the provider's control plane down
+./eunomia cloud test --load 120    # ...under load: watch the HPA add data plane pods
+./eunomia cloud down               # uninstall it all, data and identities included
+```
+
+Another file, another data space: `./eunomia cloud up my-dataspace.yaml`. Two
+data spaces can share a cluster as long as participant names differ.
+`target: context` deploys to the cluster of a kubectl context instead of kind
+(see `terraform/` for AWS).
+
+From a fresh kind cluster with the images already pulled, three participants
+are installed, answering and onboarded in about 40 seconds.
+
+### By hand
+
+What `eunomia cloud up` runs, for a single participant:
 
 ```sh
 deploy/kind/up.sh                              # kind + Calico + Envoy Gateway + metrics-server
-
 deploy/scripts/new-identity.sh authority authority
 helm install authority deploy/helm/eunomia-authority -n authority
-
-for a in provider consumer; do
-  helm install $a deploy/helm/eunomia-agent -n $a $(deploy/scripts/new-identity.sh $a $a)
-done
-
-deploy/scripts/onboard.py provider consumer   # credentials + GNAP login (the CLI's own steps)
-
+helm install provider deploy/helm/eunomia-agent -n provider $(deploy/scripts/new-identity.sh provider provider)
 kubectl apply -f deploy/kind/sample-backend.yaml
-deploy/scripts/e2e.py                          # publish, negotiate, pull through the data plane
-deploy/scripts/e2e.py --chaos                  # ...with the provider's control plane down
-deploy/scripts/e2e.py --load 120               # ...under load: watch the HPA add data plane pods
 ```
 
 | | URL | Console login |

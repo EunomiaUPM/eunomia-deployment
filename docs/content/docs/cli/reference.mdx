@@ -304,6 +304,76 @@ options:
   --tail TAIL        lines per container (default: 200, or 'all')
 ```
 
+## `eunomia cloud`
+
+A whole data space on Kubernetes from one file (deploy/dataspace.yaml).
+
+### `eunomia cloud up`
+
+Cluster (kind), participants, onboarding and logins; safe to re-run.
+
+```text
+eunomia cloud up [-h] [file]
+
+positional arguments:
+  file        data space file (default: deploy/dataspace.yaml)
+
+options:
+  -h, --help  show this help message and exit
+```
+
+### `eunomia cloud status`
+
+Releases, pods, URLs and the data plane autoscaler.
+
+```text
+eunomia cloud status [-h] [file]
+
+positional arguments:
+  file        data space file (default: deploy/dataspace.yaml)
+
+options:
+  -h, --help  show this help message and exit
+```
+
+### `eunomia cloud test`
+
+Publish, negotiate and pull through the data plane.
+
+```text
+eunomia cloud test [-h] [--provider PROVIDER] [--consumer CONSUMER] [--pulls PULLS]
+                          [--chaos] [--load SECONDS] [--workers WORKERS] [-v]
+                          [file]
+
+positional arguments:
+  file                 data space file (default: deploy/dataspace.yaml)
+
+options:
+  -h, --help           show this help message and exit
+  --provider PROVIDER  default: the first agent
+  --consumer CONSUMER  default: the second agent
+  --pulls PULLS        pulls through the data plane (default 6)
+  --chaos              take the provider's control plane down mid-transfer
+  --load SECONDS       load the data plane and watch its autoscaler
+  --workers WORKERS    concurrent pullers for --load (default 32)
+  -v, --verbose        dump every request and response
+```
+
+### `eunomia cloud down`
+
+Uninstall every participant of the file, data and identities included.
+
+```text
+eunomia cloud down [-h] [-y] [file]
+
+positional arguments:
+  file        data space file (default: deploy/dataspace.yaml)
+
+options:
+  -h, --help  show this help message and exit
+  -y, --yes   do not ask
+```
+
 ## `eunomia restart`
 
 Restart instances: remote ones over SSH, local ones here.

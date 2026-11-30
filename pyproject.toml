@@ -9,6 +9,10 @@ description = "Deploy, onboard and try an EUNOMIA dataspace"
 requires-python = ">=3.8"
 dependencies = []
 
+[project.optional-dependencies]
+# `eunomia cloud` reads deploy/dataspace.yaml
+cloud = ["pyyaml"]
+
 [project.scripts]
 eunomia = "eunomia.cli:main"
 
