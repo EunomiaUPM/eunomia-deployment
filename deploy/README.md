@@ -107,6 +107,8 @@ Both take `route.domain` / `publicUrl.*` for the URL they advertise, and
 
 ## Known limitations, and what ds-agent / Fafnir could fix
 
+Each one is written up as an issue for its repository in [`issues/`](issues/).
+
 | Finding | Workaround here | Proper fix |
 |---|---|---|
 | The ds-agent binary connects to the wallet at boot whatever it serves (`AuthApplication` → `FafnirService::new` → `POST /keys/new`), so the data plane cannot start without the wallet | `networkPolicy.dataplaneCanReachWallet: true` (temporary) | A data plane binary without the identity module; then `dataplane.image`/`args` and the flag to `false` |
