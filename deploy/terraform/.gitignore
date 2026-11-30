@@ -1,0 +1,7 @@
+# Terraform working files, state and real variables (credentials, zone ids)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log

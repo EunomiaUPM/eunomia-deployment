@@ -1,0 +1,9 @@
+# cp terraform.tfvars.example terraform.tfvars, then: terraform init && terraform apply
+region          = "eu-central-1"
+name            = "eunomia"
+domain          = "dataspace.example.org"
+route53_zone_id = "Z0123456789ABCDEFGHIJ"
+acme_email      = "ops@example.org"
+# tls           = true
+# node_instance_types = ["t3.large"]
+# node_count          = { desired = 2, min = 2, max = 4 }

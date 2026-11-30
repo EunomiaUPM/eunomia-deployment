@@ -89,10 +89,18 @@ over the data plane pods; pulls keep working with the control plane scaled to
 no failed pulls; pods, Redis and Postgres restarting without losing identities
 or credentials; the wallet unreachable from anything but the control plane.
 
+## Clouds
+
+`deploy/terraform/aws`: VPC, EKS (amd64 nodes), EBS volumes, network policies,
+metrics-server, the same Gateway chart behind an NLB, ExternalDNS and a Let's
+Encrypt wildcard certificate. Then `eunomia cloud up` with `target: context`.
+Validated and plan-tested against mocked providers, not applied (see its README).
+
 ## Charts
 
 - `helm/eunomia-authority`: Heimdall + Fafnir + Postgres. `role: eco | dataspace`.
 - `helm/eunomia-agent`: ds-agent (control plane + data plane) + Fafnir + Postgres + Redis.
+- `helm/eunomia-gateway`: the cluster's entry point (Envoy Gateway): NodePort on kind, a load balancer in a cloud, optional HTTPS.
 
 Both take `route.domain` / `publicUrl.*` for the URL they advertise, and
 `database.internal: false` + `database.host` for an external Postgres.
