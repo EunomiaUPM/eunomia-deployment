@@ -46,7 +46,7 @@ Concurrent pulls for 120 seconds; every 15 seconds the test prints the pulls ser
 | a pod restarts at boot | its init containers: `kubectl -n <name> logs <pod> -c setup` (or `wait-db`, `wait-wallet`) |
 | `502` from an agent's API | the peer's logs: the agent forwards the peer's error |
 | a new data plane pod fails with `PoolTimedOut` | Postgres connections: raise `database.maxConnections` |
-| the agent answers but its catalog fails after Redis was replaced | restart the agent: `kubectl -n <name> rollout restart deploy/agent deploy/agent-dataplane` |
+| `502` everywhere just after Redis was replaced | wait about a minute: the agent pods fail their liveness probe and restart with a new Redis connection |
 
 ## Known limitations
 

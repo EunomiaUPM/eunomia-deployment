@@ -16,7 +16,7 @@ Install a participant per namespace, with its name as release name. `eunomia clo
 | compose (`deployment/instances/`) | Kubernetes |
 | --- | --- |
 | `db` (postgres:18 + volume) | StatefulSet + PersistentVolumeClaim, or an external database |
-| `redis` | Deployment + PersistentVolumeClaim (append-only file) |
+| `redis` | Deployment, a cache (the agents' liveness probe restarts them when Redis is replaced) |
 | `*-setup` (run once) | init containers, run again (idempotently) whenever a pod starts |
 | `wallet`, `heimdall`, `agent` | Deployments with readiness and liveness probes on `/readiness` |
 | `agent` (one container) | `agent` + `agent-dataplane`, the same image |

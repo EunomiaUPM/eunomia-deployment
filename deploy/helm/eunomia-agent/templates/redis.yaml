@@ -1,9 +1,7 @@
-# The compose `redis` service. Mostly a cache, but not only: at boot ds-agent
-# stores there which catalog is the main one, and does not read it back from
-# Postgres when it is missing. A Redis that restarts empty leaves the agents
-# without a catalog until they restart too. So Redis persists to a volume
-# (append-only file) and comes back with its data. ds-agent flushes it
-# whenever one of its pods starts, and refills it during that pod's boot.
+# The compose `redis` service: a cache, which ds-agent reads through to
+# Postgres and flushes whenever one of its pods starts. Nothing to persist.
+# ds-agent does not reconnect to a replaced Redis: the agent pods' liveness
+# probe restarts them when that happens (templates/_helpers.tpl).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -11,8 +9,6 @@ metadata:
   labels: {{- include "agent.labels" . | nindent 4 }}
 spec:
   replicas: 1
-  strategy:
-    type: Recreate   # the volume is ReadWriteOnce
   selector:
     matchLabels: {{- include "agent.selector" (dict "root" . "name" "redis") | nindent 6 }}
   template:
@@ -31,7 +27,7 @@ spec:
                 secretKeyRef: {name: agent-redis, key: password}
           # args, not command: the image's entrypoint must run, it is what
           # loads the Redis 8 modules (ds-agent's data plane cache needs JSON.SET).
-          args: ["redis-server", "--requirepass", "$(REDIS_PASSWORD)", "--user", "admin", "on", ">$(REDIS_PASSWORD)", "~*", "+@all", "--appendonly", "yes", "--dir", "/data"]
+          args: ["redis-server", "--requirepass", "$(REDIS_PASSWORD)", "--user", "admin", "on", ">$(REDIS_PASSWORD)", "~*", "+@all"]
           ports:
             - name: redis
               containerPort: 6379
@@ -42,29 +38,9 @@ spec:
           livenessProbe:
             tcpSocket: {port: redis}
             periodSeconds: 10
-          volumeMounts:
-            - {name: data, mountPath: /data}
           resources:
             requests: {cpu: 20m, memory: 32Mi}
             limits: {memory: 256Mi}
-      volumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: redis-data
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: redis-data
-  labels: {{- include "agent.labels" . | nindent 4 }}
-spec:
-  accessModes: ["ReadWriteOnce"]
-  {{- with .Values.redis.storageClass }}
-  storageClassName: {{ . }}
-  {{- end }}
-  resources:
-    requests:
-      storage: {{ .Values.redis.storage }}
 ---
 apiVersion: v1
 kind: Secret

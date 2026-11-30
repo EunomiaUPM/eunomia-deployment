@@ -70,6 +70,6 @@ Fafnir has no authentication and holds the participant's private keys, so the ne
 | Participant identity (keys, certificate) | Secret `identity` | pod and node loss |
 | Credentials, catalog, contracts, transfers | Postgres, on a volume | pod loss, restart |
 | Wallet keys | Fafnir's vault directory, on a volume | pod loss, restart |
-| Cache, including the main catalog pointer | Redis, append-only file on a volume | pod loss, restart |
+| Cache | Redis, in memory | it is rebuilt from Postgres; when Redis is replaced the agents' liveness probe restarts them, since ds-agent does not reconnect |
 
-Readiness and liveness probes use the services' own `/readiness` endpoints; init containers wait for Postgres and the wallet as `depends_on` did in compose.
+Readiness probes use the services' own `/readiness` endpoints, and so do the liveness probes, except the agent's: it checks `/api/v1/catalog-agent/catalogs/main`, which also fails when the pod has lost Redis. Init containers wait for Postgres and the wallet as `depends_on` did in compose.

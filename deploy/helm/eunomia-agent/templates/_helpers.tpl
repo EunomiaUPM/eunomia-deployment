@@ -138,10 +138,15 @@ containers:
     readinessProbe:
       httpGet: {path: /api/v1/readiness, port: http}
       periodSeconds: 5
+    # Not /readiness: ds-agent opens its Redis connection once, at boot, and
+    # never reopens it. When Redis is replaced, /readiness still answers 200
+    # while every cached call fails. The main catalog goes through Redis, so it
+    # answers 500 then, and the pod is restarted with a fresh connection.
     livenessProbe:
-      httpGet: {path: /api/v1/readiness, port: http}
-      initialDelaySeconds: 30
+      httpGet: {path: /api/v1/catalog-agent/catalogs/main, port: http}
+      initialDelaySeconds: 60
       periodSeconds: 10
+      failureThreshold: 3
     resources: {{- toYaml .resources | nindent 6 }}
 volumes:
   - name: config

@@ -22,7 +22,7 @@ their compose names (`db`, `redis`, `wallet`), so the templates work unchanged.
 | compose | Kubernetes |
 |---|---|
 | `db` (postgres:18 + volume) | StatefulSet + PersistentVolumeClaim, or an external database (`database.internal: false`) |
-| `redis` | Deployment + PersistentVolumeClaim (append-only file; see below why) |
+| `redis` | Deployment (a cache; see below what happens when it is replaced) |
 | `*-setup` (run once) | init containers: they run again, idempotently, whenever a pod is recreated |
 | `wallet`, `heimdall`, `agent` | Deployments with readiness/liveness probes: Kubernetes restarts what fails |
 | `agent` (one container) | two Deployments of the same image: `agent` (control plane) and `agent-dataplane` |
@@ -111,7 +111,7 @@ Both take `route.domain` / `publicUrl.*` for the URL they advertise, and
 |---|---|---|
 | The ds-agent binary connects to the wallet at boot whatever it serves (`AuthApplication` → `FafnirService::new` → `POST /keys/new`), so the data plane cannot start without the wallet | `networkPolicy.dataplaneCanReachWallet: true` (temporary) | A data plane binary without the identity module; then `dataplane.image`/`args` and the flag to `false` |
 | Fafnir writes private keys as files under `VAULT_PATH` and keeps only references in Postgres; a recreated container loses them (also with `docker compose down/up`) | Persistent volume for the wallet's vault directory | Keys in the database or a real Vault |
-| ds-agent keeps boot-time state in Redis (the main catalog) and does not read it back from Postgres; a Redis restarted empty breaks the agent until it restarts | Redis persists to a volume | Read-through from Postgres for every cached entity |
+| ds-agent opens its Redis connection once, at boot, and never reopens it: when Redis is replaced every cached call fails while `/readiness` still answers 200 | The agent pods' liveness probe is `/api/v1/catalog-agent/catalogs/main`, which fails then, so Kubernetes restarts them | Reconnect to Redis (e.g. a connection manager) |
 | Every ds-agent pod runs `FLUSHALL` on Redis at boot, so each new data plane pod empties the shared cache | Tolerated: the transfer cache reads through to Postgres | Flush only on `setup`, or only the pod's own keys |
 | Each ds-agent pod opens ~20 Postgres connections (one pool per module) | `database.maxConnections: 250` | Configurable pool sizes / one shared pool |
 | The console's live notifications live in the process (BFF broadcast channel) | One control plane replica | Redis pub/sub |

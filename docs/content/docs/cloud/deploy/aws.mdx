@@ -12,7 +12,7 @@ description: "Terraform for EKS and the add-ons the charts expect, then the same
 | VPC, 3 AZs, private subnets for nodes, public for the load balancer, one NAT gateway | the network |
 | EKS, amd64 managed node group (`t3.large` ×2, up to 4) | the images are amd64 only |
 | VPC CNI with network policies | wallet isolation |
-| EBS CSI driver, encrypted gp3 default StorageClass, `Retain` | Postgres, Redis and wallet volumes |
+| EBS CSI driver, encrypted gp3 default StorageClass, `Retain` | Postgres and wallet volumes |
 | metrics-server add-on | data plane autoscaling |
 | CoreDNS rewrite of `*.<domain>` to the Gateway | agent-to-agent traffic stays in the cluster |
 | Envoy Gateway + `eunomia-gateway` behind an NLB | the entry point |

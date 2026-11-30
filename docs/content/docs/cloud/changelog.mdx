@@ -48,7 +48,7 @@ On a local kind cluster with one authority and two agents:
 - HTTP pull through `/dataplane/proxy`, spread over the data plane pods;
 - pulls keep working with the control plane scaled to 0 (its API answers 503);
 - the data plane autoscaled from 2 to 5 pods under load: 35,674 pulls, no errors;
-- pods, Redis and Postgres restarted without losing identities, credentials or connections;
+- pods and Postgres restarted without losing identities, credentials or connections; Redis replaced without touching the agents: they fail their liveness probe, restart by themselves within about a minute, and exchanges resume;
 - the wallet unreachable from pods other than its agent's;
 - a second data space (three new participants) installed and onboarded in about 40 s next to the first, and removed without touching it.
 
@@ -61,7 +61,7 @@ Kept here because each one shaped the charts. Workarounds are in place; the prop
 | Component | Finding | Workaround in the charts |
 | --- | --- | --- |
 | ds-agent | Connects to the wallet at boot whatever it serves (`AuthApplication` → `FafnirService::new` → `POST /keys/new`), so a data plane cannot start without wallet access | `networkPolicy.dataplaneCanReachWallet: true` until a data-plane-only binary exists |
-| ds-agent | Keeps the main catalog pointer only in Redis; a Redis restarted empty leaves the agent without a catalog until it restarts | Redis persists to a volume |
+| ds-agent | Opens its Redis connection once at boot and never reopens it: after Redis is replaced every cached call fails, while `/readiness` still answers 200 | Liveness probe on `/api/v1/catalog-agent/catalogs/main`, which fails then: Kubernetes restarts the pods |
 | ds-agent | Every pod runs `FLUSHALL` on Redis at boot | Tolerated: the transfer cache reads through to Postgres |
 | ds-agent | About 20 Postgres connections per pod (one pool per module) | `database.maxConnections: 250` |
 | ds-agent | Console notifications live in the process | One control plane replica |

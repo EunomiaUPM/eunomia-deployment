@@ -89,9 +89,6 @@ database:
 redis:
   image: redis:8-alpine
   password: ds_core_agent_redis   # the one in agent.template.yaml
-  # Persistent: see templates/redis.yaml for why it is not a throwaway cache.
-  storage: 256Mi
-  storageClass: ""
 
 wallet:
   # Volume for the keys Fafnir writes (see templates/wallet.yaml).
