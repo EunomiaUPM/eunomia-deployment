@@ -1,0 +1,11 @@
+{
+  "title": "Deploy",
+  "pages": [
+    "index",
+    "kind",
+    "aws",
+    "dataspace-file",
+    "charts",
+    "operations"
+  ]
+}

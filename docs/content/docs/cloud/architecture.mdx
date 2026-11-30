@@ -1,0 +1,75 @@
+---
+title: "Architecture on Kubernetes"
+description: "One namespace per participant behind one Gateway, the agent split into a control plane and a data plane, and the platform underneath."
+---
+
+<CloudArchitecture />
+
+## Two layers
+
+| Layer | What | Built with |
+| --- | --- | --- |
+| **Platform** | the cluster, network policies, volumes, metrics, the Gateway, DNS and certificates | kind: `deploy/kind/up.sh`. AWS: `deploy/terraform/aws` |
+| **Data space** | one authority, any number of agents, their onboarding and logins | `./eunomia cloud up` with the Helm charts in `deploy/helm` |
+
+The data space layer is the same everywhere: on AWS only the file's `target`, `domain` and `protocol` change.
+
+## One namespace per participant
+
+Each participant is a Helm release in a namespace named after it. Inside, the services keep the names of the compose files (`db`, `redis`, `wallet`), so the configuration templates in `static/config/*/standalone` work unchanged; the charts read them through symlinks, so they never drift from the compose deployment.
+
+| Participant | Workloads |
+| --- | --- |
+| Authority (`eunomia-authority`) | `heimdall`, `wallet` (Fafnir), `db` (Postgres) |
+| Agent (`eunomia-agent`) | `agent` (control plane), `agent-dataplane`, `wallet`, `db`, `redis` |
+
+The compose `*-setup` services become init containers: they run, idempotently, every time a pod starts. Identities (key pair and certificate) live in a Secret created once per participant; the derived keys are written by the setup step into the pod.
+
+## One URL per participant
+
+Every participant answers at `<name>.<domain>` through a single **Gateway** (Gateway API, implemented by Envoy Gateway). Each chart adds an `HTTPRoute` for its host.
+
+- On kind, `*.eunomia.localtest.me` is public DNS for `127.0.0.1` and port 80 is the Gateway, so a browser needs no setup.
+- In a cloud the Gateway sits behind a load balancer; ExternalDNS publishes each participant's name and cert-manager provides a wildcard certificate.
+- **Inside** the cluster, CoreDNS resolves `*.<domain>` straight to the Gateway, so agents reach each other with the same URLs without leaving the cluster.
+
+The same URL works from a browser, from a peer agent and from the CLI, which is what lets `eunomia cloud` reuse the CLI's onboarding and exchange code unchanged.
+
+## Control plane and data plane
+
+ds-agent is a single binary. The chart runs it twice, and the Gateway splits the agent's one URL by path:
+
+| | Control plane (`agent`) | Data plane (`agent-dataplane`) |
+| --- | --- | --- |
+| Serves | everything but the proxy: catalog, DSP negotiation and transfers, GNAP, API, console | `/dataplane/proxy/*` |
+| Replicas | 1: the console's live notifications are kept in process memory | 2 to N, HorizontalPodAutoscaler on CPU, PodDisruptionBudget |
+| Wallet | yes | no (target; see below) |
+| State | Postgres + Redis | Postgres + Redis |
+
+Transfer state is in Postgres and Redis, not in the process, so any data plane pod serves any transfer, and a started transfer keeps serving with the control plane scaled to zero.
+
+The data address ds-agent hands to consumers is `<public URL>/dataplane/proxy/<transfer id>`: consumers need no change to reach the data plane.
+
+## Network isolation
+
+Fafnir has no authentication and holds the participant's private keys, so the network is its only protection:
+
+| From → to | wallet | db | redis | agent pods |
+| --- | --- | --- | --- | --- |
+| control plane | ✅ | ✅ | ✅ | ✅ |
+| data plane | ⚠️ at boot only, see below | ✅ | ✅ | ✅ |
+| the Gateway | ❌ | ❌ | ❌ | ✅ |
+| anything else | ❌ | ❌ | ❌ | ❌ |
+
+<Callout type="warn">The stock ds-agent binary connects to the wallet while it boots, whatever it serves, and exits if it cannot. Until a data-plane-only binary exists, `networkPolicy.dataplaneCanReachWallet` is `true`. The Gateway still never sends identity requests to the data plane.</Callout>
+
+## State and recovery
+
+| Data | Where | Survives |
+| --- | --- | --- |
+| Participant identity (keys, certificate) | Secret `identity` | pod and node loss |
+| Credentials, catalog, contracts, transfers | Postgres, on a volume | pod loss, restart |
+| Wallet keys | Fafnir's vault directory, on a volume | pod loss, restart |
+| Cache, including the main catalog pointer | Redis, append-only file on a volume | pod loss, restart |
+
+Readiness and liveness probes use the services' own `/readiness` endpoints; init containers wait for Postgres and the wallet as `depends_on` did in compose.

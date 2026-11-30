@@ -1,0 +1,9 @@
+{
+  "title": "Cloud-native",
+  "pages": [
+    "index",
+    "architecture",
+    "deploy",
+    "changelog"
+  ]
+}

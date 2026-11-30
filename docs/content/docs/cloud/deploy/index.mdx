@@ -1,0 +1,62 @@
+---
+title: "Deploy"
+description: "A data space on Kubernetes from one file: the platform first (kind or Terraform), then eunomia cloud up."
+---
+
+<Steps>
+<Step>
+
+### The platform
+
+A cluster with network policies, persistent volumes, metrics-server, Envoy Gateway and the `eunomia-gateway` chart.
+
+- **Locally**: `./eunomia cloud up` creates it with kind. See [Local cluster](/docs/cloud/deploy/kind).
+- **AWS**: `deploy/terraform/aws`. See [AWS](/docs/cloud/deploy/aws).
+
+</Step>
+<Step>
+
+### The data space
+
+`deploy/dataspace.yaml` names the authority, the agents, the domain and Helm values per participant ([reference](/docs/cloud/deploy/dataspace-file)). Then:
+
+```bash
+./eunomia cloud up [file]
+```
+
+For every participant it creates an identity Secret and installs its chart, with the image tags of `versions.env`, then waits until each answers on `<name>.<domain>`. It onboards the agents with the authority (membership and Gaia-X credentials) and logs every pair in over GNAP, with the same steps as `eunomia onboard` and `eunomia login`. Re-running it changes only what changed.
+
+</Step>
+<Step>
+
+### Try it and run it
+
+```bash
+./eunomia cloud status        # releases, pods, URLs, data plane autoscaler
+./eunomia cloud test          # publish, negotiate, pull through the data plane
+./eunomia cloud down          # remove the participants, data and identities included
+```
+
+See [Operations](/docs/cloud/deploy/operations).
+
+</Step>
+</Steps>
+
+## Requirements
+
+| Tool | For |
+| --- | --- |
+| kubectl, Helm 3.14+ or 4 | always |
+| PyYAML (`pip install pyyaml`) | reading the data space file |
+| Docker, kind | target `kind` |
+| Terraform 1.6+, AWS CLI | target AWS |
+
+A data space of one authority and two agents requests about 0.8 CPU and 1 GiB of memory from the cluster, and uses about 0.6 GiB at rest; the data plane grows with load. The images are amd64 only.
+
+<Cards>
+  <Card title="Local cluster" href="/docs/cloud/deploy/kind" />
+  <Card title="AWS" href="/docs/cloud/deploy/aws" />
+  <Card title="Data space file" href="/docs/cloud/deploy/dataspace-file" />
+  <Card title="Charts" href="/docs/cloud/deploy/charts" />
+  <Card title="Operations" href="/docs/cloud/deploy/operations" />
+</Cards>

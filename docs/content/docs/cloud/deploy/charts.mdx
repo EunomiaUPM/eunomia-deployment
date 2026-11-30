@@ -1,0 +1,50 @@
+---
+title: "Charts"
+description: "eunomia-authority, eunomia-agent and eunomia-gateway: what each installs, and how it maps to the compose files."
+---
+
+| Chart | Installs |
+| --- | --- |
+| `deploy/helm/eunomia-authority` | `heimdall`, `wallet`, `db`, an HTTPRoute, NetworkPolicies |
+| `deploy/helm/eunomia-agent` | `agent` (control plane), `agent-dataplane` (+ HPA, PDB), `wallet`, `db`, `redis`, an HTTPRoute that splits by path, NetworkPolicies |
+| `deploy/helm/eunomia-gateway` | EnvoyProxy, GatewayClass and Gateway for `*.<domain>`; optional HTTPS listener, Certificate and ClusterIssuer |
+
+Install a participant per namespace, with its name as release name. `eunomia cloud up` does it for you.
+
+## From compose to Kubernetes
+
+| compose (`deployment/instances/`) | Kubernetes |
+| --- | --- |
+| `db` (postgres:18 + volume) | StatefulSet + PersistentVolumeClaim, or an external database |
+| `redis` | Deployment + PersistentVolumeClaim (append-only file) |
+| `*-setup` (run once) | init containers, run again (idempotently) whenever a pod starts |
+| `wallet`, `heimdall`, `agent` | Deployments with readiness and liveness probes on `/readiness` |
+| `agent` (one container) | `agent` + `agent-dataplane`, the same image |
+| `depends_on: service_healthy` | `wait-db`, `wait-wallet` init containers |
+| `instances/<name>/config/` | ConfigMap rendered from `static/config/*/standalone` |
+| `instances/<name>/vault/` | Secret `identity` + an emptyDir for the keys `setup` derives |
+| Fafnir's key files, in the container | PersistentVolumeClaim `wallet-vault` |
+| `ports:` + `host.docker.internal` | HTTPRoute, `<name>.<domain>` |
+| the compose network | NetworkPolicies |
+| `versions.env` | image tags (set by `eunomia cloud`) |
+
+The configuration templates are read through symlinks in each chart's `files/`, so a change in `static/config` reaches compose and Kubernetes alike.
+
+## Identity
+
+`deploy/scripts/new-identity.sh <namespace> <name>` creates the Secret `identity`: an RSA key pair and a self-signed certificate whose subject carries the legal name and VAT number that `eunomia agent add` would give that name. It never replaces an existing Secret. It prints the agent chart flags that must match the certificate:
+
+```bash
+helm install provider deploy/helm/eunomia-agent -n provider \
+  $(deploy/scripts/new-identity.sh provider provider)
+```
+
+## The advertised URL
+
+Each chart computes the URL its participant announces (credential offers, DSP endpoints, data addresses) from `route.domain` and `publicUrl`:
+
+| Setting | Announced | Listens on |
+| --- | --- | --- |
+| route on (default) | `<protocol>://<release>.<domain>` | the pod's `httpPort` |
+| `publicUrl.host` | that host | the pod's `httpPort` |
+| route off, no host | `http://<service>.<namespace>.svc.cluster.local:<httpPort>` | the same |

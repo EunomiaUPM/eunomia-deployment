@@ -1,0 +1,53 @@
+---
+title: "Data space file"
+description: "deploy/dataspace.yaml: the authority, the agents, where they run and their Helm values."
+---
+
+```yaml title="deploy/dataspace.yaml"
+name: demo
+target: kind                    # kind | context
+domain: eunomia.localtest.me
+protocol: http
+
+authority:
+  name: authority
+  role: eco                     # eco | dataspace
+
+agents:
+  - name: provider
+    values:
+      dataplane:
+        autoscaling: {minReplicas: 2, maxReplicas: 5}
+  - name: consumer
+
+onboard: true
+login: true
+sampleBackend: provider
+```
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `name` | `eunomia` | a label for the output |
+| `target` | `kind` | `kind`: a local cluster, created if missing. `context`: the cluster of a kubectl context, which must already run the Gateway (Terraform does that) |
+| `context` | current | the kubectl context, for `target: context` |
+| `domain` | `eunomia.localtest.me` | every participant answers at `<name>.<domain>` |
+| `protocol` | `http` | what participants advertise; `https` when the Gateway has TLS |
+| `authority.name` | `authority` | release, namespace and host name |
+| `authority.role` | `eco` | `eco` also issues the Gaia-X label credential; `dataspace` does not |
+| `authority.values` | | Helm values for `eunomia-authority` |
+| `agents[]` | (required) | a name, or `{name, values}` with Helm values for `eunomia-agent` |
+| `onboard` | `true` | credentials for every agent from the authority |
+| `login` | `true` | GNAP login between every pair of agents |
+| `sampleBackend` | none | an agent whose data plane may read the sample backend, for `cloud test` |
+
+Names are lowercase letters, digits and `-`, up to 40 characters, and unique: each one is a Helm release, a namespace and a DNS label. Two data space files can share a cluster as long as their names differ.
+
+Image tags come from `versions.env`; `values` are merged on top, so a file can pin anything else. The charts' `values.yaml` list every value; the ones most often set:
+
+| Value | Chart | |
+| --- | --- | --- |
+| `dataplane.autoscaling.{minReplicas,maxReplicas}` | agent | data plane size |
+| `dataplane.image`, `dataplane.args` | agent | a dedicated data plane binary |
+| `database.internal: false`, `database.host` | both | an external Postgres |
+| `database.maxConnections` | both | keep above (pods × 20) + 10 for agents |
+| `role` | authority | set from `authority.role` |

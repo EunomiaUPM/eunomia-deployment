@@ -186,3 +186,57 @@ export function Transfers() {
     </Frame>
   );
 }
+
+function Zone({ x, y, w, h, label }: { x: number; y: number; w: number; h: number; label: string }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={14} fill="none" className="stroke-fd-border" strokeWidth={1.2} strokeDasharray="6 5" />
+      <text x={x + 14} y={y + 20} className="fill-fd-muted-foreground font-mono" fontSize={11}>
+        {label}
+      </text>
+    </g>
+  );
+}
+
+/** EUNOMIA on Kubernetes: the Gateway, a namespace per participant, the agent's two planes and the platform. */
+export function CloudArchitecture() {
+  return (
+    <Frame viewBox="0 0 760 590" title="EUNOMIA on Kubernetes: Gateway, one namespace per participant, control and data planes">
+      <Box x={250} y={10} w={260} h={56} title="Browsers, peer agents" subtitle="http(s)://<name>.<domain>" />
+      <Arrow d="M 380 66 L 380 96" />
+      <Box x={150} y={100} w={460} h={64} title="Gateway · Envoy (Gateway API)" subtitle="one HTTPRoute per participant · HTTPS in the cloud" accent />
+
+      <Zone x={16} y={200} w={224} h={252} label="namespace authority" />
+      <Box x={32} y={232} w={192} h={56} title="heimdall" subtitle="credentials · GNAP gate" />
+      <Box x={32} y={306} w={192} h={56} title="wallet" subtitle="Fafnir · keys on a volume" />
+      <Box x={32} y={380} w={192} h={56} title="db" subtitle="Postgres" />
+      <Arrow d="M 128 288 L 128 302" />
+
+      <Zone x={256} y={200} w={488} h={252} label="namespace provider (every agent alike)" />
+      <Box x={272} y={232} w={210} h={60} title="agent · control plane" subtitle="catalog, DSP, GNAP, API, console" />
+      <Box x={518} y={232} w={210} h={60} title="agent-dataplane ×2..N" subtitle="/dataplane/proxy/* · HPA" accent />
+      <Box x={272} y={320} w={210} h={56} title="wallet" subtitle="Fafnir · control plane only" />
+      <Box x={518} y={320} w={210} h={56} title="redis" subtitle="cache · persisted" />
+      <Box x={400} y={392} w={200} h={52} title="db" subtitle="Postgres" />
+      <Arrow d="M 377 292 L 377 316" />
+      <Arrow d="M 623 292 L 623 316" />
+      <Arrow d="M 556 292 L 486 334" label="goal: no access" lx={506} ly={307} anchor="end" dashed />
+
+      <Arrow d="M 210 164 L 128 228" label="authority.…" lx={160} ly={190} anchor="end" />
+      <Arrow d="M 360 164 L 377 228" label="/api /dsp /admin" lx={374} ly={196} anchor="end" />
+      <Arrow d="M 560 164 L 623 228" label="/dataplane/proxy/*" lx={600} ly={196} anchor="start" />
+
+      <Box x={518} y={466} w={210} h={50} title="Data backend" subtitle="provider-held credentials" />
+      <Arrow d="M 728 262 L 750 262 L 750 491 L 732 491" />
+
+      <Box
+        x={16}
+        y={530}
+        w={728}
+        h={50}
+        title="Platform"
+        subtitle="kind: Calico · NodePort · CoreDNS rewrite   |   AWS (Terraform): EKS · VPC CNI policies · EBS · NLB · ExternalDNS · cert-manager"
+      />
+    </Frame>
+  );
+}

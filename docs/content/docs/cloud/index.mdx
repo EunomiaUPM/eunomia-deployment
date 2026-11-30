@@ -1,0 +1,34 @@
+---
+title: "Cloud-native deployment"
+description: "The same authorities and agents on Kubernetes: declarative, self-healing, with the agent's control and data planes apart, on kind or in a public cloud."
+---
+
+The compose deployment runs every participant as a set of containers on one machine. The cloud-native deployment runs the **same images, configuration templates and identities** on Kubernetes, and adds what a cluster gives:
+
+- **Declarative**: a Helm chart per participant kind, a Terraform module per cloud, and one file, `deploy/dataspace.yaml`, for a whole data space.
+- **Self-healing**: probes on every service; a pod that fails is replaced, and identities, credentials and data survive it.
+- **Planes apart**: each agent runs a control plane and a data plane as separate Deployments behind one URL; the data plane scales on its own and keeps serving when the control plane is down.
+- **Network isolation**: NetworkPolicies keep the Fafnir wallet, which has no authentication, away from everything but its agent's control plane.
+- **One command**: `./eunomia cloud up` creates the cluster (on kind), installs every participant, onboards the agents and logs them in.
+
+```bash
+./eunomia cloud up        # authority + provider + consumer on a local kind cluster
+./eunomia cloud test      # publish, negotiate, pull through the data plane
+```
+
+<Cards>
+  <Card title="Architecture" href="/docs/cloud/architecture" description="Gateway, namespaces, the agent's two planes, isolation, DNS." />
+  <Card title="Deploy" href="/docs/cloud/deploy" description="eunomia cloud, on kind and on AWS, the data space file and the charts." />
+  <Card title="Changelog" href="/docs/cloud/changelog" description="What was added, what was fixed on the way, what is still open." />
+</Cards>
+
+Where it sits next to the other deployments:
+
+| | Local instances | Production (compose) | Cloud-native |
+| --- | --- | --- | --- |
+| Runs on | this machine, Docker | one server per participant | a Kubernetes cluster (kind, EKS, …) |
+| Described by | CLI commands | compose + env files | `deploy/dataspace.yaml`, Helm values, Terraform |
+| Scaling | none | none | data plane autoscaled (HPA) |
+| Recovery | `restart: always` | `restart: always` | probes, replicas, persistent volumes |
+| URLs | `http://host.docker.internal:<port>` | one domain per server | `<name>.<domain>` through one Gateway |
+| Isolation | Docker network | Docker network | NetworkPolicies |

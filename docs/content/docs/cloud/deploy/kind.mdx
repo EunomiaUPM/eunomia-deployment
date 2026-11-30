@@ -1,0 +1,50 @@
+---
+title: "Local cluster"
+description: "kind, Calico, Envoy Gateway and metrics-server on this machine, with every participant at <name>.eunomia.localtest.me."
+---
+
+```bash
+./eunomia cloud up
+```
+
+With `target: kind` in the file (the default), the first thing `cloud up` does is `deploy/kind/up.sh`, which you can also run by hand. It is idempotent:
+
+| Step | Why |
+| --- | --- |
+| kind cluster `eunomia` (`deploy/kind/cluster.yaml`) | host ports 80 and 443 go to the Gateway's NodePorts |
+| Calico | enforces NetworkPolicies everywhere, WSL2 included |
+| Envoy Gateway + `eunomia-gateway` chart | the entry point, NodePort 30080 |
+| CoreDNS rewrite (`coredns-rewrite.sh`) | `*.<domain>` resolves to the Gateway inside the cluster |
+| metrics-server | CPU metrics for the data plane's autoscaler |
+
+## URLs
+
+`*.localtest.me` is public DNS that always answers `127.0.0.1`, so the browser reaches the Gateway on port 80 with no setup:
+
+| Participant | Console |
+| --- | --- |
+| authority | `http://authority.eunomia.localtest.me/admin/` (trailing slash) |
+| agents | `http://provider.eunomia.localtest.me/admin` (no trailing slash; login `eunomia` / `eunomia`) |
+
+<Callout type="info">Not `*.localhost`: Fafnir, as configured for compose, rewrites `localhost` and `127.0.0.1` in the URLs it calls into `host.docker.internal`.</Callout>
+
+## WSL2
+
+The cluster config already covers it: the kubelet is allowed to run on cgroup v1, and Calico replaces kindnet, whose NetworkPolicies need nftables queues that the WSL2 kernel lacks.
+
+## Downloads
+
+The first `up` pulls the cluster images (kind node, Calico, Envoy) and the EUNOMIA images, about 1.5 GB in total. They stay in the kind node: deleting the cluster (`kind delete cluster --name eunomia`) means pulling them again.
+
+## By hand
+
+What `cloud up` runs for a single participant:
+
+```bash
+deploy/kind/up.sh
+deploy/scripts/new-identity.sh authority authority
+helm install authority deploy/helm/eunomia-authority -n authority
+helm install provider deploy/helm/eunomia-agent -n provider \
+  $(deploy/scripts/new-identity.sh provider provider)
+kubectl apply -f deploy/kind/sample-backend.yaml
+```
