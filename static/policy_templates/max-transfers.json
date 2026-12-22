@@ -1,0 +1,29 @@
+{
+  "id": "max-transfers",
+  "version": "1.0",
+  "kind": "constraint",
+  "controlPoints": [
+    "transfer"
+  ],
+  "title": "Limited uses",
+  "description": "The agreement allows the given number of uses: data requests served, over all its transfers.",
+  "author": "Eunomia connector",
+  "visibility": "Public",
+  "content": {
+    "leftOperand": "odrl:count",
+    "operator": "lteq",
+    "rightOperand": "$count"
+  },
+  "parameters": {
+    "$count": {
+      "dataType": "integer",
+      "defaultValue": 10,
+      "restrictions": {
+        "minValue": 1
+      },
+      "ui": {
+        "label": "Uses"
+      }
+    }
+  }
+}

@@ -103,3 +103,25 @@ def get_json(url: str, **kw: Any) -> Any:
 def post_json(url: str, body: Any = None, **kw: Any) -> Any:
     r = checked("POST", url, body, **kw)
     return r.json() if r.body.strip() else None
+
+
+def raw_post(url: str, body: bytes, headers: Dict[str, str], timeout: float = DEFAULT_TIMEOUT) -> Response:
+    """POST bytes as they are: for bodies that are signed, which re-encoding would break."""
+    hdrs = {"User-Agent": USER_AGENT, **headers}
+    req = urllib.request.Request(url, data=body, method="POST", headers=hdrs)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return Response("POST", url, r.status, r.read(), dict(r.headers))
+    except urllib.error.HTTPError as e:
+        return Response("POST", url, e.code, e.read(), dict(e.headers or {}))
+    except (urllib.error.URLError, OSError) as e:
+        raise log.fail(f"POST {url} -> unreachable ({getattr(e, 'reason', e)})")
+
+
+def items(url: str, limit: int = 100, **kw: Any) -> list:
+    """A list endpoint's rows: a bare JSON array, a page {"items": [...], "total": n}, or a JSON-LD {"@graph": [...]}."""
+    sep = "&" if "?" in url else "?"
+    body = get_json(f"{url}{sep}limit={limit}", **kw)
+    if isinstance(body, dict):
+        return body.get("items") or body.get("@graph") or []
+    return body or []

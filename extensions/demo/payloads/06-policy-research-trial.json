@@ -1,45 +1,31 @@
 {
+  "entityId": "__DATASET_ID__",
+  "entityType": "Dataset",
+  "description": "Research trial: 30 days after the agreement, up to 100 uses, with an audit of the algorithms that use the data.",
   "odrlOffer": {
+    "@context": "http://www.w3.org/ns/odrl.jsonld",
+    "@type": "Offer",
     "permission": [
       {
-        "action": "read",
+        "action": "use",
         "constraint": [
           {
-            "leftOperand": "dateTime",
-            "operator": "gteq",
-            "rightOperand": "2026-01-01T00:00:00Z"
-          },
-          {
-            "leftOperand": "dateTime",
+            "leftOperand": "eunomia:sinceAgreement",
             "operator": "lteq",
-            "rightOperand": "2028-12-31T23:59:59Z"
-          },
-          {
-            "leftOperand": "purpose",
-            "operator": "isA",
-            "rightOperand": "research"
+            "rightOperand": "P30D"
           },
           {
             "leftOperand": "count",
-            "operator": "lteq",
-            "rightOperand": "10000"
+            "operator": "lt",
+            "rightOperand": 100
           }
         ]
       }
     ],
-    "obligation": [],
-    "prohibition": [
+    "obligation": [
       {
-        "action": "distribute",
-        "constraint": []
-      },
-      {
-        "action": "reproduce",
-        "constraint": []
+        "action": "https://w3id.org/hegel-odrl/ns/ethics/auditAlgorithm"
       }
     ]
-  },
-  "entityId": "__DATASET_ID__",
-  "entityType": "Dataset",
-  "description": "Research trial (2026-2028): read-only, at most 10 000 requests, research purposes only. Redistribution and reproduction are prohibited."
+  }
 }

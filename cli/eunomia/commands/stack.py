@@ -68,7 +68,7 @@ def down(yes: bool, dry_run: bool) -> None:
         yes,
     )
     for inst in local:
-        instances.remove(inst)
+        instances.remove(inst, rewire=False)
     for _, svc in extensions.services():
         svc.down()
     _sweep()

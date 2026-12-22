@@ -1,12 +1,19 @@
 """A DSP exchange between two agents, whatever data they share.
 
   Session        discovery (DIDs, GNAP login, callback, catalog request),
-                 contract negotiation step by step, transfers and their
-                 lifecycle; every step's state is asserted, so a 200 that
-                 carries an embedded DSP rejection still fails
+                 the grant on the dataset, contract negotiation step by
+                 step, transfers and their lifecycle; every step's state is
+                 asserted, so a 200 that carries an embedded DSP rejection
+                 still fails
   offer()        the offer exactly as the catalog advertises it
-  dataplane_url  the pull address in a transfer start, reachable from here
+  Transfer       one transfer: the process id on each side, and where the
+                 consumer reads a pull from
   EventSink      a throwaway endpoint the pushed data lands on
+
+Every RPC body is JSON-LD (@context and @type), and each agent names its own
+negotiation or transfer process by its local id (@id): the DSP consumerPid
+and providerPid only correlate the two. The initial GNAP grant covers the
+catalog; negotiating on a dataset needs the grant widened to it first.
 
 Extensions build their tests and tools on it; the demo's `test`, `robots`
 and `events` are three examples.
@@ -18,6 +25,8 @@ import json
 import queue
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import time
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlsplit, urlunsplit
 
@@ -26,6 +35,32 @@ from .commands import onboard
 from .commands.onboard import Peer
 
 VERBOSE = False
+
+CONTEXT = "https://w3id.org/eunomia/v1/context.jsonld"
+PULL = "http+pull"
+PUSH = "http+push"
+# What a push transfer request names as its endpoint type.
+HTTP_ENDPOINT = "https://w3id.org/idsa/v4.1/HTTP"
+
+
+def message(kind: str, **fields: Any) -> Dict[str, Any]:
+    """An RPC body: JSON-LD, or the agent refuses it with 400."""
+    return {"@context": CONTEXT, "@type": kind, **fields}
+
+
+def text(value: Any) -> str:
+    """A DCAT text in a DSP catalog: plain, {"@value": ...}, a language map, or a list of them."""
+    if isinstance(value, list):
+        return text(value[0]) if value else ""
+    if isinstance(value, dict):
+        if "@value" in value:
+            return str(value["@value"])
+        return str(value.get("en") or next(iter(value.values()), ""))
+    return value or ""
+
+
+def title(dataset: Dict[str, Any]) -> str:
+    return text(dataset.get("title") or dataset.get("dct:title")) or dataset.get("@id", "")
 
 
 def verbose(on: bool) -> None:
@@ -78,69 +113,45 @@ def pick_dataset(datasets: List[Dict[str, Any]], wanted: str, is_default: bool) 
         raise log.fail("The catalog has no dataset with a policy.")
     needle = wanted.casefold()
     for d in usable:
-        if needle in (d.get("title") or "").casefold() or needle in d.get("@id", "").casefold():
+        if needle in title(d).casefold() or needle in d.get("@id", "").casefold():
             return d
     if not is_default:
-        titles = "\n".join(f"  - {d.get('title')}" for d in usable)
+        titles = "\n".join(f"  - {title(d)}" for d in usable)
         raise log.fail(f"No dataset matches {wanted!r}. Available:\n{titles}")
     log.info(f"No dataset matches the default {wanted!r}, using the first one")
     return usable[0]
 
 
-def offer(policy: Dict[str, Any], target: str) -> Dict[str, Any]:
-    """Echo the offer exactly as the catalog advertises it.
+def offer(policy: Dict[str, Any], target: str, assigner: str = "") -> Dict[str, Any]:
+    """Echo the offer exactly as the catalog advertises it, naming its target and assigner.
 
     Inventing permissions here would measure the agents' tolerance for
     mismatched offers instead of the real negotiation.
     """
-    return {
-        "@id": policy["@id"],
-        "@type": "Offer",
-        "target": target,
-        "permission": policy.get("permission") or [],
-        "obligation": policy.get("obligation") or [],
-        "prohibition": policy.get("prohibition") or [],
-    }
+    out = {**policy, "@type": "Offer", "target": target}
+    if assigner:
+        out["assigner"] = assigner
+    return out
 
 
 def formats(dataset: Dict[str, Any]) -> List[str]:
     out = []
     for dist in dataset.get("distribution") or []:
-        fmt = dist.get("formats") or dist.get("format") or dist.get("dctFormats")
+        fmt = dist.get("format") or dist.get("dct:format") or dist.get("formats")
+        fmt = fmt.get("@id") if isinstance(fmt, dict) else fmt
         if fmt:
             out.append(fmt)
     return out
 
 
-def rewrite_authority(url: str, reachable_base: str) -> str:
-    """Point an agent-minted URL at the address this process can reach."""
-    p, b = urlsplit(url), urlsplit(reachable_base)
-    return urlunsplit((b.scheme, b.netloc, p.path, p.query, p.fragment))
+@dataclass
+class Transfer:
+    """One transfer: each agent's own process id, and the DSP ids that correlate them."""
 
-
-def find_dataplane_url(body: Any) -> Optional[str]:
-    """The data address is nested differently across agent versions; scan for it."""
-    found: List[str] = []
-
-    def walk(node: Any) -> None:
-        if isinstance(node, dict):
-            for value in node.values():
-                if isinstance(value, str) and "dataplane" in value:
-                    found.append(value)
-                else:
-                    walk(value)
-        elif isinstance(node, list):
-            for item in node:
-                walk(item)
-
-    walk(body)
-    return found[0] if found else None
-
-
-def dataplane_url(start_body: Any, provider: Peer) -> Optional[str]:
-    """The pull address of a started transfer, as this process reaches the provider."""
-    url = find_dataplane_url(start_body)
-    return rewrite_authority(url, provider.url) if url else None
+    consumer_id: str
+    provider_id: str
+    consumer_pid: str
+    provider_pid: str
 
 
 # ---------------------------------------------------------------------------
@@ -186,7 +197,7 @@ class EventSink:
     @property
     def data_address(self) -> Dict[str, Any]:
         """What a push transfer request names as its destination."""
-        return {"endpointType": "HTTP", "endpoint": self.docker_url, "endpointProperties": []}
+        return {"endpointType": HTTP_ENDPOINT, "endpoint": self.docker_url, "endpointProperties": []}
 
     def __enter__(self) -> "EventSink":
         self.thread.start()
@@ -252,63 +263,100 @@ class Session:
         log.step(f"Step 2 · Requesting the catalog of {p.name}")
         cat = rpc(
             f"{self.consumer}/dsp/current/catalog/rpc/setup-catalog-request",
-            {"associatedAgentPeer": self.provider_did, "filter": [], "noCache": True},
+            message("RpcCatalogRequestMessage", associatedAgentPeer=self.provider_did, noCache=True),
         )
         response = cat.get("response") or {}
         datasets = response.get("dataset") or []
+        if isinstance(datasets, dict):
+            datasets = [datasets]
         if not datasets:
             raise log.fail(f"The catalog of {p.name} is empty." + (f" Publish into it: {self.empty_hint}" if self.empty_hint else ""))
-        self.provider_dsp = dig(response, "service", "endpointURL")
+        service = response.get("service")
+        service = service[0] if isinstance(service, list) and service else service
+        self.provider_dsp = dig(service, "endpointURL")
         if not self.provider_dsp:
             raise log.fail("The catalog response carries no service endpointURL")
         log.ok(f"Catalog returned {len(datasets)} dataset(s)")
         return datasets
 
+    # -- the grant ------------------------------------------------------------
+
+    def widen(self, dataset_id: str) -> None:
+        """Widen the consumer's GNAP grant to the dataset: the login grant covers the catalog only."""
+        grant = onboard.approved_grant(self.consumer_peer, self.provider_did)
+        if not grant:
+            raise log.fail(f"{self.consumer_peer.name} holds no grant for {self.provider_peer.name}: eunomia login {self.consumer_peer.name} {self.provider_peer.name}")
+        covered = [g.get("identifier") for g in grant.get("granted") or []]
+        if dataset_id in covered:
+            log.info(f"The grant already covers {dataset_id}")
+            return
+        rpc(f"{self.consumer}/api/v1/peer-connection/request/{grant['id']}/access", {"dataset": dataset_id})
+        log.ok(f"Grant {grant['id']} widened to {dataset_id}")
+
+    # -- negotiation ----------------------------------------------------------
+
+    def _provider_process(self, path: str, field: str, value: str) -> str:
+        """The provider's own id of the process the consumer opened, found by its DSP id."""
+        for _ in range(20):
+            for item in http.items(f"{self.provider}/api/v1/{path}", limit=50):
+                if dig(item, "correlation", field) == value:
+                    return item["id"]
+            time.sleep(0.25)
+        raise log.fail(f"{self.provider_peer.name} has no process with {field} {value}")
+
     def negotiate(self, the_offer: Dict[str, Any]) -> str:
         """The whole contract negotiation, step by step. Returns the agreement id."""
         log.step("Step 3 · Contract negotiation")
+        self.widen(the_offer["target"])
         consumer, provider = self.consumer, self.provider
         url = f"{consumer}/dsp/current/negotiations/rpc/setup-request-init"
         body = rpc(
             url,
-            {
-                "associatedAgentPeer": self.provider_did,
-                "providerAddress": self.provider_dsp,
-                "callbackAddress": self.callback,
-                "offer": the_offer,
-            },
+            message(
+                "RpcNegotiationRequestInitMessage",
+                associatedAgentPeer=self.provider_did,
+                providerAddress=self.provider_dsp,
+                callbackAddress=self.callback,
+                offer=the_offer,
+            ),
         )
-        pids = {"consumerPid": dig(body, "response", "consumerPid"), "providerPid": dig(body, "response", "providerPid")}
-        if not all(pids.values()):
-            raise log.fail(f"setup-request-init returned no PIDs\n{json.dumps(body, indent=2)[:1500]}")
         expect_state(body, url, "REQUESTED")
-        log.ok(f"  1/8 REQUESTED  consumerPid={pids['consumerPid']} providerPid={pids['providerPid']}")
+        consumer_id = dig(body, "negotiationAgentModel", "id")
+        consumer_pid = dig(body, "negotiationAgentModel", "correlation", "consumerPid")
+        if not (consumer_id and consumer_pid):
+            raise log.fail(f"setup-request-init returned no process id\n{json.dumps(body, indent=2)[:1500]}")
+        provider_id = self._provider_process("negotiation-agent/negotiation-processes", "consumerPid", consumer_pid)
+        log.ok(f"  1/8 REQUESTED  {consumer_pid}")
 
+        own = {consumer: consumer_id, provider: provider_id}
         steps = (
-            (provider, "setup-offer", {"offer": the_offer}, "OFFERED", "2/8 OFFERED    (provider)"),
-            (consumer, "setup-request", {"offer": the_offer}, "REQUESTED", "3/8 REQUESTED  (consumer)"),
-            (provider, "setup-offer", {"offer": the_offer}, "OFFERED", "4/8 OFFERED    (provider, final terms)"),
-            (consumer, "setup-acceptance", {}, "ACCEPTED", "5/8 ACCEPTED   (consumer)"),
-            (provider, "setup-agreement", {}, "AGREED", "6/8 AGREED     (provider)"),
-            (consumer, "setup-verification", {}, "VERIFIED", "7/8 VERIFIED   (consumer)"),
+            (provider, "setup-offer", "RpcNegotiationOfferMessage", {"offer": the_offer}, "OFFERED", "2/8 OFFERED    (provider)"),
+            (consumer, "setup-request", "RpcNegotiationRequestMessage", {"offer": the_offer}, "REQUESTED", "3/8 REQUESTED  (consumer)"),
+            (provider, "setup-offer", "RpcNegotiationOfferMessage", {"offer": the_offer}, "OFFERED", "4/8 OFFERED    (provider, final terms)"),
+            (consumer, "setup-acceptance", "RpcNegotiationAcceptanceMessage", {}, "ACCEPTED", "5/8 ACCEPTED   (consumer)"),
+            (provider, "setup-agreement", "RpcNegotiationAgreementMessage", {}, "AGREED", "6/8 AGREED     (provider)"),
+            (consumer, "setup-verification", "RpcNegotiationVerificationMessage", {}, "VERIFIED", "7/8 VERIFIED   (consumer)"),
+            (provider, "setup-finalization", "RpcNegotiationFinalizationMessage", {}, "FINALIZED", "8/8 FINALIZED  (provider)"),
         )
-        for base, rpc_name, extra, state, label in steps:
+        for base, rpc_name, kind, extra, state, label in steps:
             url = f"{base}/dsp/current/negotiations/rpc/{rpc_name}"
-            expect_state(rpc(url, {**pids, **extra}), url, state)
+            expect_state(rpc(url, message(kind, **{"@id": own[base]}, **extra)), url, state)
             log.ok(f"  {label}")
 
-        url = f"{provider}/dsp/current/negotiations/rpc/setup-finalization"
-        body = rpc(url, pids)
-        expect_state(body, url, "FINALIZED")
-        agreement = dig(body, "negotiationAgentModel", "agreement", "id") or dig(body, "response", "agreement", "@id")
-        if not agreement:
-            raise log.fail(f"Finalization carried no agreement id\n{json.dumps(body, indent=2)[:1500]}")
-        log.ok(f"  8/8 FINALIZED  agreement={agreement}")
+        agreements = http.items(f"{provider}/api/v1/negotiation-agent/agreements/process/{provider_id}")
+        if not agreements:
+            raise log.fail(f"The negotiation finalized but {self.provider_peer.name} lists no agreement for it")
+        agreement = agreements[0]["id"]
+        log.ok(f"  agreement    {agreement}")
         return agreement
 
-    def request_transfer(self, agreement: str, fmt: str, data_address: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
-        url = f"{self.consumer}/dsp/current/transfers/rpc/setup-request"
-        payload: Dict[str, Any] = {
+    # -- transfers --------------------------------------------------------------
+
+    def request_transfer(self, agreement: str, fmt: str, data_address: Optional[Dict[str, Any]] = None, auto_start: bool = False) -> Transfer:
+        """Open a transfer on the agreement. With auto_start the provider starts it on its own (bff-rpc)."""
+        route = "bff-rpc" if auto_start else "rpc"
+        url = f"{self.consumer}/dsp/current/transfers/{route}/setup-request"
+        fields: Dict[str, Any] = {
             "associatedAgentPeer": self.provider_did,
             "providerAddress": self.provider_dsp,
             "callbackAddress": self.callback,
@@ -316,32 +364,67 @@ class Session:
             "format": fmt,
         }
         if data_address:
-            payload["dataAddress"] = data_address
-        body = rpc(url, payload)
-        pids = {"consumerPid": dig(body, "response", "consumerPid"), "providerPid": dig(body, "response", "providerPid")}
-        if not all(pids.values()):
-            raise log.fail(f"Transfer setup-request returned no PIDs\n{json.dumps(body, indent=2)[:1500]}")
-        expect_state(body, url, "REQUESTED")
-        log.ok(f"  REQUESTED  consumerPid={pids['consumerPid']} providerPid={pids['providerPid']}")
-        return pids
+            fields["dataAddress"] = data_address
+        body = rpc(url, message("RpcTransferRequestMessage", **fields))
+        expect_state(body, url, "REQUESTED", "STARTED")
+        model = body.get("transferAgentModel") or {}
+        consumer_pid, provider_pid = dig(model, "correlation", "consumerPid"), dig(model, "correlation", "providerPid")
+        if not (model.get("id") and provider_pid):
+            raise log.fail(f"Transfer setup-request returned no process id\n{json.dumps(body, indent=2)[:1500]}")
+        provider_id = self._provider_process("transfer-agent/transfer-processes", "providerPid", provider_pid)
+        log.ok(f"  REQUESTED  {fmt}  {provider_pid}")
+        return Transfer(model["id"], provider_id, consumer_pid or "", provider_pid)
 
-    def start(self, pids: Dict[str, str]) -> Dict[str, Any]:
-        url = f"{self.provider}/dsp/current/transfers/rpc/setup-start"
-        body = rpc(url, pids)
-        expect_state(body, url, "STARTED")
+    def _provider_rpc(self, name: str, kind: str, transfer: Transfer, state: str, **extra: Any) -> Dict[str, Any]:
+        url = f"{self.provider}/dsp/current/transfers/rpc/{name}"
+        body = rpc(url, message(kind, **{"@id": transfer.provider_id}, **extra))
+        expect_state(body, url, state)
+        return body
+
+    def start(self, transfer: Transfer) -> Dict[str, Any]:
+        body = self._provider_rpc("setup-start", "RpcTransferStartMessage", transfer, "STARTED")
         log.ok("  STARTED    (provider)")
         return body
 
-    def suspend_resume(self, pids: Dict[str, str]) -> None:
-        url = f"{self.consumer}/dsp/current/transfers/rpc/setup-suspension"
-        body = rpc(url, {**pids, "code": "SUSPEND", "reason": ["eunomia suspension"]})
-        expect_state(body, url, "SUSPENDED")
-        log.ok("  SUSPENDED  (consumer)")
-        url = f"{self.consumer}/dsp/current/transfers/rpc/setup-start"
-        expect_state(rpc(url, pids), url, "STARTED")
-        log.ok("  STARTED    (consumer, resumed)")
+    def wait_started(self, transfer: Transfer, timeout: float = 15.0) -> None:
+        """For auto-started transfers: until the consumer sees STARTED."""
+        deadline = time.monotonic() + timeout
+        state = ""
+        while time.monotonic() < deadline:
+            state = str(http.get_json(f"{self.consumer}/api/v1/transfer-agent/transfer-processes/{transfer.consumer_id}").get("state", ""))
+            if state.rsplit(":", 1)[-1].upper() == "STARTED":
+                log.ok("  STARTED    (by the provider, on its own)")
+                return
+            time.sleep(0.3)
+        raise log.fail(f"The transfer did not start on its own: {state or 'no state'}")
 
-    def complete(self, pids: Dict[str, str]) -> None:
-        url = f"{self.provider}/dsp/current/transfers/rpc/setup-completion"
-        expect_state(rpc(url, pids), url, "COMPLETED")
+    def pull_address(self, transfer: Transfer, timeout: float = 15.0) -> Dict[str, Any]:
+        """Where the consumer reads a started pull: its own dataplane, with the listener token.
+
+        {"url": ..., "headers": {"Authorization": "Bearer ..."}}. The consumer's
+        dataplane forwards to the provider's with the transfer token; the
+        provider checks the agreement's policy and calls its backend.
+        """
+        url = f"{self.consumer}/api/v1/transfer-agent/dataplane/dataplane-processes/transfer-process/{transfer.consumer_id}"
+        deadline = time.monotonic() + timeout
+        dp: Dict[str, Any] = {}
+        while time.monotonic() < deadline:
+            r = http.request("GET", url)
+            dp = r.json() if r.ok else {}
+            if dp.get("state") == "Started":
+                break
+            time.sleep(0.3)
+        token = dig(dp, "ingressConfig", "HttpListener", "token")
+        if not (dp.get("id") and token):
+            raise log.fail(f"The consumer's dataplane did not start for the transfer\n{json.dumps(dp, indent=2)[:1200]}")
+        return {"url": f"{self.consumer}/dataplane/proxy/{dp['id']}", "headers": {"Authorization": f"Bearer {token}"}}
+
+    def suspend_resume(self, transfer: Transfer) -> None:
+        self._provider_rpc("setup-suspension", "RpcTransferSuspensionMessage", transfer, "SUSPENDED", code="SUSPEND", reason=["eunomia suspension"])
+        log.ok("  SUSPENDED  (provider)")
+        self._provider_rpc("setup-start", "RpcTransferStartMessage", transfer, "STARTED")
+        log.ok("  STARTED    (provider, resumed)")
+
+    def complete(self, transfer: Transfer) -> None:
+        self._provider_rpc("setup-completion", "RpcTransferCompletionMessage", transfer, "COMPLETED")
         log.ok("  COMPLETED  (provider)")

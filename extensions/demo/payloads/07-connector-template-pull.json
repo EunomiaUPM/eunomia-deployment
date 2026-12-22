@@ -1,4 +1,6 @@
 {
+  "@context": "https://w3id.org/eunomia/v1/connector-context.jsonld",
+  "@type": "ConnectorTemplate",
   "authentication": {
     "type": "OAUTH2",
     "grantType": {

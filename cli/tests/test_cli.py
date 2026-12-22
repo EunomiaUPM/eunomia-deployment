@@ -89,7 +89,11 @@ class Instances(unittest.TestCase):
         self.assertIn('port: "1777"', agent)
         self.assertIn('class_id: "my-agent"', agent)
         self.assertIn('"MyAgent"', agent)
-        self.assertIn(instances.identity("my-agent")[1], agent)
+        # The VAT number travels in the agent's certificate, not in its configuration.
+        self.assertNotIn(instances.identity("my-agent")[1], agent)
+        self.assertIn("vcs_requested: [DataSpaceParticipant]", agent)
+        # The local federated catalog when there is one, a placeholder otherwise.
+        self.assertIn("federated_catalog", agent)
         for host in ('url: "db"', 'url: "redis"', 'url: "wallet"'):
             self.assertIn(host, agent)
         self.assertIn('url: "db"', fafnir)

@@ -1,7 +1,15 @@
 {
-  "dctTitle": "Factory Robots - HTTP Push",
-  "dctDescription": "Real-time robot events (robot_temperature, robot_energy_usage, robot_cycle_time, robot_vibration). The provider subscribes to the factory and POSTs every event to the consumer's endpoint.",
-  "dcatAccessService": "__DATA_SERVICE_ID__",
-  "datasetId": "__DATASET_ID__",
-  "dctFormats": "HTTP_PUSH"
+  "@context": "https://w3id.org/eunomia/v1/catalog-context.jsonld",
+  "@type": "Distribution",
+  "title": {
+    "en": "Factory Robots - HTTP Push"
+  },
+  "description": {
+    "en": "Real-time robot events (robot_temperature, robot_energy_usage, robot_cycle_time, robot_vibration). The provider subscribes to the factory and POSTs every event to the consumer's endpoint."
+  },
+  "accessService": [
+    "__DATA_SERVICE_ID__"
+  ],
+  "ofDataset": "__DATASET_ID__",
+  "format": "http+push"
 }

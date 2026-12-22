@@ -1,4 +1,6 @@
 {
+  "@context": "https://w3id.org/eunomia/v1/connector-context.jsonld",
+  "@type": "ConnectorInstance",
   "templateName": "__CONN_PUSH_NAME__",
   "templateVersion": "__CONN_PUSH_VERSION__",
   "distributionId": "__DISTRIBUTION_PUSH_ID__",

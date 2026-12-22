@@ -4,17 +4,19 @@ Any two agents will do; the provider needs the factory in its catalog
 (`eunomia demo publish <provider>`).
 
   Discovery     participant DIDs, GNAP login, callback path, catalog request
+  Grant         the consumer's grant widened to the dataset
   Negotiation   REQUESTED -> OFFERED -> REQUESTED -> OFFERED -> ACCEPTED
                 -> AGREED -> VERIFIED -> FINALIZED -> agreement id
-  Pull          REQUESTED -> STARTED -> dataplane address. A GET through the
-                dataplane proxy must return the factory's robots, while the
-                same factory URL without a token returns 401: together that
-                proves the provider fetched the token itself and the
-                consumer never saw it.
+  Pull          REQUESTED -> STARTED. A GET through the consumer's dataplane
+                (with its listener token) must return the factory's robots,
+                while the same factory URL without a token returns 401:
+                together that proves the provider fetched the token itself
+                and the consumer never saw it.
   Lifecycle     SUSPENDED -> STARTED -> COMPLETED
-  Push          a second transfer on the same agreement, HTTP_PUSH: the
-                provider subscribes to the factory and the robot events must
-                reach a temporary HTTP endpoint this process listens on.
+  Push          a second transfer on the same agreement, http+push, started
+                by the provider on its own (bff-rpc): it subscribes to the
+                factory and the robot events must reach a temporary HTTP
+                endpoint this process listens on.
 """
 
 from __future__ import annotations
@@ -48,13 +50,14 @@ def choose(s: exchange.Session, datasets: List[Dict[str, Any]], dataset: Optiona
     """The dataset to negotiate (the factory's by default) and the offer to send."""
     chosen = exchange.pick_dataset(datasets, dataset or publish.title(), dataset is None)
     target = chosen["@id"]
-    policy = chosen["hasPolicy"][0]
-    log.info(f"Dataset  : {chosen.get('title') or target}")
+    policies = chosen["hasPolicy"] if isinstance(chosen["hasPolicy"], list) else [chosen["hasPolicy"]]
+    policy = policies[0]
+    log.info(f"Dataset  : {exchange.title(chosen)}")
     log.info(f"Target   : {target}")
     log.info(f"Policy   : {policy['@id']}")
     log.info(f"Provider : {s.provider_dsp}")
     log.info(f"Formats  : {', '.join(exchange.formats(chosen)) or 'none advertised'}")
-    return chosen, exchange.offer(policy, target)
+    return chosen, exchange.offer(policy, target, s.provider_did)
 
 
 def describe(event: Any) -> str:
@@ -65,10 +68,10 @@ def describe(event: Any) -> str:
     return json.dumps(event, ensure_ascii=False)[:200]
 
 
-def check_pull(proxy_url: str, factory: Factory, provider: str) -> None:
-    log.step("Step 5 · Pulling the robots through the dataplane proxy")
-    log.info(f"GET {proxy_url}")
-    r = http.request("GET", proxy_url, timeout=90)
+def check_pull(address: Dict[str, Any], factory: Factory, provider: str) -> None:
+    log.step("Step 5 · Pulling the robots through the dataplane")
+    log.info(f"GET {address['url']}")
+    r = http.request("GET", address["url"], headers=address["headers"], timeout=90)
     if not r.ok:
         raise log.fail(
             f"Dataplane proxy -> HTTP {r.status}\n{r.text[:800]}\n"
@@ -105,56 +108,54 @@ def run(consumer: Peer, provider: Peer, factory: Factory, args: argparse.Namespa
 
     if args.list_datasets:
         for d in datasets:
-            print(f"{d['@id']}\t{len(d.get('hasPolicy') or [])} policy(ies)\t{d.get('title')}")
+            print(f"{d['@id']}\t{len(d.get('hasPolicy') or [])} policy(ies)\t{exchange.title(d)}")
         return 0
 
     chosen, the_offer = choose(s, datasets, args.dataset)
-    title = chosen.get("title") or chosen["@id"]
+    title = exchange.title(chosen)
     formats = exchange.formats(chosen)
     agreement = s.negotiate(the_offer)
 
     # -- Step 4 · Pull transfer -----------------------------------------------
     log.step("Step 4 · Pull transfer")
-    pids = s.request_transfer(agreement, "HTTP_PULL")
-    proxy_url = exchange.dataplane_url(s.start(pids), provider)
-    log.info(f"      dataplane: {proxy_url or 'none in the start response'}")
+    pull = s.request_transfer(agreement, exchange.PULL)
+    s.start(pull)
+    address = s.pull_address(pull)
+    log.info(f"      dataplane: {address['url']}")
 
     # -- Step 5 · Data --------------------------------------------------------
     if args.no_data_pull:
         log.info("Skipping the data pull (--no-data-pull)")
-    elif not proxy_url:
-        raise log.fail("The transfer started but carried no dataplane address to pull from")
     else:
-        check_pull(proxy_url, factory, provider.name)
+        check_pull(address, factory, provider.name)
 
     # -- Step 6 · Lifecycle ---------------------------------------------------
     if not args.no_suspend:
         log.step("Step 6 · Suspend and resume")
-        s.suspend_resume(pids)
+        s.suspend_resume(pull)
     else:
         log.info("Skipping the suspend/resume leg (--no-suspend)")
 
     if args.keep_open:
         log.step("Pull transfer left open (--keep-open)")
-        if proxy_url:
-            log.ok(f"Dataplane proxy URL:\n  {proxy_url}")
+        log.ok(f"Dataplane: {address['url']}\n  {address['headers']['Authorization']}")
     else:
-        s.complete(pids)
+        s.complete(pull)
 
     # -- Step 7 · Push transfer -----------------------------------------------
     pushed = None
     if args.no_push:
         log.info("Skipping the push transfer (--no-push)")
-    elif "HTTP_PUSH" not in formats:
-        log.info("The dataset offers no HTTP_PUSH distribution, so there is no push leg")
+    elif exchange.PUSH not in formats:
+        log.info("The dataset offers no http+push distribution, so there is no push leg")
     else:
         log.step("Step 7 · Push transfer: robot events to a local endpoint")
         with exchange.EventSink(exchange.sink_port()) as sink:
             log.info(f"Listening on :{sink.port}, the consumer pushes to {sink.docker_url}")
-            push_pids = s.request_transfer(agreement, "HTTP_PUSH", sink.data_address)
-            s.start(push_pids)
+            push = s.request_transfer(agreement, exchange.PUSH, sink.data_address, auto_start=True)
+            s.wait_started(push)
             pushed = sink.wait(timeout=float(os.environ.get("EUNOMIA_PUSH_TIMEOUT", "30")))
-            s.complete(push_pids)
+            s.complete(push)
         if pushed is None:
             raise log.fail(
                 f"No event reached :{sink.port} within the timeout. {provider.name} subscribes to the factory and\n"
@@ -171,8 +172,8 @@ def run(consumer: Peer, provider: Peer, factory: Factory, args: argparse.Namespa
         f"  Provider   : {provider.name}\n"
         f"  Dataset    : {title}\n"
         f"  Agreement  : {agreement}\n"
-        f"  Pull       : {pids['consumerPid']} / {pids['providerPid']}"
-        + (f"\n  Dataplane  : {proxy_url}" if proxy_url and args.keep_open else "")
+        f"  Pull       : {pull.consumer_pid} / {pull.provider_pid}"
+        + (f"\n  Dataplane  : {address['url']}" if args.keep_open else "")
         + (f"\n  Push event : {describe(pushed)}" if pushed is not None else "")
     )
     log.step("=" * 60)

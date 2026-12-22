@@ -1,0 +1,154 @@
+# =====================================================================
+# A federated catalog: the EDC Federated Catalog + Fafnir wallet +
+# Postgres + a Vault in dev mode.
+#
+# Template for `eunomia fc add`. Not meant to be run by hand: the CLI
+# passes versions.env, instances/<name>/instance.env and the project name
+# (eunomia-<name>).
+#
+# Variables: INSTANCE (the name), CONTAINER (<prefix>-<name>), HTTP_PORT
+# (the console), MGMT_PORT (the Management API), WEBHOOK_PORT (the
+# authority's events and the agents' GNAP callbacks), DB_PORT, MGMT_KEY and
+# WEBHOOK_SECRET. The ports are the same inside and out: the agents and the
+# authority reach the catalog at http://host.docker.internal:<port>.
+# =====================================================================
+
+services:
+  db:
+    container_name: "${CONTAINER:?}-db"
+    image: postgres:18
+    restart: always
+    environment:
+      POSTGRES_DB: federated_catalog
+      POSTGRES_USER: catalog
+      POSTGRES_PASSWORD: catalog
+    ports:
+      - "${DB_PORT:?}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./../../static/envs/catalog/wallet-db.sql:/docker-entrypoint-initdb.d/wallet-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catalog -d federated_catalog"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Since EDC 1.0 the runtime does not create its tables.
+  migrations:
+    container_name: "${CONTAINER}-migrations"
+    image: ghcr.io/eclipse-edc/controlplane-migrations:1.0.0
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FLYWAY_URL: jdbc:postgresql://db:5432/federated_catalog
+      FLYWAY_USER: catalog
+      FLYWAY_PASSWORD: catalog
+
+  # In memory: vault-seed fills it again on every start.
+  vault:
+    container_name: "${CONTAINER}-vault"
+    image: hashicorp/vault:1.20
+    restart: always
+    cap_add: [IPC_LOCK]
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: root
+      VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+    healthcheck:
+      test: ["CMD", "vault", "status", "-address=http://127.0.0.1:8200"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  vault-seed:
+    container_name: "${CONTAINER}-vault-seed"
+    image: hashicorp/vault:1.20
+    restart: "no"
+    depends_on:
+      vault:
+        condition: service_healthy
+    environment:
+      VAULT_ADDR: http://vault:8200
+      VAULT_TOKEN: root
+      WEBHOOK_SECRET: "${WEBHOOK_SECRET:?}"
+    volumes:
+      - ./../../instances/${INSTANCE}/vault/secrets:/identity:ro
+    entrypoint:
+      - sh
+      - -ec
+      - |
+        vault kv put secret/heimdall-webhook-secret content="$$WEBHOOK_SECRET"
+        vault kv put secret/fc-gnap-private-key content=@/identity/private_key.pem.example
+        vault kv put secret/fc-gnap-certificate content=@/identity/cert.pem.example
+
+  wallet-setup:
+    container_name: "${CONTAINER}-wallet-setup"
+    image: "${FAFNIR_IMAGE:?set FAFNIR_IMAGE in versions.env}:${FAFNIR_TAG:?set FAFNIR_TAG in versions.env}"
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./../../instances/${INSTANCE}/config/fafnir.yaml:/app/static/fafnir/config.yaml
+      - ./../../instances/${INSTANCE}/vault/secrets/db.json.example:/app/vault/secrets/db.json.example
+    env_file:
+      - ./../../static/envs/agent/fafnir.env.example
+    environment:
+      RUST_BACKTRACE: 1
+    command: ["setup", "--env-file", "/app/static/fafnir/config.yaml"]
+
+  wallet:
+    container_name: "${CONTAINER}-wallet"
+    image: "${FAFNIR_IMAGE}:${FAFNIR_TAG}"
+    restart: always
+    depends_on:
+      wallet-setup:
+        condition: service_completed_successfully
+    volumes:
+      - ./../../instances/${INSTANCE}/config/fafnir.yaml:/app/static/fafnir/config.yaml
+      - ./../../instances/${INSTANCE}/vault/secrets/db.json.example:/app/vault/secrets/db.json.example
+    env_file:
+      - ./../../static/envs/agent/fafnir.env.example
+    environment:
+      RUST_BACKTRACE: 1
+    command: ["start", "--env-file", "/app/static/fafnir/config.yaml"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:7001/readiness"]
+      interval: 5s
+      timeout: 2s
+      retries: 30
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  catalog:
+    container_name: "${CONTAINER}"
+    image: "${CATALOG_IMAGE:?set CATALOG_IMAGE in versions.env}:${CATALOG_TAG:?set CATALOG_TAG in versions.env}"
+    # The image is published for linux/amd64 only.
+    platform: linux/amd64
+    restart: always
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+      vault-seed:
+        condition: service_completed_successfully
+      wallet:
+        condition: service_healthy
+    volumes:
+      - ./../../instances/${INSTANCE}/config/federated-catalog.properties:/app/federated-catalog.properties:ro
+    environment:
+      EDC_FS_CONFIG: /app/federated-catalog.properties
+    ports:
+      - "${HTTP_PORT:?}:${HTTP_PORT}"
+      - "${MGMT_PORT:?}:${MGMT_PORT}"
+      - "${WEBHOOK_PORT:?}:${WEBHOOK_PORT}"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:${HTTP_PORT}/gui-config.json"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  db-data:

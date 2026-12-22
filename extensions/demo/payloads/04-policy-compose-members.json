@@ -1,0 +1,24 @@
+{
+  "entityId": "__DATASET_ID__",
+  "entityType": "Dataset",
+  "description": "Members of the data space: up to 1000 uses until the end of 2030.",
+  "parts": [
+    {
+      "@ref": "use@1.0"
+    },
+    {
+      "@ref": "expires-at@1.0",
+      "with": {
+        "$until": "2030-12-31T23:59:59Z"
+      },
+      "into": "permission"
+    },
+    {
+      "@ref": "max-transfers@1.0",
+      "with": {
+        "$count": 1000
+      },
+      "into": "permission"
+    }
+  ]
+}

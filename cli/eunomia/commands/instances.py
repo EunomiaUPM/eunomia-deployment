@@ -4,6 +4,10 @@ Every agent is the same thing: a DS-Agent that can publish a catalog and
 negotiate in both directions. "Provider" and "consumer" are only the roles
 two agents take in one exchange.
 
+There are three kinds: agents, authorities, and federated catalogs (an EDC
+Federated Catalog that crawls the agents an authority admits; see
+commands/federated.py).
+
 A local instance runs on this machine, from the templates in
 deployment/instances/: free ports (HTTP 1600-1999, Postgres 15400-15999 by
 default), its own compose project (<prefix>-<name>), containers and volumes,
@@ -37,18 +41,25 @@ from .onboard import Peer
 
 NAME_RE = re.compile(r"^[a-z][a-z0-9-]{1,30}$")
 RESERVED = {"all", "demo", "prod", "instances"}
-READINESS = {"agent": "/api/v1/readiness", "authority": "/readiness"}
-CONSOLE = {"agent": "/admin", "authority": "/admin"}
+READINESS = {"agent": "/api/v1/readiness", "authority": "/readiness", "catalog": "/gui-config.json"}
+CONSOLE = {"agent": "/admin", "authority": "/admin", "catalog": "/"}
 
 
 @dataclass(frozen=True)
 class Instance:
     name: str
-    kind: str  # agent | authority
+    kind: str  # agent | authority | catalog
     location: str  # local | remote
     role: str = ""  # authorities: eco | dataspace
     http_port: int = 0
     db_port: int = 0
+    # Federated catalogs: Management API and Heimdall webhook ports, their
+    # secrets, and the authority they are onboarded with.
+    mgmt_port: int = 0
+    webhook_port: int = 0
+    mgmt_key: str = ""
+    webhook_secret: str = ""
+    authority: str = ""
     url: str = ""  # remote: public URL
     ssh_host: str = ""
     ssh_user: str = ""
@@ -99,6 +110,11 @@ def _read(name: str) -> Optional[Instance]:
         role=v.get("ROLE", ""),
         http_port=int(v.get("HTTP_PORT") or 0),
         db_port=int(v.get("DB_PORT") or 0),
+        mgmt_port=int(v.get("MGMT_PORT") or 0),
+        webhook_port=int(v.get("WEBHOOK_PORT") or 0),
+        mgmt_key=v.get("MGMT_KEY", ""),
+        webhook_secret=v.get("WEBHOOK_SECRET", ""),
+        authority=v.get("AUTHORITY", ""),
         url=v.get("URL", ""),
         ssh_host=v.get("SSH_HOST", ""),
         ssh_user=v.get("SSH_USER", ""),
@@ -141,6 +157,10 @@ def issues_gaia(authority: Instance) -> bool:
     return not (authority.local and authority.role == "dataspace")
 
 
+def save(inst: Instance) -> None:
+    _write(inst)
+
+
 def _write(inst: Instance) -> None:
     fields = {
         "INSTANCE": inst.name,
@@ -149,6 +169,11 @@ def _write(inst: Instance) -> None:
         "ROLE": inst.role,
         "HTTP_PORT": str(inst.http_port or ""),
         "DB_PORT": str(inst.db_port or ""),
+        "MGMT_PORT": str(inst.mgmt_port or ""),
+        "WEBHOOK_PORT": str(inst.webhook_port or ""),
+        "MGMT_KEY": inst.mgmt_key,
+        "WEBHOOK_SECRET": inst.webhook_secret,
+        "AUTHORITY": inst.authority,
         "URL": inst.url,
         "SSH_HOST": inst.ssh_host,
         "SSH_USER": inst.ssh_user,
@@ -169,6 +194,10 @@ def _env(inst: Instance) -> Dict[str, str]:
 
 def _compose_cmd(inst: Instance, *args: str) -> List[str]:
     return compose.compose_files_cmd([TEMPLATES_DIR / f"docker-compose.{inst.kind}.yaml"], *args, project=inst.project)
+
+
+def compose_run(inst: Instance, *args: str, check: bool = True, capture: bool = False) -> str:
+    return _compose(inst, *args, check=check, capture=capture)
 
 
 def _compose(inst: Instance, *args: str, check: bool = True, capture: bool = False) -> str:
@@ -207,7 +236,7 @@ def _taken_ports() -> List[int]:
     # The extensions' services keep their ports even while they are down.
     taken = [port for _, svc in extensions.services() for port in svc.ports]
     for inst in all_instances():
-        taken += [p for p in (inst.http_port, inst.db_port) if p]
+        taken += [p for p in (inst.http_port, inst.db_port, inst.mgmt_port, inst.webhook_port) if p]
     return taken
 
 
@@ -219,10 +248,16 @@ def identity(name: str) -> Tuple[str, str]:
 
 
 def render_agent_config(name: str, http_port: int) -> Tuple[str, str]:
-    """(agent.yaml, fafnir.yaml) of a local agent, from the templates."""
-    legal, vat = identity(name)
+    """(agent.yaml, fafnir.yaml) of a local agent, from the templates.
+
+    With a local federated catalog, the agent's console browses its cache in
+    /admin/catalog (catalog.federated_catalog).
+    """
+    from . import federated
+
+    legal, _ = identity(name)
     base = CONFIG_DIR / "agent" / "standalone"
-    values = {"NAME": name, "PORT": str(http_port), "LEGAL_NAME": legal, "VAT": vat}
+    values = {"NAME": name, "PORT": str(http_port), "LEGAL_NAME": legal, "FEDERATED_CATALOG": federated.agent_block()}
     agent = Template((base / "agent.template.yaml").read_text()).substitute(values)
     fafnir = (base / "fafnir.template.yaml").read_text()
     return agent, fafnir
@@ -236,7 +271,7 @@ def render_authority_config(role: str, http_port: int) -> Tuple[str, str]:
     return authority, (base / "fafnir.template.yaml").read_text()
 
 
-def _new_vault(seed: str, name: str, dest: Path) -> None:
+def new_vault(seed: str, name: str, dest: Path) -> None:
     """The instance's own identity: a fresh key pair and certificate.
 
     The DID is did:jwk, derived from the key, so every instance needs its own
@@ -290,17 +325,31 @@ def _create(name: Optional[str], kind: str, role: str = "") -> Instance:
     http_port = compose.free_port(*settings.http_ports(), exclude=taken)
     db_port = compose.free_port(*settings.db_ports(), exclude=taken + [http_port])
     inst = Instance(name, kind, "local", role=role, http_port=http_port, db_port=db_port)
+    if kind == "catalog":
+        from . import federated
 
-    log.step(f"Creating {kind} {name!r}{f' ({role})' if role else ''}: HTTP {http_port}, Postgres {db_port}")
+        inst = federated.new_instance(inst, taken + [http_port, db_port])
+
+    ports = f"HTTP {http_port}, Postgres {db_port}"
+    if kind == "catalog":
+        ports = f"console {http_port}, Management API {inst.mgmt_port}, webhook {inst.webhook_port}, Postgres {db_port}"
+    log.step(f"Creating {kind} {name!r}{f' ({role})' if role else ''}: {ports}")
     (inst.dir / "config").mkdir(parents=True)
+    if kind == "catalog":
+        from . import federated
+
+        federated.prepare(inst)
+        _write(inst)
+        start(inst)
+        return inst
     if kind == "agent":
         config, fafnir = render_agent_config(name, http_port)
         (inst.dir / "config" / "agent.yaml").write_text(config)
-        _new_vault("agent", name, inst.dir / "vault")
+        new_vault("agent", name, inst.dir / "vault")
     else:
         config, fafnir = render_authority_config(role, http_port)
         (inst.dir / "config" / "authority.yaml").write_text(config)
-        _new_vault("heimdall", name, inst.dir / "vault")
+        new_vault("heimdall", name, inst.dir / "vault")
     (inst.dir / "config" / "fafnir.yaml").write_text(fafnir)
     _write(inst)
     start(inst)
@@ -313,7 +362,10 @@ def add_agent(name: Optional[str], authority: Optional[str], onboard_it: bool) -
     if auth:
         from . import onboard
 
+        from . import federated
+
         onboard.onboard_agent(inst.peer, auth.peer, with_gaia=issues_gaia(auth))
+        federated.announce(inst, auth)
     else:
         log.info(f"\nOnboard it with: eunomia onboard {inst.name}")
     return inst
@@ -322,6 +374,19 @@ def add_agent(name: Optional[str], authority: Optional[str], onboard_it: bool) -
 def add_authority(name: Optional[str], role: str) -> Instance:
     inst = _create(name, "authority", role)
     log.info(f"\nCreate agents and onboard them with it: eunomia agent add <name> --authority {inst.name}")
+    return inst
+
+
+def add_catalog(name: Optional[str], authority: Optional[str], onboard_it: bool) -> Instance:
+    from . import federated
+
+    auth = authority_for(authority) if onboard_it else None
+    inst = _create(name, "catalog")
+    if auth:
+        inst = federated.onboard(inst, auth)
+    else:
+        log.info(f"\nOnboard it with: eunomia fc onboard {inst.name}")
+    federated.wire_agents()
     return inst
 
 
@@ -364,7 +429,11 @@ def stop(inst: Instance) -> None:
     log.ok(f"{inst.name} stopped (data kept). Start it again with: eunomia up {inst.name}")
 
 
-def remove(inst: Instance) -> None:
+def remove(inst: Instance, rewire: bool = True) -> None:
+    if inst.kind == "catalog":
+        from . import federated
+
+        federated.unsubscribe(inst)
     if inst.local:
         try:
             _compose(inst, "down", "--volumes", "--remove-orphans")
@@ -372,9 +441,18 @@ def remove(inst: Instance) -> None:
             log.warn("docker compose down failed; removing the configuration anyway")
     shutil.rmtree(inst.dir)
     log.ok(f"{inst.name} removed" + ("" if inst.local else " from the registry (the server itself is untouched)"))
+    if inst.kind == "catalog" and rewire:
+        from . import federated
+
+        federated.wire_agents()
 
 
 def _print(inst: Instance) -> None:
+    if inst.kind == "catalog":
+        from . import federated
+
+        log.ok(federated.describe(inst))
+        return
     login = "   (eunomia / eunomia)" if inst.kind == "agent" else ""
     lines = [
         f"\n{inst.kind.capitalize()} {inst.name!r}:",
@@ -411,7 +489,8 @@ def list_instances() -> None:
             "No instances yet. Create an authority and some agents:\n"
             "  eunomia authority add authority\n"
             "  eunomia agent add alice --authority authority\n"
-            "  eunomia agent add bob --authority authority"
+            "  eunomia agent add bob --authority authority\n"
+            "  eunomia fc add catalog --authority authority"
         )
         return
     table = [("NAME", "KIND", "WHERE", "URL", "ADMIN", "STATE")]
