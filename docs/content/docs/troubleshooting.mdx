@@ -12,7 +12,7 @@ Start with `./eunomia doctor`, then `./eunomia status`, and look at the logs of 
 | `Docker is installed but not answering` | Start Docker Desktop (or `sudo systemctl start docker`) and wait until it is running. |
 | `Ports … are in use` or `No free port` | Something else holds the demo ports, or the start of the instance ranges. Stop it, or move them in `.env` (see [Configuration](/docs/deployment/configuration)). An existing instance keeps its ports: remove and recreate it to move it. |
 | `These ports are held by processes outside Docker` | A native process (an agent built locally, a dev server) on a deployment port. It would answer on `127.0.0.1` while the container looks healthy. Stop it. |
-| An instance never becomes healthy | `./eunomia logs <instance>`. On Apple Silicon the amd64 images are emulated and the first start is slow; run `./eunomia up` again. |
+| An instance never becomes healthy | `./eunomia logs <instance>`. On Apple Silicon the federated catalog's amd64 image is emulated and its first start is slow; run `./eunomia up` again. |
 | Image pull fails | Check your connection and the tags in `versions.env`; `./eunomia doctor --images` checks them all. |
 | Setup job fails with a permission error on `vault/` (Linux) | The setup jobs write into `instances/<name>/vault/secrets`. `./eunomia up` makes it writable; if you started compose by hand, `chmod -R a+rwX instances`. |
 

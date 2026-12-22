@@ -4,9 +4,29 @@ full: true
 _openapi:
   preload:
     - authority
-  toc: []
+  toc:
+    - depth: 2
+      title: Get Credential Offer Data
+      url: '#get-credential-offer-data'
+    - depth: 2
+      title: Exchange Pre-Authorized Code for Access Token
+      url: '#exchange-pre-authorized-code-for-access-token'
+    - depth: 2
+      title: Request Verifiable Credential
+      url: '#request-verifiable-credential'
+    - depth: 2
+      title: Fresh c_nonce for the proof of possession (OID4VCI 1.0 Nonce Endpoint)
+      url: '#fresh-c_nonce-for-the-proof-of-possession-oid4vci-10-nonce-endpoint'
   structuredData:
-    headings: []
+    headings:
+      - content: Get Credential Offer Data
+        id: get-credential-offer-data
+      - content: Exchange Pre-Authorized Code for Access Token
+        id: exchange-pre-authorized-code-for-access-token
+      - content: Request Verifiable Credential
+        id: request-verifiable-credential
+      - content: Fresh c_nonce for the proof of possession (OID4VCI 1.0 Nonce Endpoint)
+        id: fresh-c_nonce-for-the-proof-of-possession-oid4vci-10-nonce-endpoint
     contents: []
 ---
 
@@ -17,7 +37,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="authority" webhooks={[]} operations={[{"path":"/issuer/credentialOffer","method":"get"},{"path":"/issuer/.well-known/openid-credential-issuer","method":"get"},{"path":"/issuer/.well-known/oauth-authorization-server","method":"get"},{"path":"/issuer/jwks","method":"get"},{"path":"/issuer/token","method":"post"},{"path":"/issuer/credential","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="authority" webhooks={[]} operations={[{"path":"/issuer/credentialOffer","method":"get"},{"path":"/issuer/token","method":"post"},{"path":"/issuer/credential","method":"post"},{"path":"/issuer/nonce","method":"post"}]} showTitle showDescription />
     </>
   );
 }

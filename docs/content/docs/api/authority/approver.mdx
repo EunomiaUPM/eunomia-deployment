@@ -4,9 +4,31 @@ full: true
 _openapi:
   preload:
     - authority
-  toc: []
+  toc:
+    - depth: 2
+      title: Get All Credential Requests
+      url: '#get-all-credential-requests'
+    - depth: 2
+      title: Get Credential Request Grant by ID
+      url: '#get-credential-request-grant-by-id'
+    - depth: 2
+      title: Approve or Reject Credential Request
+      url: '#approve-or-reject-credential-request'
+    - depth: 2
+      title: Get Full Credential Request Details (Grant, Issuance, Interaction,
+        Verification)
+      url: '#get-full-credential-request-details-grant-issuance-interaction-verification'
   structuredData:
-    headings: []
+    headings:
+      - content: Get All Credential Requests
+        id: get-all-credential-requests
+      - content: Get Credential Request Grant by ID
+        id: get-credential-request-grant-by-id
+      - content: Approve or Reject Credential Request
+        id: approve-or-reject-credential-request
+      - content: Get Full Credential Request Details (Grant, Issuance, Interaction,
+          Verification)
+        id: get-full-credential-request-details-grant-issuance-interaction-verification
     contents: []
 ---
 
@@ -17,7 +39,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="authority" webhooks={[]} operations={[{"path":"/approver/all","method":"get"},{"path":"/approver/{id}","method":"get"},{"path":"/approver/{id}","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="authority" webhooks={[]} operations={[{"path":"/approver/all","method":"get"},{"path":"/approver/{id}","method":"get"},{"path":"/approver/{id}","method":"post"},{"path":"/approver/{id}/details","method":"get"}]} showTitle showDescription />
     </>
   );
 }

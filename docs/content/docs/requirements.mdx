@@ -7,7 +7,7 @@ description: "What the machine needs to run the deployment, and the ports it use
 
 | | Needed | Notes |
 | --- | --- | --- |
-| **Docker** | Docker Desktop (Windows, macOS) or Docker Engine (Linux), running | The EUNOMIA images are amd64 only; on Apple Silicon Docker Desktop runs them under emulation |
+| **Docker** | Docker Desktop (Windows, macOS) or Docker Engine (Linux), running | The EUNOMIA images are amd64 and arm64; the federated catalog's is amd64 only, and on Apple Silicon Docker Desktop runs it under emulation. The ds-agent image needs `docker login ghcr.io` (see [Configuration](/docs/deployment/configuration)) |
 | **Docker Compose** | v2 or later: `docker compose`, not `docker-compose` | Included in Docker Desktop. On Linux, the `docker-compose-plugin` package |
 | **Python** | Optional: 3.8 or later | Without it, the CLI runs in a container (see below) |
 

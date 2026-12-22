@@ -24,7 +24,7 @@ description: "The GitHub Actions workflow that deploys the three prod servers ov
 Each job connects to its server over SSH and runs, from the repo checkout:
 
 1. `git reset --hard origin/main`: syncs the checkout.
-2. `docker login quay.io`: authenticates to pull the images.
+2. `docker login ghcr.io`: authenticates to pull the images (the ds-agent package is private).
 3. `docker compose --env-file versions.env pull`: downloads the images pinned in [`versions.env`](https://github.com/EunomiaUPM/eunomia-deployment/blob/main/versions.env). A deploy only changes images when a commit bumps a pin; `./eunomia images --check` shows what is newer.
 4. `docker compose --env-file versions.env up -d --wait --remove-orphans`: recreates only the containers whose image or config changed, and fails the job if a service does not become healthy. A sealed Vault after a server restart shows up here: unseal it and run the job again.
 
@@ -53,7 +53,7 @@ In the GitHub repository:
 | `<AGENT>_HOST`, `<AGENT>_USER`, `<AGENT>_SSH_KEY` | the same for each agent in `AGENTS`, e.g. `ACME_HOST` |
 | `<AGENT>_SSH_PORT` | its SSH port; omit for 22 |
 | `DEPLOY_PATH` | absolute path of the checkout on every server, e.g. `/opt/eunomia` |
-| `QUAY_USER`, `QUAY_PASSWORD` | quay.io user and password or robot token |
+| `GHCR_USER`, `GHCR_TOKEN` | a GitHub user and a token of theirs with `read:packages` on the EunomiaUPM packages |
 
 ## Setting up SSH access
 

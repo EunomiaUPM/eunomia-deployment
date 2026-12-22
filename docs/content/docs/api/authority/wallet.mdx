@@ -4,9 +4,94 @@ full: true
 _openapi:
   preload:
     - authority
-  toc: []
+  toc:
+    - depth: 2
+      title: Check if Wallet is Linked
+      url: '#check-if-wallet-is-linked'
+    - depth: 2
+      title: Link and Initialize Wallet
+      url: '#link-and-initialize-wallet'
+    - depth: 2
+      title: Get Wallet Overview Information
+      url: '#get-wallet-overview-information'
+    - depth: 2
+      title: List Registered Wallet Keys
+      url: '#list-registered-wallet-keys'
+    - depth: 2
+      title: Import Private Key PEM into Wallet
+      url: '#import-private-key-pem-into-wallet'
+    - depth: 2
+      title: Delete Wallet Key by ID
+      url: '#delete-wallet-key-by-id'
+    - depth: 2
+      title: Get Default Wallet DID String
+      url: '#get-default-wallet-did-string'
+    - depth: 2
+      title: Create and Register a DID
+      url: '#create-and-register-a-did'
+    - depth: 2
+      title: Delete DID by ID
+      url: '#delete-did-by-id'
+    - depth: 2
+      title: Set Default Wallet DID
+      url: '#set-default-wallet-did'
+    - depth: 2
+      title: Bind Key to DID
+      url: '#bind-key-to-did'
+    - depth: 2
+      title: Remove Key from DID
+      url: '#remove-key-from-did'
+    - depth: 2
+      title: Set Default Key for DID
+      url: '#set-default-key-for-did'
+    - depth: 2
+      title: List Wallet Verifiable Credentials
+      url: '#list-wallet-verifiable-credentials'
+    - depth: 2
+      title: Delete Credential from Wallet
+      url: '#delete-credential-from-wallet'
+    - depth: 2
+      title: Process Inbound OID4VCI Credential Offer URI
+      url: '#process-inbound-oid4vci-credential-offer-uri'
+    - depth: 2
+      title: Process OID4VP Authorization Request URI
+      url: '#process-oid4vp-authorization-request-uri'
   structuredData:
-    headings: []
+    headings:
+      - content: Check if Wallet is Linked
+        id: check-if-wallet-is-linked
+      - content: Link and Initialize Wallet
+        id: link-and-initialize-wallet
+      - content: Get Wallet Overview Information
+        id: get-wallet-overview-information
+      - content: List Registered Wallet Keys
+        id: list-registered-wallet-keys
+      - content: Import Private Key PEM into Wallet
+        id: import-private-key-pem-into-wallet
+      - content: Delete Wallet Key by ID
+        id: delete-wallet-key-by-id
+      - content: Get Default Wallet DID String
+        id: get-default-wallet-did-string
+      - content: Create and Register a DID
+        id: create-and-register-a-did
+      - content: Delete DID by ID
+        id: delete-did-by-id
+      - content: Set Default Wallet DID
+        id: set-default-wallet-did
+      - content: Bind Key to DID
+        id: bind-key-to-did
+      - content: Remove Key from DID
+        id: remove-key-from-did
+      - content: Set Default Key for DID
+        id: set-default-key-for-did
+      - content: List Wallet Verifiable Credentials
+        id: list-wallet-verifiable-credentials
+      - content: Delete Credential from Wallet
+        id: delete-credential-from-wallet
+      - content: Process Inbound OID4VCI Credential Offer URI
+        id: process-inbound-oid4vci-credential-offer-uri
+      - content: Process OID4VP Authorization Request URI
+        id: process-oid4vp-authorization-request-uri
     contents: []
 ---
 
@@ -17,7 +102,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="authority" webhooks={[]} operations={[{"path":"/wallet/register","method":"post"},{"path":"/wallet/login","method":"post"},{"path":"/wallet/logout","method":"post"},{"path":"/wallet/onboard","method":"post"},{"path":"/wallet/partial-onboard","method":"post"},{"path":"/wallet/key","method":"post"},{"path":"/wallet/key","method":"delete"},{"path":"/wallet/did","method":"post"},{"path":"/wallet/did","method":"delete"},{"path":"/wallet/did.json","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="authority" webhooks={[]} operations={[{"path":"/wallet/is-linked","method":"get"},{"path":"/wallet/link","method":"post"},{"path":"/wallet/info","method":"get"},{"path":"/wallet/keys","method":"get"},{"path":"/wallet/key","method":"post"},{"path":"/wallet/key/{id}","method":"delete"},{"path":"/wallet/did","method":"get"},{"path":"/wallet/did","method":"post"},{"path":"/wallet/did/{id}","method":"delete"},{"path":"/wallet/did/{id}/default","method":"post"},{"path":"/wallet/did/{id}/key/{key_id}","method":"post"},{"path":"/wallet/did/{id}/key/{key_id}","method":"delete"},{"path":"/wallet/did/{id}/key/default/{key_id}","method":"post"},{"path":"/wallet/vcs","method":"get"},{"path":"/wallet/credential/{id}","method":"delete"},{"path":"/wallet/oid4vci","method":"post"},{"path":"/wallet/oid4vp","method":"post"}]} showTitle showDescription />
     </>
   );
 }

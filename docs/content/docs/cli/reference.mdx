@@ -60,6 +60,111 @@ options:
   --no-onboard          only create and start it
 ```
 
+## `eunomia fc`
+
+Federated catalogs: crawl the agents an authority admits.
+
+### `eunomia fc add`
+
+Create and start a federated catalog on free ports, and onboard it.
+
+```text
+eunomia fc add [-h] [--authority AUTHORITY] [--no-onboard] [name]
+
+positional arguments:
+  name                  default: catalog-<random>
+
+options:
+  -h, --help            show this help message and exit
+  --authority AUTHORITY
+                        onboard it with this authority (default: the only one there is)
+  --no-onboard          only create and start it
+```
+
+### `eunomia fc onboard`
+
+Credential, the authority's participant events and the agents it admitted.
+
+```text
+eunomia fc onboard [-h] [--authority AUTHORITY] name
+
+positional arguments:
+  name
+
+options:
+  -h, --help            show this help message and exit
+  --authority AUTHORITY
+                        default: the one it was onboarded with, else the only one there is
+```
+
+### `eunomia fc sync`
+
+Announce the authority's agents to the catalog again.
+
+```text
+eunomia fc sync [-h] [--authority AUTHORITY] name
+
+positional arguments:
+  name
+
+options:
+  -h, --help            show this help message and exit
+  --authority AUTHORITY
+                        default: the one it was onboarded with
+```
+
+## `eunomia federated-catalog`
+
+
+### `eunomia federated-catalog add`
+
+Create and start a federated catalog on free ports, and onboard it.
+
+```text
+eunomia fc add [-h] [--authority AUTHORITY] [--no-onboard] [name]
+
+positional arguments:
+  name                  default: catalog-<random>
+
+options:
+  -h, --help            show this help message and exit
+  --authority AUTHORITY
+                        onboard it with this authority (default: the only one there is)
+  --no-onboard          only create and start it
+```
+
+### `eunomia federated-catalog onboard`
+
+Credential, the authority's participant events and the agents it admitted.
+
+```text
+eunomia fc onboard [-h] [--authority AUTHORITY] name
+
+positional arguments:
+  name
+
+options:
+  -h, --help            show this help message and exit
+  --authority AUTHORITY
+                        default: the one it was onboarded with, else the only one there is
+```
+
+### `eunomia federated-catalog sync`
+
+Announce the authority's agents to the catalog again.
+
+```text
+eunomia fc sync [-h] [--authority AUTHORITY] name
+
+positional arguments:
+  name
+
+options:
+  -h, --help            show this help message and exit
+  --authority AUTHORITY
+                        default: the one it was onboarded with
+```
+
 ## `eunomia remote`
 
 Instances running on other servers, known by URL.
@@ -235,23 +340,24 @@ options:
 Notebooks against any two agents: catalog, negotiation, pull and push, call by call.
 
 ```text
-eunomia notebook [-h] [--dataset DATASET] [--execute] [--flow {pull,push}] [--no-browser]
-                        [--fresh]
+eunomia notebook [-h] [--dataset DATASET] [--execute] [--flow {federated,pull,push}]
+                        [--no-browser] [--fresh]
                         provider consumer
 
 positional arguments:
-  provider            the agent that publishes
-  consumer            the agent that negotiates and receives
+  provider              the agent that publishes
+  consumer              the agent that negotiates and receives
 
 options:
-  -h, --help          show this help message and exit
-  --dataset DATASET   which dataset to negotiate: part of its title or id (default: the first with
-                      a policy)
-  --execute           run the flows headless instead of opening JupyterLab
-  --flow {pull,push}  with --execute, only this flow (repeatable)
-  --no-browser        start JupyterLab without opening a browser
-  --fresh             copy every source notebook into the session again, dropping its outputs and
-                      edits
+  -h, --help            show this help message and exit
+  --dataset DATASET     which dataset to negotiate: part of its title or id (default: the first
+                        with a policy)
+  --execute             run the flows headless instead of opening JupyterLab
+  --flow {federated,pull,push}
+                        with --execute, only this flow (repeatable)
+  --no-browser          start JupyterLab without opening a browser
+  --fresh               copy every source notebook into the session again, dropping its outputs
+                        and edits
 ```
 
 ## `eunomia prod`
@@ -441,18 +547,20 @@ options:
 The extension's notebooks, with one agent as the provider and another as the consumer.
 
 ```text
-eunomia demo notebook [-h] [--execute] [--flow {pull,push}] [--no-browser] [--fresh]
+eunomia demo notebook [-h] [--execute] [--flow {federated,pull,push}] [--no-browser]
+                             [--fresh]
                              provider consumer
 
 positional arguments:
-  provider            the agent that publishes
-  consumer            the agent that negotiates and receives
+  provider              the agent that publishes
+  consumer              the agent that negotiates and receives
 
 options:
-  -h, --help          show this help message and exit
-  --execute           run the flows headless instead of opening JupyterLab
-  --flow {pull,push}  with --execute, only this flow (repeatable)
-  --no-browser        start JupyterLab without opening a browser
-  --fresh             copy every source notebook into the session again, dropping its outputs and
-                      edits
+  -h, --help            show this help message and exit
+  --execute             run the flows headless instead of opening JupyterLab
+  --flow {federated,pull,push}
+                        with --execute, only this flow (repeatable)
+  --no-browser          start JupyterLab without opening a browser
+  --fresh               copy every source notebook into the session again, dropping its outputs
+                        and edits
 ```
