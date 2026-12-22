@@ -82,7 +82,7 @@ The demo catalog points at the demo factory, which has to run somewhere the agen
 
 Each component runs its own [Fafnir](https://github.com/EunomiaUPM/fafnir-wallet) wallet inside its compose file: there is no external wallet service or account. The wallet stores its keys and DID in the component's own database and is reachable only on the compose network.
 
-The images are pinned in [`versions.env`](https://github.com/EunomiaUPM/eunomia-deployment/blob/main/versions.env), the same file local instances use. They are amd64 only. `./eunomia images --check` lists newer tags.
+The images are pinned in [`versions.env`](https://github.com/EunomiaUPM/eunomia-deployment/blob/main/versions.env), the same file local instances use. They are built for amd64 and arm64 and published to GitHub Container Registry; the servers need `docker login ghcr.io` for the private ds-agent package.
 
 ## DID method
 

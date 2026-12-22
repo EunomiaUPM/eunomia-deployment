@@ -1,5 +1,10 @@
 {
+  "entityId": "__DATASET_ID__",
+  "entityType": "Dataset",
+  "description": "Commercial licence (2026-2030): use until the end of 2030, provenance must be emitted for whatever is built on the data, and no model may be trained on it. The commitments are declarative: they travel in the signed agreement, no engine checks them.",
   "odrlOffer": {
+    "@context": "http://www.w3.org/ns/odrl.jsonld",
+    "@type": "Offer",
     "permission": [
       {
         "action": "use",
@@ -13,35 +18,19 @@
             "leftOperand": "dateTime",
             "operator": "lteq",
             "rightOperand": "2030-12-31T23:59:59Z"
-          },
-          {
-            "leftOperand": "purpose",
-            "operator": "isA",
-            "rightOperand": "commercial"
           }
         ]
       }
     ],
     "obligation": [
       {
-        "action": "attribut",
-        "constraint": [
-          {
-            "leftOperand": "recipient",
-            "operator": "isA",
-            "rightOperand": "public"
-          }
-        ]
+        "action": "https://w3id.org/hegel-odrl/ns/ethics/emitProvenance"
       }
     ],
     "prohibition": [
       {
-        "action": "derive",
-        "constraint": []
+        "action": "https://w3id.org/hegel-odrl/ns/ethics/trainModel"
       }
     ]
-  },
-  "entityId": "__DATASET_ID__",
-  "entityType": "Dataset",
-  "description": "Commercial use licence (2026-2030): commercial purposes with mandatory attribution. Derivation of the dataset is prohibited."
+  }
 }

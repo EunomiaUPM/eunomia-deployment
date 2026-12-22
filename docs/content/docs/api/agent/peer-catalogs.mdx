@@ -6,17 +6,17 @@ _openapi:
     - agent
   toc:
     - depth: 2
-      title: Get all remote peer catalog
-      url: '#get-all-remote-peer-catalog'
+      title: Cached catalogs of every peer
+      url: '#cached-catalogs-of-every-peer'
     - depth: 2
-      title: Get remote peer catalog
-      url: '#get-remote-peer-catalog'
+      title: Cached catalog of one peer
+      url: '#cached-catalog-of-one-peer'
   structuredData:
     headings:
-      - content: Get all remote peer catalog
-        id: get-all-remote-peer-catalog
-      - content: Get remote peer catalog
-        id: get-remote-peer-catalog
+      - content: Cached catalogs of every peer
+        id: cached-catalogs-of-every-peer
+      - content: Cached catalog of one peer
+        id: cached-catalog-of-one-peer
     contents: []
 ---
 
@@ -27,7 +27,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="agent" webhooks={[]} operations={[{"path":"/peer-catalogs","method":"get"},{"path":"/peer-catalogs/{peer_id}","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="agent" webhooks={[]} operations={[{"path":"/api/v1/catalog-agent/peer-catalogs","method":"get"},{"path":"/api/v1/catalog-agent/peer-catalogs/{peerId}","method":"get"}]} showTitle showDescription />
     </>
   );
 }

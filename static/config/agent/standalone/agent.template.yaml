@@ -1,7 +1,9 @@
 # Template for a local agent, rendered by `eunomia agent add` into
-# instances/<name>/config/agent.yaml. ${NAME}, ${PORT}, ${LEGAL_NAME} and ${VAT}
-# are filled in per instance; db, redis and wallet are the service names of
-# deployment/instances/docker-compose.agent.yaml.
+# instances/<name>/config/agent.yaml. NAME, PORT and LEGAL_NAME are filled in
+# per instance, and FEDERATED_CATALOG with catalog.federated_catalog when there
+# is a local federated catalog (`eunomia fc add`); db, redis, wallet and agent
+# are the service names of deployment/instances/docker-compose.agent.yaml.
+# Same shape as ds-agent's static/environment/config/core.provider.mini.yaml.
 # ==========================
 # COMMON ANCHORS
 # ==========================
@@ -20,6 +22,19 @@ api_version: &api_version "v1"
 
 min_known_config: &min_known_config
   hosts: *hosts_default
+  api_version: *api_version
+
+# The agent itself seen from inside its container: the gateway (BFF) forwards
+# here, not to the public name, which would take every console call out and back.
+inner_known_config: &inner_known_config
+  hosts:
+    http:
+      protocol: "http"
+      url: "agent"
+      port: "${PORT}"
+      internal_port: null
+    grpc: null
+    graphql: null
   api_version: *api_version
 
 is_catalog_datahub: &is_catalog_datahub false
@@ -45,7 +60,7 @@ common_config: &common_config
   connection:
     is_prod: false
     is_vault_real: false
-    has_tls_proxy: false
+    has_proxy: false
 
 # ==========================
 # MONOLITH
@@ -64,6 +79,7 @@ catalog:
   policy_templates_folder: *policy_templates_folder
   datahub_host: null
   datahub_token: null
+${FEDERATED_CATALOG}
   ssi_auth: *min_known_config
   contracts: *min_known_config
 
@@ -85,24 +101,23 @@ ssi_auth:
   client_config:
     class_id: "${NAME}"
     display: null
+  oid4vp_service: V1_0
   verify_req_config:
     is_cert_allowed: false
     auto_approve_cert: false
-    # Peers that connect need the Gaia-X label credential: `eunomia onboard`
-    # gets it for every agent, so any agent can connect to any other.
-    vcs_requested: ["gx:labelcredential"]
+    # The membership credential every participant gets from the authority:
+    # other agents and the federated catalog connect with it.
+    vcs_requested: [DataSpaceParticipant]
   did_config:
     # did:jwk, not did:web: a did:web on host.docker.internal carries the port
     # as %3A, and the agent then fails to look its peers up by DID.
     type: Jwk
   gaia_config:
+    # The VAT number comes from the organizationIdentifier of the certificate
+    # in instances/<name>/vault/secrets/cert.pem.example.
     legal_person:
       name: "${LEGAL_NAME}"
       description: "${NAME}, an agent of the EUNOMIA data space"
-      registration_number:
-        kind: "VatId"
-        value: "${VAT}"
-        country_code: "ES"
       legal_address:
         country_code: "ES"
         country_name: "Spain"
@@ -122,7 +137,12 @@ ssi_auth:
 contracts:
   common: *common_config
   ssi_auth: *min_known_config
+  catalog: *min_known_config
   is_catalog_datahub: *is_catalog_datahub
+  cache: *cache_config
+  agreements:
+    default_duration: P180D
+    max_duration: P365D
 
 # ==========================
 # TRANSFER
@@ -134,6 +154,9 @@ transfer:
   catalog: *min_known_config
   ssi_auth: *min_known_config
   is_catalog_datahub: *is_catalog_datahub
+  proxy_accept_invalid_certs: false
+  # The agents reach each other, and the demo backend, on host.docker.internal.
+  proxy_allow_private_egress: true
 
 # ==========================
 # GATEWAY
@@ -141,8 +164,9 @@ transfer:
 gateway:
   common: *common_config
   is_production: false
-  transfer: *min_known_config
-  contracts: *min_known_config
-  catalog: *min_known_config
-  ssi_auth: *min_known_config
+  transfer: *inner_known_config
+  contracts: *inner_known_config
+  catalog: *inner_known_config
+  ssi_auth: *inner_known_config
   is_catalog_datahub: *is_catalog_datahub
+  discovery_allow_private_egress: true

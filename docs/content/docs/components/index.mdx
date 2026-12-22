@@ -1,17 +1,18 @@
 ---
 title: "Components"
-description: "The four Rust components every EUNOMIA data space is made of, and the demo backend this repository adds."
+description: "The four Rust components every EUNOMIA data space is made of, the federated catalog that indexes it, and the demo backend this repository adds."
 ---
 
 | Component | Role | Image (`versions.env`) | Repository |
 | --- | --- | --- | --- |
-| [DS-Agent](/docs/components/ds-agent) | agent: publishes, negotiates, exchanges | `quay.io/eunomia_upm/ds-agent:v0.4.0` | [EunomiaUPM/ds-agent](https://github.com/EunomiaUPM/ds-agent) |
-| [Heimdall](/docs/components/heimdall) | authority | `quay.io/eunomia_upm/heimdall:v1.5.0` | [EunomiaUPM/heimdall](https://github.com/EunomiaUPM/heimdall) |
-| [Fafnir](/docs/components/fafnir) | wallet, next to each of them | `quay.io/eunomia_upm/fafnir-wallet:v0.2.0` | [EunomiaUPM/fafnir-wallet](https://github.com/EunomiaUPM/fafnir-wallet) |
+| [DS-Agent](/docs/components/ds-agent) | agent: publishes, negotiates, exchanges | `ghcr.io/eunomiaupm/ds-agent:dev-future` | [EunomiaUPM/ds-agent](https://github.com/EunomiaUPM/ds-agent) |
+| [Heimdall](/docs/components/heimdall) | authority | `ghcr.io/eunomiaupm/heimdall:dev` | [EunomiaUPM/heimdall](https://github.com/EunomiaUPM/heimdall) |
+| [Fafnir](/docs/components/fafnir) | wallet, next to each of them | `ghcr.io/eunomiaupm/fafnir-wallet:dev` | [EunomiaUPM/fafnir-wallet](https://github.com/EunomiaUPM/fafnir-wallet) |
 | [Ymir](/docs/components/ymir) | shared core library | built into the three above | [EunomiaUPM/ymir](https://github.com/EunomiaUPM/ymir) |
+| [Federated catalog](/docs/components/federated-catalog) | crawls every agent's catalog, for the consoles' Dataspace Catalog | `ghcr.io/eunomiaupm/edc_eunomia_federated_catalog:main` | [EunomiaUPM/EDC_Eunomia_federated_catalog](https://github.com/EunomiaUPM/EDC_Eunomia_federated_catalog) |
 | [Demo factory](/docs/components/demo-factory) | demo data backend | built from `extensions/demo/service/` | this repository |
 
-The versions are the ones pinned in [`versions.env`](https://github.com/EunomiaUPM/eunomia-deployment/blob/main/versions.env); the pages below describe those. All of them are GPL-3.0.
+The versions are the ones pinned in [`versions.env`](https://github.com/EunomiaUPM/eunomia-deployment/blob/main/versions.env): each repository's CI publishes them to GitHub Container Registry from the branch the tag names, so they move with every push. The pages below describe those.
 
 ## How they fit
 
@@ -37,12 +38,13 @@ Every node is a set of containers in its own compose project:
 | --- | --- |
 | Authority | Heimdall, Fafnir wallet, Postgres, and one-shot `setup` jobs for both |
 | Agent | DS-Agent, Fafnir wallet, Postgres, Redis, and one-shot `setup` jobs |
+| Federated catalog | the catalog (EDC), Fafnir wallet, Postgres, a dev Vault, and one-shot migration and seed jobs |
 
 The `setup` jobs run the database migrations and derive the identity material from the vault, then exit. The long-running services start once they succeed.
 
 ## Common traits
 
-- **Rust**, on Tokio, with Axum for HTTP and SeaORM on PostgreSQL.
+- **Rust**, on Tokio, with Axum for HTTP and SeaORM on PostgreSQL. The federated catalog is the exception: Java, on the Eclipse Dataspace Components.
 - **Configured by one YAML file**, passed with `-e` / `--env-file`, plus env files for the vault. The templates for local instances, and the production files, live in [`static/config/`](https://github.com/EunomiaUPM/eunomia-deployment/tree/main/static/config).
 - **Two commands**: `setup` (migrate and prepare) and `start` (serve).
-- **amd64 images**. On Apple Silicon Docker Desktop runs them under emulation.
+- **amd64 and arm64 images**, except the federated catalog's, amd64 only: on Apple Silicon Docker Desktop runs it under emulation.

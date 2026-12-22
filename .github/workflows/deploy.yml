@@ -41,9 +41,9 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
 
-            echo "==> Authenticating with quay.io"
-            echo "${{ secrets.QUAY_PASSWORD }}" | \
-              docker login quay.io -u "${{ secrets.QUAY_USER }}" --password-stdin
+            echo "==> Authenticating with ghcr.io"
+            echo "${{ secrets.GHCR_TOKEN }}" | \
+              docker login ghcr.io -u "${{ secrets.GHCR_USER }}" --password-stdin
 
             echo "==> Pulling the pinned images"
             docker compose --env-file versions.env -f ${{ env.AUTHORITY_COMPOSE }} pull
@@ -78,9 +78,9 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
 
-            echo "==> Authenticating with quay.io"
-            echo "${{ secrets.QUAY_PASSWORD }}" | \
-              docker login quay.io -u "${{ secrets.QUAY_USER }}" --password-stdin
+            echo "==> Authenticating with ghcr.io"
+            echo "${{ secrets.GHCR_TOKEN }}" | \
+              docker login ghcr.io -u "${{ secrets.GHCR_USER }}" --password-stdin
 
             echo "==> Pulling the pinned images"
             docker compose --env-file versions.env -f ${{ env.AGENT_COMPOSE }} pull

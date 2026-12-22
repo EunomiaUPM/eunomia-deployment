@@ -7,9 +7,10 @@ concrete, not something of the demo:
                                                  dataset the provider publishes
   eunomia <extension> notebook <provider> <c.>   an extension's own
 
-Shared by all: 01_auth.ipynb (the two agents, their DIDs and GNAP tokens),
-helpers.py (every API call as a card, lists as tables) and the JupyterLab
-theme. The generic flows are in notebooks/generic/: the provider's catalog,
+Shared by all: 01_auth.ipynb (the two agents, their DIDs and GNAP grants),
+05_federated_catalog.ipynb (the data space's catalog, when a federated
+catalog runs here), helpers.py (every API call as a card, lists as tables)
+and the JupyterLab theme. The generic flows are in notebooks/generic/: the provider's catalog,
 a pull and a push, over the dataset --dataset names (or the first one with
 a policy). Each command logs the two agents in, then opens JupyterLab on the
 pair's session; with --execute it runs the flows headless.
@@ -38,7 +39,7 @@ import argparse
 from typing import Dict, List, Optional
 
 from . import compose, exchange, log, settings
-from .commands import onboard
+from .commands import federated, onboard
 from .commands.onboard import Peer
 from .ext import NotebookSet
 from .settings import REPO_ROOT
@@ -61,7 +62,9 @@ def environment(provider: Peer, consumer: Peer, port: int) -> Dict[str, str]:
     """What every notebook reads with os.environ; the extension adds its own.
 
     EUNOMIA_CONSUMER_DOCKER_URL is the consumer as the provider reaches it
-    from its container: the callback address in DSP messages.
+    from its container: the callback address in DSP messages. With a
+    federated catalog on this machine, EUNOMIA_CATALOG_* and
+    EUNOMIA_AUTHORITY_* say where it and its authority are (05_federated_catalog).
     """
     return {
         "EUNOMIA_PROVIDER": provider.name,
@@ -71,11 +74,16 @@ def environment(provider: Peer, consumer: Peer, port: int) -> Dict[str, str]:
         "EUNOMIA_CONSUMER_DOCKER_URL": consumer.docker_url,
         "EUNOMIA_SINK_PORT": str(port),
         "EUNOMIA_SINK_DOCKER_URL": f"http://host.docker.internal:{port}/events",
+        **federated.notebook_env(),
     }
 
 
+# The core's own flows, in every session next to the extension's.
+CORE_FLOWS = {"federated": "05_federated_catalog.ipynb"}
+
+
 def core_notebooks() -> List[Path]:
-    """What every session gets: 01_auth. The generic flows are a NotebookSet of their own."""
+    """What every session gets: 01_auth and 05_federated_catalog. The generic flows are a NotebookSet of their own."""
     return sorted(NOTEBOOKS_DIR.glob("*.ipynb"))
 
 
@@ -98,7 +106,8 @@ def add_command(actions: "argparse._SubParsersAction", session_name: str, nb: No
     if dataset_option:
         p.add_argument("--dataset", help="which dataset to negotiate: part of its title or id (default: the first with a policy)")
     p.add_argument("--execute", action="store_true", help="run the flows headless instead of opening JupyterLab")
-    p.add_argument("--flow", choices=sorted(nb.flows), action="append", help="with --execute, only this flow (repeatable)")
+    flows = {**nb.flows, **CORE_FLOWS}
+    p.add_argument("--flow", choices=sorted(flows), action="append", help="with --execute, only this flow (repeatable)")
     p.add_argument("--no-browser", action="store_true", help="start JupyterLab without opening a browser")
     p.add_argument("--fresh", action="store_true", help="copy every source notebook into the session again, dropping its outputs and edits")
 
@@ -110,8 +119,14 @@ def add_command(actions: "argparse._SubParsersAction", session_name: str, nb: No
         if dataset:
             env["EUNOMIA_DATASET"] = dataset
         if args.execute:
-            flows = [nb.flows[f] for f in sorted(nb.flows) if not args.flow or f in args.flow]
-            return execute(session_name, sources, env, provider, consumer, flows)
+            chosen = [f for f in sorted(nb.flows) if not args.flow or f in args.flow]
+            if not federated.local():
+                if args.flow and "federated" in args.flow:
+                    raise log.fail("There is no federated catalog on this machine: eunomia fc add catalog --authority <authority>")
+            elif not args.flow or "federated" in args.flow:
+                # Last: it reads what the flows before it published and negotiated.
+                chosen.append("federated")
+            return execute(session_name, sources, env, provider, consumer, [flows[f] for f in chosen])
         return lab(session_name, sources, env, provider, consumer, args.no_browser, args.fresh)
 
     p.set_defaults(run=run)

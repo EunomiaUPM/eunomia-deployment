@@ -39,7 +39,6 @@ services:
   wallet-setup:
     container_name: "${CONTAINER}-wallet-setup"
     image: "${FAFNIR_IMAGE:?set FAFNIR_IMAGE in versions.env}:${FAFNIR_TAG:?set FAFNIR_TAG in versions.env}"
-    platform: linux/amd64
     restart: "no"
     depends_on:
       db:
@@ -56,7 +55,6 @@ services:
   wallet:
     container_name: "${CONTAINER}-wallet"
     image: "${FAFNIR_IMAGE}:${FAFNIR_TAG}"
-    platform: linux/amd64
     restart: always
     depends_on:
       wallet-setup:
@@ -80,7 +78,6 @@ services:
   agent-setup:
     container_name: "${CONTAINER}-setup"
     image: "${EUNOMIA_IMAGE:?set EUNOMIA_IMAGE in versions.env}:${EUNOMIA_TAG:?set EUNOMIA_TAG in versions.env}"
-    platform: linux/amd64
     restart: "no"
     command: ["setup", "-e", "/app/static/config/agent.yaml"]
     volumes:
@@ -101,7 +98,6 @@ services:
   agent:
     container_name: "${CONTAINER}"
     image: "${EUNOMIA_IMAGE}:${EUNOMIA_TAG}"
-    platform: linux/amd64
     restart: always
     command: ["start", "-e", "/app/static/config/agent.yaml"]
     ports:

@@ -7,7 +7,7 @@ import sys
 from typing import List, Optional
 
 from . import __version__, catalog, extensions, log, notebooks, settings
-from .commands import doctor, images, instances, onboard, restart, stack
+from .commands import doctor, federated, images, instances, onboard, restart, stack
 
 EPILOG = """\
 eunomia is a hypervisor of instances: authorities and agents. Every agent can
@@ -19,6 +19,7 @@ the demo is one:
   eunomia agent add alice
   eunomia agent add bob
   eunomia login alice bob
+  eunomia fc add catalog
   eunomia notebook alice bob
   eunomia demo up
   eunomia demo publish alice
@@ -66,6 +67,27 @@ def build_parser(builtin_extensions_only: bool = False) -> argparse.ArgumentPars
     gp.add_argument("name", nargs="?", help="default: agent-<random>")
     gp.add_argument("--authority", help="onboard it with this authority (default: the only one there is)")
     gp.add_argument("--no-onboard", action="store_true", help="only create and start it")
+
+    p = sub.add_parser(
+        "fc",
+        aliases=["federated-catalog"],
+        help="federated catalogs: crawl the agents an authority admits",
+        description="An EDC Federated Catalog with its own wallet. It is onboarded with an authority like a participant "
+        "(registered as a Catalog), follows the authority's participant events and crawls every agent over GNAP. "
+        "Every local agent's console browses it in /admin/catalog.",
+    )
+    fsub = p.add_subparsers(dest="action", metavar="<action>")
+    fsub.required = True
+    fp = fsub.add_parser("add", help="create and start a federated catalog on free ports, and onboard it")
+    fp.add_argument("name", nargs="?", help="default: catalog-<random>")
+    fp.add_argument("--authority", help="onboard it with this authority (default: the only one there is)")
+    fp.add_argument("--no-onboard", action="store_true", help="only create and start it")
+    fp = fsub.add_parser("onboard", help="credential, the authority's participant events and the agents it admitted")
+    fp.add_argument("name")
+    fp.add_argument("--authority", help="default: the one it was onboarded with, else the only one there is")
+    fp = fsub.add_parser("sync", help="announce the authority's agents to the catalog again")
+    fp.add_argument("name")
+    fp.add_argument("--authority", help="default: the one it was onboarded with")
 
     p = sub.add_parser("remote", help="instances running on other servers, known by URL")
     rsub = p.add_subparsers(dest="action", metavar="<action>")
@@ -166,6 +188,18 @@ def dispatch(args: argparse.Namespace) -> int:
     elif cmd == "agent":
         has_authority = args.authority or any(i.kind == "authority" for i in instances.all_instances())
         instances.add_agent(args.name, args.authority, onboard_it=not args.no_onboard and bool(has_authority))
+    elif cmd in ("fc", "federated-catalog"):
+        if args.action == "add":
+            has_authority = args.authority or any(i.kind == "authority" for i in instances.all_instances())
+            instances.add_catalog(args.name, args.authority, onboard_it=not args.no_onboard and bool(has_authority))
+        else:
+            cat = instances.get(args.name, "catalog")
+            authority = instances.authority_for(args.authority or cat.authority or None)
+            if args.action == "onboard":
+                federated.onboard(cat, authority)
+                federated.wire_agents()
+            else:
+                federated.sync(cat, authority)
     elif cmd == "remote":
         instances.add_remote(args.name, args.kind, args.url, args.ssh, args.path)
     elif cmd == "ls":
@@ -189,6 +223,7 @@ def dispatch(args: argparse.Namespace) -> int:
         authority = instances.authority_for(args.authority)
         for name in args.agents:
             onboard.onboard_agent(_agent(name), authority.peer, with_gaia=instances.issues_gaia(authority))
+            federated.announce(instances.get(name, "agent"), authority)
     elif cmd == "login":
         if args.a == args.b:
             raise log.fail("An agent cannot log in with itself: name two agents.")

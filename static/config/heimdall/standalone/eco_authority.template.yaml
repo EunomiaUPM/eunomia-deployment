@@ -13,17 +13,17 @@ http_host: &http_host
 # CONFIG
 # ==========================
 
-hosts_config:
+hosts:
   http: *http_host
   grpc: null
   graphql: null
 
-connection_config:
+connection:
   is_prod: false
   is_vault_real: false
-  has_tls_proxy: false
+  has_proxy: false
 
-db_config:
+db:
   db_type: Postgres
   url: 'db'
   port: '5432'
@@ -44,22 +44,24 @@ did_config:
 
 role: EcoAuthority
 
-api_config:
+api:
   version: 'v1'
   openapi_path: '/app/static/specs/openapi/openapi.json'
 
 issue_config:
-  ds_config:
-    dataspace_id: 'HeimdallDataspace'
   clh_config:
     label_level: 'SC'
-    engine_version: '2.11.0'
-    rules_version: 'CD25.10'
-    validated_criteria: 'https://docs.gaia-x.eu/policy-rules-committee/compliance-document/25.10/criteria_participant/#PA1.1'
+    engine_version: '2.16.0'
+    rules_version: 'CD4.0.0'
+    validated_criteria: 'https://docs.gaia-x.eu/policy-rules-committee/compliance-document/4.0.0/criteria_participant/#PA1.1'
 
+oid4vp_service: V1_0
 verify_req_config:
+  # Certificate-only requests (membership, the federated catalog) are approved at once.
   is_cert_allowed: true
   auto_approve_cert: true
-  vcs_requested: ['gx:VatId', 'gx:LegalPerson', 'gx:TermsAndConditions']
-
-is_react: true
+  # Every entry: a type, [A, B] (any one), or one_of: options (an option [A, B] needs both).
+  vcs_requested:
+    - 'gx:LegalPerson'
+    - 'gx:Issuer'
+    - ['gx:VatID', 'gx:LeiCode', 'gx:TaxID', 'gx:EORI', 'gx:EUID', 'gx:LocalRegistrationNumber', 'gx:CountryCompanyNumber']

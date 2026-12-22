@@ -2,8 +2,9 @@
 
 show(response) renders a requests.Response: the method and route, which agent
 answered and in which role, the HTTP status and how long it took, the state
-of the negotiation or transfer, the fields worth reading (PIDs, ids, the
-agreement, the dataplane address) and both bodies, request and response.
+of the negotiation or transfer, the fields worth reading (each agent's own
+process id, the DSP PIDs that correlate them, the agreement) and both
+bodies, request and response.
 
 Long values (DIDs, tokens) are shortened on screen only; the variables keep
 them in full. Each output carries a plain-text version too, for nbconvert and
@@ -21,15 +22,18 @@ from IPython.display import display
 AGENTS = {}
 
 LONG = 90
-GOOD = {"FINALIZED", "AGREED", "VERIFIED", "ACCEPTED", "STARTED", "COMPLETED", "APPROVED"}
+GOOD = {"FINALIZED", "AGREED", "VERIFIED", "ACCEPTED", "STARTED", "COMPLETED", "APPROVED", "ACTIVE", "PUBLISHED"}
 BAD = {"TERMINATED", "ERROR"}
 WARN = {"SUSPENDED", "PENDING"}
 
 # Fields worth a line of their own, wherever the answer puts them.
 FIELDS = (
-    "@type", "state", "consumerPid", "providerPid", "agreementId", "participant_id", "nick",
-    "id", "name", "version", "dctTitle", "title", "dctFormat", "entity", "code", "reason",
+    "@type", "state", "status", "role", "consumerPid", "providerPid", "agreementId", "participant_id",
+    "participant_nick", "participant_type", "nick", "@id", "id", "name", "version", "title", "format",
+    "publicationState", "interactionMode", "entity", "code", "reason", "total",
 )
+# Where the agents put them: the DSP message, each agent's own record of the
+# process, and the DSP ids that correlate the two sides.
 NESTED = ("response", "negotiationAgentModel", "transferAgentModel", "error")
 
 # The docs' palette (docs/app/global.css): mist paper and indigo ink in light,
@@ -161,7 +165,7 @@ def _who(url):
 
 
 def state_of(body):
-    """The state of a negotiation or transfer, wherever the answer puts it."""
+    """The state of a negotiation, transfer or dataplane process, wherever the answer puts it."""
     if not isinstance(body, dict):
         return None
     for key in ("response", "negotiationAgentModel", "transferAgentModel"):
@@ -170,16 +174,13 @@ def state_of(body):
     return body.get("state")
 
 
-def find_dataplane(node):
-    """The dataplane URL in a transfer start answer, wherever it is nested."""
-    if isinstance(node, dict):
-        node = list(node.values())
-    if isinstance(node, list):
-        for value in node:
-            found = value if isinstance(value, str) and "dataplane" in value else find_dataplane(value)
-            if found:
-                return found
-    return None
+def _text(value):
+    """A DCAT text: plain, {"@value": ...}, a language map, or a list of them."""
+    if isinstance(value, list):
+        return _text(value[0]) if value else None
+    if isinstance(value, dict):
+        return value.get("@value") or value.get("en") or next(iter(value.values()), None)
+    return value
 
 
 def highlights(body):
@@ -189,21 +190,22 @@ def highlights(body):
     if not isinstance(body, dict):
         return []
     out, seen = [], set()
-    for scope in (body, *(body.get(k) for k in NESTED)):
+    nested = [body.get(k) for k in NESTED]
+    nested += [n.get("correlation") for n in nested if isinstance(n, dict)]
+    for scope in (body, *nested):
         if not isinstance(scope, dict):
             continue
         for key in FIELDS:
             value = scope.get(key)
+            if key == "title":
+                value = _text(value or scope.get("dct:title"))
             if value in (None, "", []) or key in seen or isinstance(value, (dict, list)) and key != "reason":
                 continue
             seen.add(key)
             out.append((key, value if key != "reason" else " ".join(map(str, value))[:300]))
-    agreement = ((body.get("negotiationAgentModel") or {}).get("agreement") or {}).get("id")
-    if agreement:
-        out.append(("agreement", agreement))
-    dataplane = find_dataplane(body)
-    if dataplane:
-        out.append(("dataplane", dataplane))
+    for key in ("items", "@graph"):
+        if isinstance(body.get(key), list):
+            out.append((key, len(body[key])))
     error = body.get("error")
     if isinstance(error, dict):
         out.append(("error", "the agent answered with a DSP error"))

@@ -41,7 +41,7 @@ common_config: &common_config
   connection:
     is_prod: true
     is_vault_real: true
-    has_tls_proxy: false
+    has_proxy: false
 
 # ==========================
 # MONOLITH
@@ -60,6 +60,10 @@ catalog:
   policy_templates_folder: *policy_templates_folder
   datahub_host: null
   datahub_token: null
+  # A federated catalog the console browses in /admin/catalog (its EDC management API):
+  # federated_catalog:
+  #   url: "https://your_catalog_domain/api/management"
+  #   api_key: "its management API key"
   ssi_auth: *min_known_config
   contracts: *min_known_config
 
@@ -81,6 +85,7 @@ ssi_auth:
   client_config:
     class_id: "your_agent_name"
     display: null
+  oid4vp_service: V1_0
   verify_req_config:
     is_cert_allowed: false
     auto_approve_cert: false
@@ -98,7 +103,12 @@ ssi_auth:
 contracts:
   common: *common_config
   ssi_auth: *min_known_config
+  catalog: *min_known_config
   is_catalog_datahub: *is_catalog_datahub
+  cache: *cache_config
+  agreements:
+    default_duration: P180D
+    max_duration: P365D
 
 # ==========================
 # TRANSFER
@@ -110,6 +120,9 @@ transfer:
   catalog: *min_known_config
   ssi_auth: *min_known_config
   is_catalog_datahub: *is_catalog_datahub
+  proxy_accept_invalid_certs: false
+  # Data planes and backends on private addresses are refused in production.
+  proxy_allow_private_egress: false
 
 # ==========================
 # GATEWAY
@@ -122,3 +135,4 @@ gateway:
   catalog: *min_known_config
   ssi_auth: *min_known_config
   is_catalog_datahub: *is_catalog_datahub
+  discovery_allow_private_egress: false

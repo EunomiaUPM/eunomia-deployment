@@ -1,0 +1,60 @@
+---
+title: "Federated catalog"
+description: "An EDC Federated Catalog that crawls every agent's DSP catalog, so each console can browse the whole data space in one place."
+---
+
+The [federated catalog](https://github.com/EunomiaUPM/EDC_Eunomia_federated_catalog) keeps a cache of every agent's catalog. It does not hold data and never negotiates: it reads the offers the agents publish over DSP, and serves them in one place. Each agent's console shows that cache in **Dataspace Catalog** (`/admin/catalog`); a consumer that finds an offer there still negotiates with its provider directly.
+
+It is a participant of the data space like the agents:
+
+- its own RSA key and `did:jwk`, and its own [Fafnir](/docs/components/fafnir) wallet;
+- a `DataSpaceParticipant` credential from an authority, which registers it as a participant of type **`Catalog`**;
+- a GNAP grant with each agent it crawls, asked and approved like any other, covering the agent's catalog only.
+
+It is built on the Eclipse Dataspace Components (EDC 1.0), with EUNOMIA extensions for GNAP, the authority's participant events and the console.
+
+## Locally
+
+```bash
+./eunomia fc add catalog --authority authority   # create, start and onboard it
+./eunomia fc onboard catalog                     # again, or with another --authority
+./eunomia fc sync catalog                        # announce the authority's agents to it again
+```
+
+There is one per machine: every local agent's console points at it. `fc add` gives it three ports from the HTTP range, the same inside the containers and out:
+
+| Port | What |
+| --- | --- |
+| HTTP port | its console (`/`) |
+| management | the EDC management API, with an `x-api-key` the CLI generates (`MGMT_KEY` in `instances/<name>/instance.env`) |
+| webhook | where the authority delivers participant events, and the GNAP callbacks |
+
+Its compose project (`deployment/instances/docker-compose.catalog.yaml`) runs the catalog with Postgres, the EDC migrations, a dev Vault seeded with its key, certificate and webhook secret, and its Fafnir wallet. Its configuration is rendered from `static/config/catalog/standalone/federated-catalog.template.properties`.
+
+## Onboarding
+
+`fc add` onboards it at once (unless `--no-onboard`); `fc onboard` does it again. Every step checks first, so it is safe to re-run.
+
+1. **Credential**. The catalog asks the authority in its configuration for its credential when it starts: onboarding writes that authority in and restarts it, then waits until the authority lists it at `/.well-known/federated-catalog`, as type `Catalog`.
+2. **Webhook**. The CLI subscribes the catalog's webhook to the authority's participant events (`participants:*`, and `heimdall:vc_status:*` for revocations), with a secret only the two share. Every event is signed with it (`X-Hub-Signature-256`).
+3. **Sync**. The agents the authority admitted before the subscription are announced to the webhook by the CLI itself, signed the same way. `eunomia agent add` and `eunomia onboard` announce each new agent too.
+
+Then it re-renders every local agent's configuration with `catalog.federated_catalog` (the management API and its key) and restarts the running ones, so their consoles show the cache.
+
+From there the catalog crawls each agent on a schedule: it asks the agent for a GNAP grant the first time, then requests its DSP catalog and caches it.
+
+## Reading the cache
+
+```bash
+curl -X POST http://127.0.0.1:<management>/api/management/v4/catalogs/request \
+  -H "x-api-key: <MGMT_KEY>" -H "Content-Type: application/json" \
+  -d '{"@context": {"@vocab": "https://w3id.org/edc/v0.0.1/ns/"}, "@type": "QuerySpec"}'
+```
+
+The answer is one DSP catalog per agent, each with the agent's DID (`participantId`) and its DSP endpoint (`edc:originator`). The notebook `05_federated_catalog` ([Notebooks](/docs/guides/notebooks)) walks through it next to the authority's directory and the provider's own answer.
+
+## Limits
+
+- Its image is amd64 only; on Apple Silicon it runs under emulation.
+- Agents that do not know the `Catalog` participant type yet list it among their mates as an `Agent`.
+- The authority's dev builds announce participants with their own topics (`heimdall:participant:*`), not `participants:*`: the CLI's sync is what tells the catalog about every agent.

@@ -1,5 +1,22 @@
 {
-  "dctTitle": "Factory Robots Dataset",
-  "dctDescription": "The robots of the demo factory: model, production line and yearly production measures (cycles, uptime, energy, parts produced, defect rate, OEE, MTBF, maintenance, temperature), plus the real-time events the robots emit.",
-  "catalogId": "__CATALOG_ID__"
+  "@context": "https://w3id.org/eunomia/v1/catalog-context.jsonld",
+  "@type": "Dataset",
+  "title": {
+    "en": "Factory Robots Dataset"
+  },
+  "description": {
+    "en": "The robots of the demo factory: model, production line and yearly production measures (cycles, uptime, energy, parts produced, defect rate, OEE, MTBF, maintenance, temperature), plus the real-time events the robots emit."
+  },
+  "keyword": {
+    "en": [
+      "robots",
+      "factory",
+      "industry 4.0",
+      "demo"
+    ]
+  },
+  "theme": [
+    "http://publications.europa.eu/resource/authority/data-theme/TECH"
+  ],
+  "inCatalog": "__CATALOG_ID__"
 }

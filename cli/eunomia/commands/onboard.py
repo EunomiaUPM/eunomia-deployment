@@ -57,7 +57,7 @@ def link_wallets(participants: List[Peer]) -> None:
 
 
 def _requests(participant: Peer) -> List[dict]:
-    return http.get_json(f"{participant.url}/api/v1/vc-request/all") or []
+    return http.items(f"{participant.url}/api/v1/vc-request/all")
 
 
 def holds(participant: Peer, authority_did: str, vc_type: str) -> bool:
@@ -138,16 +138,29 @@ def gaia(agent: Peer, authority: Peer) -> None:
     request_vc(agent, authority, LABEL_VC, "oidc4vp")
 
 
+def approved_grant(source: Peer, target_did: str) -> dict:
+    """`source`'s approved GNAP access grant towards `target_did`, with its token; {} if there is none."""
+    grants = http.items(f"{source.url}/api/v1/peer-connection/request/all")
+    found = [
+        g
+        for g in grants
+        if g.get("participant_id") == target_did
+        and g.get("status") == "Approved"
+        and g.get("kind", "AccessToken") == "AccessToken"
+        and g.get("final_token")
+    ]
+    found.sort(key=lambda g: g.get("created_at") or "")
+    return found[-1] if found else {}
+
+
 def has_token(source: Peer, target_did: str) -> bool:
-    # Check the token, not the mate: a tokenless mate row means the handshake
-    # never completed, and the target then answers 401 to every DSP call
-    # (surfaced as 502 by the source agent's BFF).
-    mates = http.get_json(f"{source.url}/api/v1/mates/all") or []
-    return any(m.get("participant_id") == target_did and (m.get("token") or "") for m in mates)
+    # Check the token, not the grant status: a grant without a token means the
+    # handshake never completed, and the target then answers 401 to every DSP call.
+    return bool(approved_grant(source, target_did))
 
 
 def _connection_status(source: Peer, target_did: str) -> str:
-    rows = http.get_json(f"{source.url}/api/v1/peer-connection/request/all") or []
+    rows = http.items(f"{source.url}/api/v1/peer-connection/request/all")
     rows = [r for r in rows if r.get("participant_id") == target_did]
     rows.sort(key=lambda r: r.get("created_at") or "")
     return rows[-1].get("status", "unknown") if rows else "no request"
@@ -172,6 +185,7 @@ def connect(source: Peer, target: Peer) -> None:
             "nick": target.name,
             "url": f"{target.docker_url}/api/v1/gate/access",
             "actions": ["talk"],
+            "visibility": "Public",
             "auto": True,
         },
     )

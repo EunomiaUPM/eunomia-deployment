@@ -6,42 +6,37 @@ _openapi:
     - agent
   toc:
     - depth: 2
-      title: List transfer processes
-      url: '#list-transfer-processes'
+      title: Transfer request (provider)
+      url: '#transfer-request-provider'
     - depth: 2
-      title: Create transfer process
-      url: '#create-transfer-process'
+      title: Transfer process state (placeholder)
+      url: '#transfer-process-state-placeholder'
     - depth: 2
-      title: Batch get transfer processes
-      url: '#batch-get-transfer-processes'
+      title: Transfer start (consumer, or provider when resuming)
+      url: '#transfer-start-consumer-or-provider-when-resuming'
     - depth: 2
-      title: Get transfer process by ID
-      url: '#get-transfer-process-by-id'
+      title: Transfer completion (either role)
+      url: '#transfer-completion-either-role'
     - depth: 2
-      title: Delete transfer process
-      url: '#delete-transfer-process'
+      title: Transfer suspension (either role)
+      url: '#transfer-suspension-either-role'
     - depth: 2
-      title: Update transfer process
-      url: '#update-transfer-process'
-    - depth: 2
-      title: Get transfer process by Key ID
-      url: '#get-transfer-process-by-key-id'
+      title: Transfer termination (either role)
+      url: '#transfer-termination-either-role'
   structuredData:
     headings:
-      - content: List transfer processes
-        id: list-transfer-processes
-      - content: Create transfer process
-        id: create-transfer-process
-      - content: Batch get transfer processes
-        id: batch-get-transfer-processes
-      - content: Get transfer process by ID
-        id: get-transfer-process-by-id
-      - content: Delete transfer process
-        id: delete-transfer-process
-      - content: Update transfer process
-        id: update-transfer-process
-      - content: Get transfer process by Key ID
-        id: get-transfer-process-by-key-id
+      - content: Transfer request (provider)
+        id: transfer-request-provider
+      - content: Transfer process state (placeholder)
+        id: transfer-process-state-placeholder
+      - content: Transfer start (consumer, or provider when resuming)
+        id: transfer-start-consumer-or-provider-when-resuming
+      - content: Transfer completion (either role)
+        id: transfer-completion-either-role
+      - content: Transfer suspension (either role)
+        id: transfer-suspension-either-role
+      - content: Transfer termination (either role)
+        id: transfer-termination-either-role
     contents: []
 ---
 
@@ -52,7 +47,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="agent" webhooks={[]} operations={[{"path":"/transfer-processes","method":"get"},{"path":"/transfer-processes","method":"post"},{"path":"/transfer-processes/batch","method":"post"},{"path":"/transfer-processes/{id}","method":"get"},{"path":"/transfer-processes/{id}","method":"delete"},{"path":"/transfer-processes/{id}","method":"put"},{"path":"/transfer-processes/{id}/key/{key_id}","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="agent" webhooks={[]} operations={[{"path":"/dsp/current/transfers/request","method":"post"},{"path":"/dsp/current/transfers/{id}","method":"get"},{"path":"/dsp/current/transfers/{id}/start","method":"post"},{"path":"/dsp/current/transfers/{id}/completion","method":"post"},{"path":"/dsp/current/transfers/{id}/suspension","method":"post"},{"path":"/dsp/current/transfers/{id}/termination","method":"post"}]} showTitle showDescription />
     </>
   );
 }

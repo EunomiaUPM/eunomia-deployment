@@ -1,4 +1,6 @@
 {
+  "@context": "https://w3id.org/eunomia/v1/connector-context.jsonld",
+  "@type": "ConnectorInstance",
   "templateName": "__CONN_PULL_NAME__",
   "templateVersion": "__CONN_PULL_VERSION__",
   "distributionId": "__DISTRIBUTION_PULL_ID__",
@@ -6,7 +8,6 @@
     "description": "HTTP Pull connector (OAuth2 password grant against the factory Keycloak). Issues GET /robots/ against the factory static API.",
     "ownerId": "DEMO-FACTORY"
   },
-  "dryRun": false,
   "parameters": {
     "ACCESS_URL": "__STATIC_API_URL__/robots/",
     "ACCESS_METHODS": [

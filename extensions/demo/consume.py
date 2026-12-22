@@ -27,28 +27,27 @@ def _agreement(consumer: Peer, provider: Peer, verbose: bool) -> Tuple[exchange.
 def robots(consumer: Peer, provider: Peer, verbose: bool) -> int:
     s, agreement, _ = _agreement(consumer, provider, verbose)
     log.step("Pull transfer")
-    pids = s.request_transfer(agreement, "HTTP_PULL")
-    proxy = exchange.dataplane_url(s.start(pids), provider)
-    if not proxy:
-        raise log.fail("The transfer started but carried no dataplane address")
+    pull = s.request_transfer(agreement, exchange.PULL)
+    s.start(pull)
     try:
-        r = http.checked("GET", proxy, timeout=90)
-        log.ok(f"GET {proxy} -> {r.status}\n")
+        address = s.pull_address(pull)
+        r = http.checked("GET", address["url"], headers=address["headers"], timeout=90)
+        log.ok(f"GET {address['url']} -> {r.status}\n")
         print(json.dumps(r.json(), indent=2, ensure_ascii=False))
     finally:
-        s.complete(pids)
+        s.complete(pull)
     return 0
 
 
 def events(consumer: Peer, provider: Peer, count: Optional[int], verbose: bool) -> int:
     s, agreement, formats = _agreement(consumer, provider, verbose)
-    if "HTTP_PUSH" not in formats:
-        raise log.fail("The dataset offers no HTTP_PUSH distribution")
+    if exchange.PUSH not in formats:
+        raise log.fail("The dataset offers no http+push distribution")
     log.step("Push transfer")
     received = 0
     with exchange.EventSink(exchange.sink_port()) as sink:
-        pids = s.request_transfer(agreement, "HTTP_PUSH", sink.data_address)
-        s.start(pids)
+        push = s.request_transfer(agreement, exchange.PUSH, sink.data_address, auto_start=True)
+        s.wait_started(push)
         log.ok(f"\nRobot events pushed to {sink.docker_url}" + (f" (stopping after {count})" if count else ", Ctrl+C to stop") + "\n")
         try:
             while count is None or received < count:
@@ -62,6 +61,6 @@ def events(consumer: Peer, provider: Peer, count: Optional[int], verbose: bool) 
             print(file=sys.stderr)
         finally:
             log.step(f"Completing the transfer: {provider.name} unsubscribes from the factory")
-            s.complete(pids)
+            s.complete(push)
     log.ok(f"{received} event(s) received")
     return 0

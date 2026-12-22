@@ -8,15 +8,19 @@ description: "versions.env, .env and the YAML configuration files: what each one
 [`versions.env`](https://github.com/EunomiaUPM/eunomia-deployment/blob/main/versions.env) is the **only** place the EUNOMIA images are pinned:
 
 ```dotenv
-EUNOMIA_IMAGE=quay.io/eunomia_upm/ds-agent
-EUNOMIA_TAG=v0.4.0
-HEIMDALL_IMAGE=quay.io/eunomia_upm/heimdall
-HEIMDALL_TAG=v1.5.0
-FAFNIR_IMAGE=quay.io/eunomia_upm/fafnir-wallet
-FAFNIR_TAG=v0.2.0
+EUNOMIA_IMAGE=ghcr.io/eunomiaupm/ds-agent
+EUNOMIA_TAG=dev-future
+HEIMDALL_IMAGE=ghcr.io/eunomiaupm/heimdall
+HEIMDALL_TAG=dev
+FAFNIR_IMAGE=ghcr.io/eunomiaupm/fafnir-wallet
+FAFNIR_TAG=dev
+CATALOG_IMAGE=ghcr.io/eunomiaupm/edc_eunomia_federated_catalog
+CATALOG_TAG=main
 ```
 
-Every compose file reads it (the CLI passes `--env-file versions.env`). Change a tag and run `./eunomia up` again. `./eunomia images --check` lists newer tags in the registries, without applying them: check what a tag contains before bumping it.
+Every compose file reads it (the CLI passes `--env-file versions.env`). Change a tag and run `./eunomia up` again.
+
+The tags follow the branches each repository's CI builds from (`dev-future`, `dev`, `main`): they move with every push, so `docker compose pull` (or removing the local image) brings the latest build. `./eunomia doctor --images` checks every pinned image can be pulled. The ds-agent package on GitHub Container Registry is private: log in first with `docker login ghcr.io` and a GitHub token with `read:packages`.
 
 Infrastructure images (Postgres, Redis, Keycloak) are pinned in the compose files.
 

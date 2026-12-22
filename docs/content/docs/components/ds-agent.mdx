@@ -12,6 +12,7 @@ description: "The dataspace agent. Every participant runs the same Rust binary: 
 - **Contract negotiation**: the full DSP negotiation state machine, from both sides.
 - **Transfers**: the DSP transfer process, and the data plane that runs it: an HTTP proxy for pull, an ingress for push, driven by connector templates and instances.
 - **Admin console**: a web UI at `/admin` (locally: `eunomia` / `eunomia`) to do all of the above by hand.
+- **Dataspace Catalog**: with a [federated catalog](/docs/components/federated-catalog) in its configuration (`catalog.federated_catalog`), the console's `/admin/catalog` browses every agent's catalog at once.
 
 ## Inside
 

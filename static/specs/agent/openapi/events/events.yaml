@@ -1,0 +1,1310 @@
+openapi: 3.1.0
+info:
+  title: Eunomia DS Events API
+  description: |
+    Internal event bus (`crates/events`): the persisted event feed and its live SSE stream,
+    webhook subscriptions with signed deliveries and retries, and the dead letter queue.
+    Topics are segments separated by `.` or `:` (`transfers:started`); patterns use `*` for one
+    segment and `**` for any number of them.
+  version: 1.0.0
+  license:
+    name: GPL-3.0-or-later
+    url: https://www.gnu.org/licenses/gpl-3.0.html
+servers:
+- url: http://127.0.0.1:1200
+  description: Provider agent (dev)
+- url: http://127.0.0.1:1100
+  description: Consumer agent (dev)
+security:
+- bearerAuth: []
+tags:
+- name: Events
+  description: Event feed, publishing and live stream
+- name: Event Subscriptions
+  description: Webhook subscriptions
+- name: Event Dead Letters
+  description: Deliveries that failed for good
+paths:
+  /api/v1/events:
+    get:
+      tags:
+      - Events
+      operationId: listEventsFeed
+      summary: List events
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/PageNumber'
+      - $ref: '#/components/parameters/Sort'
+      - $ref: '#/components/parameters/TopicPattern'
+      - name: dataspace_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: participant_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: service
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: source_crate
+        in: query
+        required: false
+        description: Crate that published the event.
+        schema:
+          type: string
+          examples:
+          - transfer_agent
+      - name: event_type
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/EventCategory'
+      - name: severity
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/EventSeverity'
+      - name: outcome
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/EventOutcome'
+      - name: payload_type
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: actor_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: subject_kind
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: subject_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: correlation_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: agreement_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: transfer_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: negotiation_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: grant_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: dataset_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: peer_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: read
+        in: query
+        required: false
+        description: '`false` keeps unread events only, `true` read ones.'
+        schema:
+          type: boolean
+      - name: created_after
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: created_before
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      responses:
+        '200':
+          description: Page of events, newest first by default
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEventEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+      - Events
+      operationId: publishEvent
+      summary: Publish an event
+      description: The event belongs to the caller; `source_crate` defaults to `events`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishEventCommand'
+      responses:
+        '201':
+          description: Published event
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/v1/events/stream:
+    get:
+      tags:
+      - Events
+      operationId: streamEventsSse
+      summary: Live event stream (SSE)
+      description: |
+        Unnamed server-sent events, one `EventEnvelope` JSON per `data:` line, with a keep-alive
+        every 15 s, about the records the session's user sees. The session travels as the
+        proxy's cookie, like any other request.
+      parameters:
+      - $ref: '#/components/parameters/TopicPattern'
+      responses:
+        '200':
+          description: Event stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: '`data: <EventEnvelope JSON>` frames.'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/v1/events/unread-count:
+    get:
+      tags:
+      - Events
+      operationId: getUnreadEventCount
+      summary: Count unread events
+      description: Events the caller sees that nobody has marked read yet.
+      responses:
+        '200':
+          description: Unread events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventCount'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/events/read-all:
+    post:
+      tags:
+      - Events
+      operationId: markAllEventsRead
+      summary: Mark every unread event read
+      responses:
+        '200':
+          description: Events marked read
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventCount'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/events/{eventId}/read:
+    post:
+      tags:
+      - Events
+      operationId: markEventRead
+      summary: Mark an event read
+      description: Read state is shared by everyone who sees the event.
+      parameters:
+      - $ref: '#/components/parameters/EventId'
+      responses:
+        '200':
+          description: 1 if the event was unread, else 0
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventCount'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/events/{eventId}:
+    get:
+      tags:
+      - Events
+      operationId: getEventById
+      summary: Get an event
+      parameters:
+      - $ref: '#/components/parameters/EventId'
+      responses:
+        '200':
+          description: Event
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/events/{eventId}/deliveries:
+    get:
+      tags:
+      - Events
+      operationId: getEventDeliveries
+      summary: Webhook deliveries of an event
+      parameters:
+      - $ref: '#/components/parameters/EventId'
+      responses:
+        '200':
+          description: One record per subscription the event was sent to
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EventDeliveryRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/events/subscriptions:
+    get:
+      tags:
+      - Event Subscriptions
+      operationId: listEventSubscriptions
+      summary: List webhook subscriptions
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/PageNumber'
+      - $ref: '#/components/parameters/Sort'
+      - name: active
+        in: query
+        required: false
+        description: Accepts `true`/`false` or `1`/`0`.
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Page of subscriptions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEventSubscription'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+      - Event Subscriptions
+      operationId: createEventSubscription
+      summary: Create a webhook subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSubscriptionCommand'
+      responses:
+        '201':
+          description: Created subscription
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSubscription'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/v1/events/subscriptions/{subscriptionId}:
+    parameters:
+    - name: subscriptionId
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      tags:
+      - Event Subscriptions
+      operationId: getEventSubscriptionById
+      summary: Get a webhook subscription
+      responses:
+        '200':
+          description: Subscription
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSubscription'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags:
+      - Event Subscriptions
+      operationId: updateEventSubscription
+      summary: Update a webhook subscription
+      description: Absent fields keep their value.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSubscriptionCommand'
+      responses:
+        '200':
+          description: Updated subscription
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSubscription'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags:
+      - Event Subscriptions
+      operationId: deleteEventSubscription
+      summary: Delete a webhook subscription
+      responses:
+        '204':
+          description: Deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/events/dlq:
+    get:
+      tags:
+      - Event Dead Letters
+      operationId: listDeadLetters
+      summary: List dead letters
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/PageNumber'
+      - $ref: '#/components/parameters/Sort'
+      - name: status
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/DeadLetterStatus'
+      responses:
+        '200':
+          description: Page of dead letters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDeadLetter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/v1/events/dlq/replay-all:
+    post:
+      tags:
+      - Event Dead Letters
+      operationId: replayAllDeadLetters
+      summary: Replay every unresolved dead letter
+      responses:
+        '200':
+          description: Number of dead letters replayed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplayAllResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/v1/events/dlq/{dlqId}:
+    parameters:
+    - name: dlqId
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      tags:
+      - Event Dead Letters
+      operationId: getDeadLetterById
+      summary: Get a dead letter
+      responses:
+        '200':
+          description: Dead letter
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeadLetterRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags:
+      - Event Dead Letters
+      operationId: deleteDeadLetter
+      summary: Purge a dead letter
+      responses:
+        '204':
+          description: Purged
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/events/dlq/{dlqId}/replay:
+    post:
+      tags:
+      - Event Dead Letters
+      operationId: replayDeadLetter
+      summary: Replay a dead letter
+      parameters:
+      - name: dlqId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: The new delivery attempt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDeliveryRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: OAuth access token (JWT) or personal access token issued by `/oauth`.
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      description: Opaque `nextCursor` of the previous page.
+      schema:
+        type: string
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      description: Event UUID, bare or as `urn:uuid:<uuid>`.
+      schema:
+        type: string
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: Page size, clamped to 1..=100.
+      schema:
+        type: integer
+        default: 20
+        minimum: 1
+        maximum: 100
+    PageNumber:
+      name: page
+      in: query
+      required: false
+      description: 1-based page index for offset paging, used when no cursor is sent.
+      schema:
+        type: integer
+        minimum: 1
+    Sort:
+      name: sort
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+        - created_at_asc
+        - created_at_desc
+        - updated_at_asc
+        - updated_at_desc
+        default: created_at_desc
+    TopicPattern:
+      name: topic
+      in: query
+      required: false
+      description: Topic pattern; `*` matches one segment, `**` any number of them.
+      schema:
+        type: string
+        examples:
+        - transfers:*
+        - negotiations:**
+  responses:
+    BadRequest:
+      description: Malformed request or failed validation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+    Forbidden:
+      description: The caller may not act on this tenant or resource
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+    Unauthorized:
+      description: Missing or invalid bearer token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+  schemas:
+    ActorType:
+      type: string
+      enum:
+      - HumanUser
+      - PeerParticipant
+      - AgentService
+      - SystemWorker
+      - Anonymous
+    CreateSubscriptionCommand:
+      type: object
+      required:
+      - callback_address
+      - topic_pattern
+      properties:
+        visibility:
+          $ref: '#/components/schemas/Visibility'
+          description: Who else sees it; private by default.
+        callback_address:
+          type: string
+          format: uri
+        topic_pattern:
+          type: string
+        secret:
+          type:
+          - string
+          - 'null'
+        headers:
+          type:
+          - object
+          - 'null'
+          additionalProperties:
+            type: string
+        retry_limit:
+          type:
+          - integer
+          - 'null'
+        delivery_format:
+          oneOf:
+          - $ref: '#/components/schemas/WebhookDeliveryFormat'
+          - type: 'null'
+        expiration_time:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    DeadLetterRecord:
+      type: object
+      required:
+      - id
+      - user_id
+      - role
+      - visibility
+      - event_id
+      - subscription_id
+      - topic
+      - callback_address
+      - payload
+      - error_message
+      - attempts
+      - status
+      - failed_at
+      properties:
+        id:
+          type: string
+        user_id:
+          type: string
+          description: Author of the record (`system` when a peer opened it).
+        role:
+          type: string
+          description: Role the record was created under (or that handles it).
+          examples:
+          - /admin/upm
+        visibility:
+          $ref: '#/components/schemas/Visibility'
+        delivery_id:
+          type:
+          - string
+          - 'null'
+        event_id:
+          type: string
+        subscription_id:
+          type: string
+        topic:
+          type: string
+        callback_address:
+          type: string
+        payload:
+          description: Payload of the failed delivery.
+        error_message:
+          type: string
+        attempts:
+          type: integer
+        status:
+          $ref: '#/components/schemas/DeadLetterStatus'
+        failed_at:
+          type: string
+          format: date-time
+        replayed_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    DeadLetterStatus:
+      type: string
+      enum:
+      - Unresolved
+      - Replayed
+      - Purged
+    DeliveryClass:
+      type: string
+      enum:
+      - AuditDurable
+      - TelemetryStream
+    DeliveryStatus:
+      type: string
+      enum:
+      - Pending
+      - Delivered
+      - Failed
+      - DeadLetter
+    EntityRef:
+      type: object
+      required:
+      - kind
+      - id
+      properties:
+        kind:
+          type: string
+        id:
+          type: string
+        parent_id:
+          type:
+          - string
+          - 'null'
+    ErrorInfo:
+      type: object
+      description: Error body returned by every agent.
+      required:
+      - message
+      - error_code
+      properties:
+        message:
+          type: string
+        error_code:
+          type: integer
+          description: Internal error code of the failure kind.
+        details:
+          type:
+          - string
+          - 'null'
+    EventDeliveryRecord:
+      type: object
+      required:
+      - id
+      - user_id
+      - role
+      - visibility
+      - event_id
+      - subscription_id
+      - status
+      - attempts
+      - created_at
+      properties:
+        id:
+          type: string
+        user_id:
+          type: string
+          description: Author of the record (`system` when a peer opened it).
+        role:
+          type: string
+          description: Role the record was created under (or that handles it).
+          examples:
+          - /admin/upm
+        visibility:
+          $ref: '#/components/schemas/Visibility'
+        event_id:
+          type: string
+        subscription_id:
+          type: string
+        status:
+          $ref: '#/components/schemas/DeliveryStatus'
+        attempts:
+          type: integer
+        last_attempt_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        next_retry_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        error_message:
+          type:
+          - string
+          - 'null'
+        response_status_code:
+          type:
+          - integer
+          - 'null'
+        delivered_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+    EventActor:
+      type: object
+      required:
+      - actor_type
+      - id
+      properties:
+        actor_type:
+          $ref: '#/components/schemas/ActorType'
+        id:
+          type: string
+        participant_id:
+          type:
+          - string
+          - 'null'
+        role:
+          type:
+          - string
+          - 'null'
+    EventAttestation:
+      type: object
+      required:
+      - format
+      - signer_did
+      - signature
+      properties:
+        format:
+          type: string
+        signer_did:
+          type: string
+        signature:
+          type: string
+    EventCategory:
+      type: string
+      enum:
+      - AuditLifecycle
+      - UsageControl
+      - Attestation
+      - DataAccess
+      - ResourceChange
+      - Security
+      - Diagnostic
+    EventCorrelation:
+      type: object
+      required:
+      - flow_refs
+      properties:
+        correlation_id:
+          type:
+          - string
+          - 'null'
+          description: URN shared by the events of one flow.
+        causation_id:
+          type:
+          - string
+          - 'null'
+        trace_context:
+          type:
+          - string
+          - 'null'
+          description: W3C `traceparent` of the publishing span.
+        flow_refs:
+          $ref: '#/components/schemas/FlowRefs'
+    EventCount:
+      type: object
+      required:
+      - count
+      properties:
+        count:
+          type: integer
+          minimum: 0
+    EventEnvelope:
+      type: object
+      required:
+      - id
+      - spec_version
+      - timestamp
+      - topic
+      - event_type
+      - severity
+      - delivery_class
+      - schema_version
+      - payload_type
+      - source
+      - actor
+      - correlation
+      - integrity
+      - visibility_owner
+      - payload
+      properties:
+        id:
+          type: string
+          examples:
+          - urn:uuid:8a4e1f0c-7d4b-4a52-9f0e-2a6c5b1d3e47
+        spec_version:
+          type: string
+          examples:
+          - '2.0'
+        timestamp:
+          type: string
+          format: date-time
+        sequence:
+          type:
+          - integer
+          - 'null'
+        topic:
+          type: string
+          examples:
+          - transfers:started
+        event_type:
+          $ref: '#/components/schemas/EventCategory'
+        severity:
+          $ref: '#/components/schemas/EventSeverity'
+        outcome:
+          oneOf:
+          - $ref: '#/components/schemas/EventOutcome'
+          - type: 'null'
+        delivery_class:
+          $ref: '#/components/schemas/DeliveryClass'
+        schema_version:
+          type: integer
+        payload_type:
+          type: string
+          examples:
+          - dataspace.transfer.v1
+        source:
+          $ref: '#/components/schemas/EventSource'
+        actor:
+          $ref: '#/components/schemas/EventActor'
+        subject:
+          oneOf:
+          - $ref: '#/components/schemas/EntityRef'
+          - type: 'null'
+        correlation:
+          $ref: '#/components/schemas/EventCorrelation'
+        integrity:
+          $ref: '#/components/schemas/EventIntegrity'
+        visibility_owner:
+          $ref: '#/components/schemas/EventVisibilityOwner'
+        payload:
+          description: Event payload, any JSON value.
+        read_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: When someone who sees the event marked it read; null while unread.
+    EventIntegrity:
+      type: object
+      required:
+      - payload_digest
+      - canonicalization
+      properties:
+        payload_digest:
+          type: string
+        canonicalization:
+          type: string
+        attestation:
+          oneOf:
+          - $ref: '#/components/schemas/EventAttestation'
+          - type: 'null'
+    EventOutcome:
+      type: string
+      enum:
+      - Success
+      - Denied
+      - Failed
+      - Pending
+    EventSeverity:
+      type: string
+      enum:
+      - Debug
+      - Info
+      - Warn
+      - Error
+      - Critical
+    EventSource:
+      type: object
+      required:
+      - service
+      - instance_id
+      - crate_name
+      properties:
+        dataspace_id:
+          type:
+          - string
+          - 'null'
+        participant_id:
+          type:
+          - string
+          - 'null'
+        service:
+          type: string
+        instance_id:
+          type: string
+        crate_name:
+          type: string
+    EventSubscription:
+      type: object
+      required:
+      - id
+      - user_id
+      - role
+      - visibility
+      - callback_address
+      - topic_pattern
+      - delivery_format
+      - active
+      - created_at
+      properties:
+        id:
+          type: string
+        user_id:
+          type: string
+          description: Owner of the record ("system" if a peer opened it).
+        role:
+          type: string
+          description: Role the record was created under (or that handles it).
+          examples:
+          - /admin/upm
+        visibility:
+          $ref: '#/components/schemas/Visibility'
+        callback_address:
+          type: string
+          format: uri
+        topic_pattern:
+          type: string
+        secret:
+          type:
+          - string
+          - 'null'
+          description: Write-only HMAC key; shows as `*****` when set, null otherwise.
+          enum:
+          - '*****'
+          - null
+        headers:
+          type:
+          - object
+          - 'null'
+          additionalProperties:
+            type: string
+        retry_limit:
+          type:
+          - integer
+          - 'null'
+        delivery_format:
+          $ref: '#/components/schemas/WebhookDeliveryFormat'
+        active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        expiration_time:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    EventVisibilityOwner:
+      type: object
+      required:
+      - user_id
+      - role
+      - visibility
+      properties:
+        user_id:
+          type: string
+        role:
+          type: string
+        visibility:
+          $ref: '#/components/schemas/Visibility'
+    FlowRefs:
+      type: object
+      properties:
+        agreement_id:
+          type:
+          - string
+          - 'null'
+        transfer_id:
+          type:
+          - string
+          - 'null'
+        negotiation_id:
+          type:
+          - string
+          - 'null'
+        grant_id:
+          type:
+          - string
+          - 'null'
+        dataset_id:
+          type:
+          - string
+          - 'null'
+        peer_id:
+          type:
+          - string
+          - 'null'
+    PaginatedDeadLetter:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeadLetterRecord'
+        nextCursor:
+          type: string
+          description: Absent on the last page.
+        total:
+          type: integer
+    PaginatedEventEnvelope:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventEnvelope'
+        nextCursor:
+          type: string
+          description: Absent on the last page.
+        total:
+          type: integer
+    PaginatedEventSubscription:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventSubscription'
+        nextCursor:
+          type: string
+          description: Absent on the last page.
+        total:
+          type: integer
+    PublishEventCommand:
+      type: object
+      required:
+      - topic
+      - payload
+      properties:
+        id:
+          type:
+          - string
+          - 'null'
+        timestamp:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        sequence:
+          type:
+          - integer
+          - 'null'
+        visibility:
+          oneOf:
+          - $ref: '#/components/schemas/Visibility'
+          - type: 'null'
+        topic:
+          type: string
+        event_type:
+          oneOf:
+          - $ref: '#/components/schemas/EventCategory'
+          - type: 'null'
+        severity:
+          oneOf:
+          - $ref: '#/components/schemas/EventSeverity'
+          - type: 'null'
+        outcome:
+          oneOf:
+          - $ref: '#/components/schemas/EventOutcome'
+          - type: 'null'
+        delivery_class:
+          oneOf:
+          - $ref: '#/components/schemas/DeliveryClass'
+          - type: 'null'
+        payload_type:
+          type:
+          - string
+          - 'null'
+        source_crate:
+          type:
+          - string
+          - 'null'
+        schema_version:
+          type:
+          - integer
+          - 'null'
+        source:
+          oneOf:
+          - $ref: '#/components/schemas/EventSource'
+          - type: 'null'
+        actor:
+          oneOf:
+          - $ref: '#/components/schemas/EventActor'
+          - type: 'null'
+        subject:
+          oneOf:
+          - $ref: '#/components/schemas/EntityRef'
+          - type: 'null'
+        correlation_id:
+          type:
+          - string
+          - 'null'
+          description: URN.
+        causation_id:
+          type:
+          - string
+          - 'null'
+        trace_context:
+          type:
+          - string
+          - 'null'
+        flow_refs:
+          oneOf:
+          - $ref: '#/components/schemas/FlowRefs'
+          - type: 'null'
+        payload:
+          description: Event payload, any JSON value.
+    ReplayAllResponse:
+      type: object
+      required:
+      - replayed_count
+      properties:
+        replayed_count:
+          type: integer
+    UpdateSubscriptionCommand:
+      type: object
+      properties:
+        callback_address:
+          type:
+          - string
+          - 'null'
+          format: uri
+        topic_pattern:
+          type:
+          - string
+          - 'null'
+        secret:
+          type:
+          - string
+          - 'null'
+        headers:
+          type:
+          - object
+          - 'null'
+          additionalProperties:
+            type: string
+        retry_limit:
+          type:
+          - integer
+          - 'null'
+        delivery_format:
+          oneOf:
+          - $ref: '#/components/schemas/WebhookDeliveryFormat'
+          - type: 'null'
+        active:
+          type:
+          - boolean
+          - 'null'
+        expiration_time:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    Visibility:
+      type: string
+      description: |
+        Who else sees a record beyond those its role lets in: nobody (Private), everyone without
+        its author (Anonymous), or everyone (Public).
+      enum:
+      - Private
+      - Anonymous
+      - Public
+    WebhookDeliveryFormat:
+      type: string
+      enum:
+      - envelope
+      - payload_only

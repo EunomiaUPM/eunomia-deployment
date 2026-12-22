@@ -6,47 +6,64 @@ _openapi:
     - agent
   toc:
     - depth: 2
-      title: Get all agreements
-      url: '#get-all-agreements'
+      title: List agreements
+      url: '#list-agreements'
     - depth: 2
-      title: Create agreement
-      url: '#create-agreement'
+      title: Create an agreement record
+      url: '#create-an-agreement-record'
     - depth: 2
-      title: Get batch agreements
-      url: '#get-batch-agreements'
+      title: Get several agreements by id
+      url: '#get-several-agreements-by-id'
     - depth: 2
-      title: Get agreement by ID
-      url: '#get-agreement-by-id'
+      title: Agreements of a negotiation
+      url: '#agreements-of-a-negotiation'
     - depth: 2
-      title: Delete agreement by ID
-      url: '#delete-agreement-by-id'
+      title: Agreements where a participant is the consumer
+      url: '#agreements-where-a-participant-is-the-consumer'
     - depth: 2
-      title: Update agreement by ID
-      url: '#update-agreement-by-id'
+      title: Agreements where a participant is the provider
+      url: '#agreements-where-a-participant-is-the-provider'
     - depth: 2
-      title: Get agreement by negotiation process ID
-      url: '#get-agreement-by-negotiation-process-id'
+      title: Get an agreement
+      url: '#get-an-agreement'
     - depth: 2
-      title: Get agreement by negotiation message ID
-      url: '#get-agreement-by-negotiation-message-id'
+      title: Delete an agreement record
+      url: '#delete-an-agreement-record'
+    - depth: 2
+      title: Update an agreement's state
+      url: '#update-an-agreements-state'
+    - depth: 2
+      title: Get the persisted compiled policy group and live runtime state of an
+        agreement
+      url: '#get-the-persisted-compiled-policy-group-and-live-runtime-state-of-an-agreement'
+    - depth: 2
+      title: Publish an agreement at `/open/{urn}` or withdraw it
+      url: '#publish-an-agreement-at-openurn-or-withdraw-it'
   structuredData:
     headings:
-      - content: Get all agreements
-        id: get-all-agreements
-      - content: Create agreement
-        id: create-agreement
-      - content: Get batch agreements
-        id: get-batch-agreements
-      - content: Get agreement by ID
-        id: get-agreement-by-id
-      - content: Delete agreement by ID
-        id: delete-agreement-by-id
-      - content: Update agreement by ID
-        id: update-agreement-by-id
-      - content: Get agreement by negotiation process ID
-        id: get-agreement-by-negotiation-process-id
-      - content: Get agreement by negotiation message ID
-        id: get-agreement-by-negotiation-message-id
+      - content: List agreements
+        id: list-agreements
+      - content: Create an agreement record
+        id: create-an-agreement-record
+      - content: Get several agreements by id
+        id: get-several-agreements-by-id
+      - content: Agreements of a negotiation
+        id: agreements-of-a-negotiation
+      - content: Agreements where a participant is the consumer
+        id: agreements-where-a-participant-is-the-consumer
+      - content: Agreements where a participant is the provider
+        id: agreements-where-a-participant-is-the-provider
+      - content: Get an agreement
+        id: get-an-agreement
+      - content: Delete an agreement record
+        id: delete-an-agreement-record
+      - content: Update an agreement's state
+        id: update-an-agreements-state
+      - content: Get the persisted compiled policy group and live runtime state of an
+          agreement
+        id: get-the-persisted-compiled-policy-group-and-live-runtime-state-of-an-agreement
+      - content: Publish an agreement at `/open/{urn}` or withdraw it
+        id: publish-an-agreement-at-openurn-or-withdraw-it
     contents: []
 ---
 
@@ -57,7 +74,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="agent" webhooks={[]} operations={[{"path":"/agreements","method":"get"},{"path":"/agreements","method":"post"},{"path":"/agreements/batch","method":"post"},{"path":"/agreements/{id}","method":"get"},{"path":"/agreements/{id}","method":"delete"},{"path":"/agreements/{id}","method":"put"},{"path":"/agreements/process/{process_id}","method":"get"},{"path":"/agreements/message/{message_id}","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="agent" webhooks={[]} operations={[{"path":"/api/v1/negotiation-agent/agreements","method":"get"},{"path":"/api/v1/negotiation-agent/agreements","method":"post"},{"path":"/api/v1/negotiation-agent/agreements/batch","method":"post"},{"path":"/api/v1/negotiation-agent/agreements/process/{process_id}","method":"get"},{"path":"/api/v1/negotiation-agent/agreements/assignee/{assignee}","method":"get"},{"path":"/api/v1/negotiation-agent/agreements/assigner/{assigner}","method":"get"},{"path":"/api/v1/negotiation-agent/agreements/{id}","method":"get"},{"path":"/api/v1/negotiation-agent/agreements/{id}","method":"delete"},{"path":"/api/v1/negotiation-agent/agreements/{id}","method":"put"},{"path":"/api/v1/negotiation-agent/agreements/{id}/compiled-group","method":"get"},{"path":"/api/v1/negotiation-agent/agreements/{id}/published","method":"put"}]} showTitle showDescription />
     </>
   );
 }

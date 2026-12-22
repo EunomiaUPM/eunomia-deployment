@@ -1,7 +1,15 @@
 {
-  "dctTitle": "Factory Robots - HTTP Pull",
-  "dctDescription": "On-demand snapshot via GET /robots/: a JSON array with every robot and its yearly measures.",
-  "dcatAccessService": "__DATA_SERVICE_ID__",
-  "datasetId": "__DATASET_ID__",
-  "dctFormats": "HTTP_PULL"
+  "@context": "https://w3id.org/eunomia/v1/catalog-context.jsonld",
+  "@type": "Distribution",
+  "title": {
+    "en": "Factory Robots - HTTP Pull"
+  },
+  "description": {
+    "en": "On-demand snapshot via GET /robots/: a JSON array with every robot and its yearly measures."
+  },
+  "accessService": [
+    "__DATA_SERVICE_ID__"
+  ],
+  "ofDataset": "__DATASET_ID__",
+  "format": "http+pull"
 }

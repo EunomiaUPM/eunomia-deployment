@@ -12,6 +12,15 @@ from typing import Any, Dict, List, Optional
 from . import http, log
 
 
+def text(value: Any, lang: str = "en") -> str:
+    """A DCAT text: a plain string, or a language map like {"en": "...", "es": "..."}."""
+    if isinstance(value, dict):
+        return str(value.get(lang) or next(iter(value.values()), ""))
+    if isinstance(value, list):
+        return text(value[0], lang) if value else ""
+    return value or ""
+
+
 class Catalog:
     def __init__(self, agent_url: str) -> None:
         self.api = f"{agent_url}/api/v1"
@@ -22,17 +31,25 @@ class Catalog:
     def post(self, path: str, body: Dict[str, Any]) -> Any:
         return http.post_json(f"{self.api}{path}", body)
 
+    def items(self, path: str) -> List[Dict[str, Any]]:
+        return http.items(f"{self.api}{path}")
+
     def main_catalog_id(self) -> str:
-        return self.get("/catalog-agent/catalogs/main")["id"]
+        return self.get("/catalog-agent/catalogs/main")["@id"]
 
     def main_data_service_id(self) -> str:
-        return self.get("/catalog-agent/data-services/main")["id"]
+        return self.get("/catalog-agent/data-services/main")["@id"]
 
     def datasets(self) -> List[Dict[str, Any]]:
-        return self.get("/catalog-agent/datasets") or []
+        return self.items("/catalog-agent/datasets")
 
     def distributions(self) -> List[Dict[str, Any]]:
-        return self.get("/catalog-agent/distributions") or []
+        return self.items("/catalog-agent/distributions")
+
+    def publish(self, dataset_id: str) -> str:
+        """Make a dataset visible to peers; drafts are not in the DSP catalog. Returns its publicationState."""
+        body = self.post(f"/catalog-agent/datasets/{dataset_id}/publish", {}) or {}
+        return body.get("publicationState", "")
 
     def instance_for(self, distribution_id: str) -> Optional[Dict[str, Any]]:
         r = http.request("GET", f"{self.api}/connector/instances/distribution/{distribution_id}")
@@ -47,7 +64,7 @@ class Catalog:
         """
         mode = payload["interaction"]["mode"]
         auth = payload["authentication"]["type"]
-        for existing in self.get("/connector/templates") or []:
+        for existing in self.items("/connector/templates"):
             if (existing.get("interaction") or {}).get("mode") == mode and (
                 existing.get("authentication") or {}
             ).get("type") == auth:
@@ -67,11 +84,12 @@ def show(agent: str, agent_url: str) -> None:
         return
     by_dataset: Dict[str, List[Dict[str, Any]]] = {}
     for dist in cat.distributions():
-        by_dataset.setdefault(dist.get("datasetId") or "", []).append(dist)
+        by_dataset.setdefault(dist.get("ofDataset") or "", []).append(dist)
     for ds in datasets:
-        print(f"{ds['id']}  {ds.get('dctTitle')}")
-        for dist in by_dataset.get(ds["id"], []):
-            inst = cat.instance_for(dist["id"])
-            conn = inst["id"] if inst else "no connector instance"
-            fmt = dist.get("dctFormat") or dist.get("dctFormats") or "?"
-            print(f"    {fmt:<10} {dist['id']}  -> {conn}")
+        state = ds.get("publicationState") or ""
+        print(f"{ds['@id']}  {text(ds.get('title'))}" + (f"  [{state}]" if state else ""))
+        for dist in by_dataset.get(ds["@id"], []):
+            inst = cat.instance_for(dist["@id"])
+            conn = (inst.get("id") or inst.get("@id")) if inst else "no connector instance"
+            fmt = dist.get("format") or "?"
+            print(f"    {fmt:<10} {dist['@id']}  -> {conn}")

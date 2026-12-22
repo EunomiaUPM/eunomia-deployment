@@ -6,17 +6,17 @@ _openapi:
     - agent
   toc:
     - depth: 2
-      title: Get Presentation Definition
-      url: '#get-presentation-definition'
+      title: Presentation definition of an OID4VP interaction
+      url: '#presentation-definition-of-an-oid4vp-interaction'
     - depth: 2
-      title: Verify Presentation
-      url: '#verify-presentation'
+      title: Submit an OID4VP presentation
+      url: '#submit-an-oid4vp-presentation'
   structuredData:
     headings:
-      - content: Get Presentation Definition
-        id: get-presentation-definition
-      - content: Verify Presentation
-        id: verify-presentation
+      - content: Presentation definition of an OID4VP interaction
+        id: presentation-definition-of-an-oid4vp-interaction
+      - content: Submit an OID4VP presentation
+        id: submit-an-oid4vp-presentation
     contents: []
 ---
 
@@ -27,7 +27,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="agent" webhooks={[]} operations={[{"path":"/verifier/pd/{state}","method":"get"},{"path":"/verifier/verify/{state}","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="agent" webhooks={[]} operations={[{"path":"/api/v1/verifier/pd/{state}","method":"get"},{"path":"/api/v1/verifier/verify/{state}","method":"post"}]} showTitle showDescription />
     </>
   );
 }
